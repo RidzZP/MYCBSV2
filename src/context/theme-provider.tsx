@@ -1,8 +1,12 @@
 import { createContext, useContext, useEffect, useState, useMemo } from 'react'
+import { type ColorTheme, colorThemes } from '@/config/color-themes'
 import { getCookie, setCookie, removeCookie } from '@/lib/cookies'
 
 type Theme = 'dark' | 'light' | 'system'
 type ResolvedTheme = Exclude<Theme, 'system'>
+
+const DEFAULT_COLOR_THEME: ColorTheme = 'default'
+const COLOR_THEME_COOKIE_NAME = 'vite-ui-color-theme'
 
 const DEFAULT_THEME = 'system'
 const THEME_COOKIE_NAME = 'vite-ui-theme'
@@ -19,6 +23,8 @@ type ThemeProviderState = {
   resolvedTheme: ResolvedTheme
   theme: Theme
   setTheme: (theme: Theme) => void
+  colorTheme: ColorTheme
+  setColorTheme: (colorTheme: ColorTheme) => void
   resetTheme: () => void
 }
 
@@ -27,6 +33,8 @@ const initialState: ThemeProviderState = {
   resolvedTheme: 'light',
   theme: DEFAULT_THEME,
   setTheme: () => null,
+  colorTheme: DEFAULT_COLOR_THEME,
+  setColorTheme: () => null,
   resetTheme: () => null,
 }
 
@@ -41,6 +49,22 @@ export function ThemeProvider({
   const [theme, _setTheme] = useState<Theme>(
     () => (getCookie(storageKey) as Theme) || defaultTheme
   )
+
+  const [colorTheme, _setColorTheme] = useState<ColorTheme>(() => {
+    const saved = getCookie(COLOR_THEME_COOKIE_NAME)
+    return colorThemes.includes(saved as ColorTheme)
+      ? (saved as ColorTheme)
+      : DEFAULT_COLOR_THEME
+  })
+
+  useEffect(() => {
+    const root = window.document.documentElement
+    if (colorTheme === DEFAULT_COLOR_THEME) {
+      root.removeAttribute('data-color-theme')
+    } else {
+      root.setAttribute('data-color-theme', colorTheme)
+    }
+  }, [colorTheme])
 
   // Optimized: Memoize the resolved theme calculation to prevent unnecessary re-computations
   const resolvedTheme = useMemo((): ResolvedTheme => {
@@ -80,9 +104,16 @@ export function ThemeProvider({
     _setTheme(theme)
   }
 
+  const setColorTheme = (colorTheme: ColorTheme) => {
+    setCookie(COLOR_THEME_COOKIE_NAME, colorTheme, THEME_COOKIE_MAX_AGE)
+    _setColorTheme(colorTheme)
+  }
+
   const resetTheme = () => {
     removeCookie(storageKey)
+    removeCookie(COLOR_THEME_COOKIE_NAME)
     _setTheme(DEFAULT_THEME)
+    _setColorTheme(DEFAULT_COLOR_THEME)
   }
 
   const contextValue = {
@@ -91,6 +122,8 @@ export function ThemeProvider({
     resetTheme,
     theme,
     setTheme,
+    colorTheme,
+    setColorTheme,
   }
 
   return (

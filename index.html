@@ -74,6 +74,61 @@
   </head>
 
   <body>
+    <!-- Boot skeleton: shown until the JS bundle mounts (removed in main.tsx) -->
+    <style>
+      #boot-skeleton {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        gap: 16px;
+        padding: 16px;
+      }
+      #boot-skeleton .sk {
+        border-radius: 6px;
+        background: rgba(127, 127, 127, 0.15);
+        animation: boot-pulse 1.5s ease-in-out infinite;
+      }
+      #boot-skeleton .side {
+        width: 240px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      #boot-skeleton .main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      @media (max-width: 768px) {
+        #boot-skeleton .side {
+          display: none;
+        }
+      }
+      @keyframes boot-pulse {
+        50% {
+          opacity: 0.5;
+        }
+      }
+    </style>
+    <div id="boot-skeleton" aria-busy="true" aria-label="Loading">
+      <div class="side">
+        <div class="sk" style="height: 40px"></div>
+        <div class="sk" style="height: 20px; width: 60%"></div>
+        <div class="sk" style="height: 20px; width: 80%"></div>
+        <div class="sk" style="height: 20px; width: 70%"></div>
+        <div class="sk" style="height: 20px; width: 75%"></div>
+      </div>
+      <div class="main">
+        <div class="sk" style="height: 40px"></div>
+        <div class="sk" style="height: 28px; width: 240px"></div>
+        <div style="display: flex; gap: 16px">
+          <div class="sk" style="height: 280px; flex: 1"></div>
+          <div class="sk" style="height: 280px; width: 280px"></div>
+        </div>
+        <div class="sk" style="height: 240px"></div>
+      </div>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -16,13 +16,13 @@ import {
   UserCog,
   UserX,
   Users,
-  MessagesSquare,
   ShieldCheck,
   AudioWaveform,
   Command,
   GalleryVerticalEnd,
+  CalendarDays,
+  Briefcase,
 } from 'lucide-react'
-import { ClerkLogo } from '@/assets/clerk-logo'
 import { type SidebarData } from '../types'
 
 export const sidebarData: SidebarData = {
@@ -68,32 +68,40 @@ export const sidebarData: SidebarData = {
           icon: Package,
         },
         {
-          title: 'Chats',
-          url: '/chats',
-          badge: '3',
-          icon: MessagesSquare,
-        },
-        {
           title: 'Users',
           url: '/users',
           icon: Users,
         },
+      ],
+    },
+    {
+      title: 'Operations',
+      items: [
         {
-          title: 'Secured by Clerk',
-          icon: ClerkLogo,
+          title: 'Flight Sked',
+          icon: CalendarDays,
           items: [
+            { title: 'Flight Schedule', url: '/flight-sked' },
+            { title: 'Draft Sked', url: '/flight-sked/draft' },
+            { title: 'Request for Flight', url: '/flight-sked/request' },
+            { title: 'Flight Following', url: '/flight-sked/flight-following' },
+          ],
+        },
+        {
+          title: 'Commercial',
+          icon: Briefcase,
+          items: [
+            { title: 'Bookings', url: '/commercial/bookings' },
+            { title: 'Allotments', url: '/commercial/allotments' },
+            { title: 'Post Revenue', url: '/commercial/post-revenue' },
+            { title: 'Orphan Bookings', url: '/commercial/orphan-bookings' },
             {
-              title: 'Sign In',
-              url: '/clerk/sign-in',
+              title: 'Shipment Revenue',
+              url: '/commercial/shipment-revenue',
             },
-            {
-              title: 'Sign Up',
-              url: '/clerk/sign-up',
-            },
-            {
-              title: 'User Management',
-              url: '/clerk/user-management',
-            },
+            { title: 'AWB Flt Status', url: '/commercial/awb-status' },
+            { title: 'Partners', url: '/commercial/partners' },
+            { title: 'Generate AWB', url: '/commercial/generate-awb' },
           ],
         },
       ],

@@ -9,7 +9,6 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as ClerkRouteRouteImport } from './routes/clerk/route'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthenticatedIndexRouteImport } from './routes/_authenticated/index'
 import { Route as errors503RouteImport } from './routes/(errors)/503'
@@ -22,29 +21,30 @@ import { Route as authSignIn2RouteImport } from './routes/(auth)/sign-in-2'
 import { Route as authSignInRouteImport } from './routes/(auth)/sign-in'
 import { Route as authOtpRouteImport } from './routes/(auth)/otp'
 import { Route as authForgotPasswordRouteImport } from './routes/(auth)/forgot-password'
-import { Route as ClerkAuthenticatedRouteRouteImport } from './routes/clerk/_authenticated/route'
-import { Route as ClerkauthRouteRouteImport } from './routes/clerk/(auth)/route'
 import { Route as AuthenticatedSettingsRouteRouteImport } from './routes/_authenticated/settings/route'
 import { Route as AuthenticatedUsersIndexRouteImport } from './routes/_authenticated/users/index'
 import { Route as AuthenticatedTasksIndexRouteImport } from './routes/_authenticated/tasks/index'
 import { Route as AuthenticatedSettingsIndexRouteImport } from './routes/_authenticated/settings/index'
 import { Route as AuthenticatedHelpCenterIndexRouteImport } from './routes/_authenticated/help-center/index'
-import { Route as AuthenticatedChatsIndexRouteImport } from './routes/_authenticated/chats/index'
+import { Route as AuthenticatedFlightSkedIndexRouteImport } from './routes/_authenticated/flight-sked/index'
 import { Route as AuthenticatedAppsIndexRouteImport } from './routes/_authenticated/apps/index'
-import { Route as ClerkAuthenticatedUserManagementRouteImport } from './routes/clerk/_authenticated/user-management'
-import { Route as ClerkauthSignUpRouteImport } from './routes/clerk/(auth)/sign-up'
-import { Route as ClerkauthSignInRouteImport } from './routes/clerk/(auth)/sign-in'
 import { Route as AuthenticatedSettingsNotificationsRouteImport } from './routes/_authenticated/settings/notifications'
 import { Route as AuthenticatedSettingsDisplayRouteImport } from './routes/_authenticated/settings/display'
 import { Route as AuthenticatedSettingsAppearanceRouteImport } from './routes/_authenticated/settings/appearance'
 import { Route as AuthenticatedSettingsAccountRouteImport } from './routes/_authenticated/settings/account'
+import { Route as AuthenticatedFlightSkedRequestRouteImport } from './routes/_authenticated/flight-sked/request'
+import { Route as AuthenticatedFlightSkedFlightFollowingRouteImport } from './routes/_authenticated/flight-sked/flight-following'
+import { Route as AuthenticatedFlightSkedDraftRouteImport } from './routes/_authenticated/flight-sked/draft'
 import { Route as AuthenticatedErrorsErrorRouteImport } from './routes/_authenticated/errors/$error'
+import { Route as AuthenticatedCommercialShipmentRevenueRouteImport } from './routes/_authenticated/commercial/shipment-revenue'
+import { Route as AuthenticatedCommercialPostRevenueRouteImport } from './routes/_authenticated/commercial/post-revenue'
+import { Route as AuthenticatedCommercialPartnersRouteImport } from './routes/_authenticated/commercial/partners'
+import { Route as AuthenticatedCommercialOrphanBookingsRouteImport } from './routes/_authenticated/commercial/orphan-bookings'
+import { Route as AuthenticatedCommercialGenerateAwbRouteImport } from './routes/_authenticated/commercial/generate-awb'
+import { Route as AuthenticatedCommercialBookingsRouteImport } from './routes/_authenticated/commercial/bookings'
+import { Route as AuthenticatedCommercialAwbStatusRouteImport } from './routes/_authenticated/commercial/awb-status'
+import { Route as AuthenticatedCommercialAllotmentsRouteImport } from './routes/_authenticated/commercial/allotments'
 
-const ClerkRouteRoute = ClerkRouteRouteImport.update({
-  id: '/clerk',
-  path: '/clerk',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
@@ -104,14 +104,6 @@ const authForgotPasswordRoute = authForgotPasswordRouteImport.update({
   path: '/forgot-password',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ClerkAuthenticatedRouteRoute = ClerkAuthenticatedRouteRouteImport.update({
-  id: '/_authenticated',
-  getParentRoute: () => ClerkRouteRoute,
-} as any)
-const ClerkauthRouteRoute = ClerkauthRouteRouteImport.update({
-  id: '/(auth)',
-  getParentRoute: () => ClerkRouteRoute,
-} as any)
 const AuthenticatedSettingsRouteRoute =
   AuthenticatedSettingsRouteRouteImport.update({
     id: '/settings',
@@ -140,31 +132,16 @@ const AuthenticatedHelpCenterIndexRoute =
     path: '/help-center/',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
-const AuthenticatedChatsIndexRoute = AuthenticatedChatsIndexRouteImport.update({
-  id: '/chats/',
-  path: '/chats/',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
+const AuthenticatedFlightSkedIndexRoute =
+  AuthenticatedFlightSkedIndexRouteImport.update({
+    id: '/flight-sked/',
+    path: '/flight-sked/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAppsIndexRoute = AuthenticatedAppsIndexRouteImport.update({
   id: '/apps/',
   path: '/apps/',
   getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const ClerkAuthenticatedUserManagementRoute =
-  ClerkAuthenticatedUserManagementRouteImport.update({
-    id: '/user-management',
-    path: '/user-management',
-    getParentRoute: () => ClerkAuthenticatedRouteRoute,
-  } as any)
-const ClerkauthSignUpRoute = ClerkauthSignUpRouteImport.update({
-  id: '/sign-up',
-  path: '/sign-up',
-  getParentRoute: () => ClerkauthRouteRoute,
-} as any)
-const ClerkauthSignInRoute = ClerkauthSignInRouteImport.update({
-  id: '/sign-in',
-  path: '/sign-in',
-  getParentRoute: () => ClerkauthRouteRoute,
 } as any)
 const AuthenticatedSettingsNotificationsRoute =
   AuthenticatedSettingsNotificationsRouteImport.update({
@@ -190,16 +167,81 @@ const AuthenticatedSettingsAccountRoute =
     path: '/account',
     getParentRoute: () => AuthenticatedSettingsRouteRoute,
   } as any)
+const AuthenticatedFlightSkedRequestRoute =
+  AuthenticatedFlightSkedRequestRouteImport.update({
+    id: '/flight-sked/request',
+    path: '/flight-sked/request',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedFlightSkedFlightFollowingRoute =
+  AuthenticatedFlightSkedFlightFollowingRouteImport.update({
+    id: '/flight-sked/flight-following',
+    path: '/flight-sked/flight-following',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedFlightSkedDraftRoute =
+  AuthenticatedFlightSkedDraftRouteImport.update({
+    id: '/flight-sked/draft',
+    path: '/flight-sked/draft',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedErrorsErrorRoute =
   AuthenticatedErrorsErrorRouteImport.update({
     id: '/errors/$error',
     path: '/errors/$error',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedCommercialShipmentRevenueRoute =
+  AuthenticatedCommercialShipmentRevenueRouteImport.update({
+    id: '/commercial/shipment-revenue',
+    path: '/commercial/shipment-revenue',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedCommercialPostRevenueRoute =
+  AuthenticatedCommercialPostRevenueRouteImport.update({
+    id: '/commercial/post-revenue',
+    path: '/commercial/post-revenue',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedCommercialPartnersRoute =
+  AuthenticatedCommercialPartnersRouteImport.update({
+    id: '/commercial/partners',
+    path: '/commercial/partners',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedCommercialOrphanBookingsRoute =
+  AuthenticatedCommercialOrphanBookingsRouteImport.update({
+    id: '/commercial/orphan-bookings',
+    path: '/commercial/orphan-bookings',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedCommercialGenerateAwbRoute =
+  AuthenticatedCommercialGenerateAwbRouteImport.update({
+    id: '/commercial/generate-awb',
+    path: '/commercial/generate-awb',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedCommercialBookingsRoute =
+  AuthenticatedCommercialBookingsRouteImport.update({
+    id: '/commercial/bookings',
+    path: '/commercial/bookings',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedCommercialAwbStatusRoute =
+  AuthenticatedCommercialAwbStatusRouteImport.update({
+    id: '/commercial/awb-status',
+    path: '/commercial/awb-status',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedCommercialAllotmentsRoute =
+  AuthenticatedCommercialAllotmentsRouteImport.update({
+    id: '/commercial/allotments',
+    path: '/commercial/allotments',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AuthenticatedIndexRoute
-  '/clerk': typeof ClerkAuthenticatedRouteRouteWithChildren
   '/settings': typeof AuthenticatedSettingsRouteRouteWithChildren
   '/forgot-password': typeof authForgotPasswordRoute
   '/otp': typeof authOtpRoute
@@ -211,23 +253,30 @@ export interface FileRoutesByFullPath {
   '/404': typeof errors404Route
   '/500': typeof errors500Route
   '/503': typeof errors503Route
+  '/commercial/allotments': typeof AuthenticatedCommercialAllotmentsRoute
+  '/commercial/awb-status': typeof AuthenticatedCommercialAwbStatusRoute
+  '/commercial/bookings': typeof AuthenticatedCommercialBookingsRoute
+  '/commercial/generate-awb': typeof AuthenticatedCommercialGenerateAwbRoute
+  '/commercial/orphan-bookings': typeof AuthenticatedCommercialOrphanBookingsRoute
+  '/commercial/partners': typeof AuthenticatedCommercialPartnersRoute
+  '/commercial/post-revenue': typeof AuthenticatedCommercialPostRevenueRoute
+  '/commercial/shipment-revenue': typeof AuthenticatedCommercialShipmentRevenueRoute
   '/errors/$error': typeof AuthenticatedErrorsErrorRoute
+  '/flight-sked/draft': typeof AuthenticatedFlightSkedDraftRoute
+  '/flight-sked/flight-following': typeof AuthenticatedFlightSkedFlightFollowingRoute
+  '/flight-sked/request': typeof AuthenticatedFlightSkedRequestRoute
   '/settings/account': typeof AuthenticatedSettingsAccountRoute
   '/settings/appearance': typeof AuthenticatedSettingsAppearanceRoute
   '/settings/display': typeof AuthenticatedSettingsDisplayRoute
   '/settings/notifications': typeof AuthenticatedSettingsNotificationsRoute
-  '/clerk/sign-in': typeof ClerkauthSignInRoute
-  '/clerk/sign-up': typeof ClerkauthSignUpRoute
-  '/clerk/user-management': typeof ClerkAuthenticatedUserManagementRoute
   '/apps/': typeof AuthenticatedAppsIndexRoute
-  '/chats/': typeof AuthenticatedChatsIndexRoute
+  '/flight-sked/': typeof AuthenticatedFlightSkedIndexRoute
   '/help-center/': typeof AuthenticatedHelpCenterIndexRoute
   '/settings/': typeof AuthenticatedSettingsIndexRoute
   '/tasks/': typeof AuthenticatedTasksIndexRoute
   '/users/': typeof AuthenticatedUsersIndexRoute
 }
 export interface FileRoutesByTo {
-  '/clerk': typeof ClerkAuthenticatedRouteRouteWithChildren
   '/forgot-password': typeof authForgotPasswordRoute
   '/otp': typeof authOtpRoute
   '/sign-in': typeof authSignInRoute
@@ -239,16 +288,24 @@ export interface FileRoutesByTo {
   '/500': typeof errors500Route
   '/503': typeof errors503Route
   '/': typeof AuthenticatedIndexRoute
+  '/commercial/allotments': typeof AuthenticatedCommercialAllotmentsRoute
+  '/commercial/awb-status': typeof AuthenticatedCommercialAwbStatusRoute
+  '/commercial/bookings': typeof AuthenticatedCommercialBookingsRoute
+  '/commercial/generate-awb': typeof AuthenticatedCommercialGenerateAwbRoute
+  '/commercial/orphan-bookings': typeof AuthenticatedCommercialOrphanBookingsRoute
+  '/commercial/partners': typeof AuthenticatedCommercialPartnersRoute
+  '/commercial/post-revenue': typeof AuthenticatedCommercialPostRevenueRoute
+  '/commercial/shipment-revenue': typeof AuthenticatedCommercialShipmentRevenueRoute
   '/errors/$error': typeof AuthenticatedErrorsErrorRoute
+  '/flight-sked/draft': typeof AuthenticatedFlightSkedDraftRoute
+  '/flight-sked/flight-following': typeof AuthenticatedFlightSkedFlightFollowingRoute
+  '/flight-sked/request': typeof AuthenticatedFlightSkedRequestRoute
   '/settings/account': typeof AuthenticatedSettingsAccountRoute
   '/settings/appearance': typeof AuthenticatedSettingsAppearanceRoute
   '/settings/display': typeof AuthenticatedSettingsDisplayRoute
   '/settings/notifications': typeof AuthenticatedSettingsNotificationsRoute
-  '/clerk/sign-in': typeof ClerkauthSignInRoute
-  '/clerk/sign-up': typeof ClerkauthSignUpRoute
-  '/clerk/user-management': typeof ClerkAuthenticatedUserManagementRoute
   '/apps': typeof AuthenticatedAppsIndexRoute
-  '/chats': typeof AuthenticatedChatsIndexRoute
+  '/flight-sked': typeof AuthenticatedFlightSkedIndexRoute
   '/help-center': typeof AuthenticatedHelpCenterIndexRoute
   '/settings': typeof AuthenticatedSettingsIndexRoute
   '/tasks': typeof AuthenticatedTasksIndexRoute
@@ -257,10 +314,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
-  '/clerk': typeof ClerkRouteRouteWithChildren
   '/_authenticated/settings': typeof AuthenticatedSettingsRouteRouteWithChildren
-  '/clerk/(auth)': typeof ClerkauthRouteRouteWithChildren
-  '/clerk/_authenticated': typeof ClerkAuthenticatedRouteRouteWithChildren
   '/(auth)/forgot-password': typeof authForgotPasswordRoute
   '/(auth)/otp': typeof authOtpRoute
   '/(auth)/sign-in': typeof authSignInRoute
@@ -272,16 +326,24 @@ export interface FileRoutesById {
   '/(errors)/500': typeof errors500Route
   '/(errors)/503': typeof errors503Route
   '/_authenticated/': typeof AuthenticatedIndexRoute
+  '/_authenticated/commercial/allotments': typeof AuthenticatedCommercialAllotmentsRoute
+  '/_authenticated/commercial/awb-status': typeof AuthenticatedCommercialAwbStatusRoute
+  '/_authenticated/commercial/bookings': typeof AuthenticatedCommercialBookingsRoute
+  '/_authenticated/commercial/generate-awb': typeof AuthenticatedCommercialGenerateAwbRoute
+  '/_authenticated/commercial/orphan-bookings': typeof AuthenticatedCommercialOrphanBookingsRoute
+  '/_authenticated/commercial/partners': typeof AuthenticatedCommercialPartnersRoute
+  '/_authenticated/commercial/post-revenue': typeof AuthenticatedCommercialPostRevenueRoute
+  '/_authenticated/commercial/shipment-revenue': typeof AuthenticatedCommercialShipmentRevenueRoute
   '/_authenticated/errors/$error': typeof AuthenticatedErrorsErrorRoute
+  '/_authenticated/flight-sked/draft': typeof AuthenticatedFlightSkedDraftRoute
+  '/_authenticated/flight-sked/flight-following': typeof AuthenticatedFlightSkedFlightFollowingRoute
+  '/_authenticated/flight-sked/request': typeof AuthenticatedFlightSkedRequestRoute
   '/_authenticated/settings/account': typeof AuthenticatedSettingsAccountRoute
   '/_authenticated/settings/appearance': typeof AuthenticatedSettingsAppearanceRoute
   '/_authenticated/settings/display': typeof AuthenticatedSettingsDisplayRoute
   '/_authenticated/settings/notifications': typeof AuthenticatedSettingsNotificationsRoute
-  '/clerk/(auth)/sign-in': typeof ClerkauthSignInRoute
-  '/clerk/(auth)/sign-up': typeof ClerkauthSignUpRoute
-  '/clerk/_authenticated/user-management': typeof ClerkAuthenticatedUserManagementRoute
   '/_authenticated/apps/': typeof AuthenticatedAppsIndexRoute
-  '/_authenticated/chats/': typeof AuthenticatedChatsIndexRoute
+  '/_authenticated/flight-sked/': typeof AuthenticatedFlightSkedIndexRoute
   '/_authenticated/help-center/': typeof AuthenticatedHelpCenterIndexRoute
   '/_authenticated/settings/': typeof AuthenticatedSettingsIndexRoute
   '/_authenticated/tasks/': typeof AuthenticatedTasksIndexRoute
@@ -291,7 +353,6 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/clerk'
     | '/settings'
     | '/forgot-password'
     | '/otp'
@@ -303,23 +364,30 @@ export interface FileRouteTypes {
     | '/404'
     | '/500'
     | '/503'
+    | '/commercial/allotments'
+    | '/commercial/awb-status'
+    | '/commercial/bookings'
+    | '/commercial/generate-awb'
+    | '/commercial/orphan-bookings'
+    | '/commercial/partners'
+    | '/commercial/post-revenue'
+    | '/commercial/shipment-revenue'
     | '/errors/$error'
+    | '/flight-sked/draft'
+    | '/flight-sked/flight-following'
+    | '/flight-sked/request'
     | '/settings/account'
     | '/settings/appearance'
     | '/settings/display'
     | '/settings/notifications'
-    | '/clerk/sign-in'
-    | '/clerk/sign-up'
-    | '/clerk/user-management'
     | '/apps/'
-    | '/chats/'
+    | '/flight-sked/'
     | '/help-center/'
     | '/settings/'
     | '/tasks/'
     | '/users/'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/clerk'
     | '/forgot-password'
     | '/otp'
     | '/sign-in'
@@ -331,16 +399,24 @@ export interface FileRouteTypes {
     | '/500'
     | '/503'
     | '/'
+    | '/commercial/allotments'
+    | '/commercial/awb-status'
+    | '/commercial/bookings'
+    | '/commercial/generate-awb'
+    | '/commercial/orphan-bookings'
+    | '/commercial/partners'
+    | '/commercial/post-revenue'
+    | '/commercial/shipment-revenue'
     | '/errors/$error'
+    | '/flight-sked/draft'
+    | '/flight-sked/flight-following'
+    | '/flight-sked/request'
     | '/settings/account'
     | '/settings/appearance'
     | '/settings/display'
     | '/settings/notifications'
-    | '/clerk/sign-in'
-    | '/clerk/sign-up'
-    | '/clerk/user-management'
     | '/apps'
-    | '/chats'
+    | '/flight-sked'
     | '/help-center'
     | '/settings'
     | '/tasks'
@@ -348,10 +424,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/_authenticated'
-    | '/clerk'
     | '/_authenticated/settings'
-    | '/clerk/(auth)'
-    | '/clerk/_authenticated'
     | '/(auth)/forgot-password'
     | '/(auth)/otp'
     | '/(auth)/sign-in'
@@ -363,16 +436,24 @@ export interface FileRouteTypes {
     | '/(errors)/500'
     | '/(errors)/503'
     | '/_authenticated/'
+    | '/_authenticated/commercial/allotments'
+    | '/_authenticated/commercial/awb-status'
+    | '/_authenticated/commercial/bookings'
+    | '/_authenticated/commercial/generate-awb'
+    | '/_authenticated/commercial/orphan-bookings'
+    | '/_authenticated/commercial/partners'
+    | '/_authenticated/commercial/post-revenue'
+    | '/_authenticated/commercial/shipment-revenue'
     | '/_authenticated/errors/$error'
+    | '/_authenticated/flight-sked/draft'
+    | '/_authenticated/flight-sked/flight-following'
+    | '/_authenticated/flight-sked/request'
     | '/_authenticated/settings/account'
     | '/_authenticated/settings/appearance'
     | '/_authenticated/settings/display'
     | '/_authenticated/settings/notifications'
-    | '/clerk/(auth)/sign-in'
-    | '/clerk/(auth)/sign-up'
-    | '/clerk/_authenticated/user-management'
     | '/_authenticated/apps/'
-    | '/_authenticated/chats/'
+    | '/_authenticated/flight-sked/'
     | '/_authenticated/help-center/'
     | '/_authenticated/settings/'
     | '/_authenticated/tasks/'
@@ -381,7 +462,6 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
-  ClerkRouteRoute: typeof ClerkRouteRouteWithChildren
   authForgotPasswordRoute: typeof authForgotPasswordRoute
   authOtpRoute: typeof authOtpRoute
   authSignInRoute: typeof authSignInRoute
@@ -396,13 +476,6 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/clerk': {
-      id: '/clerk'
-      path: '/clerk'
-      fullPath: '/clerk'
-      preLoaderRoute: typeof ClerkRouteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/_authenticated': {
       id: '/_authenticated'
       path: ''
@@ -487,20 +560,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof authForgotPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/clerk/_authenticated': {
-      id: '/clerk/_authenticated'
-      path: ''
-      fullPath: '/clerk'
-      preLoaderRoute: typeof ClerkAuthenticatedRouteRouteImport
-      parentRoute: typeof ClerkRouteRoute
-    }
-    '/clerk/(auth)': {
-      id: '/clerk/(auth)'
-      path: ''
-      fullPath: '/clerk'
-      preLoaderRoute: typeof ClerkauthRouteRouteImport
-      parentRoute: typeof ClerkRouteRoute
-    }
     '/_authenticated/settings': {
       id: '/_authenticated/settings'
       path: '/settings'
@@ -536,11 +595,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedHelpCenterIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/chats/': {
-      id: '/_authenticated/chats/'
-      path: '/chats'
-      fullPath: '/chats/'
-      preLoaderRoute: typeof AuthenticatedChatsIndexRouteImport
+    '/_authenticated/flight-sked/': {
+      id: '/_authenticated/flight-sked/'
+      path: '/flight-sked'
+      fullPath: '/flight-sked/'
+      preLoaderRoute: typeof AuthenticatedFlightSkedIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/apps/': {
@@ -549,27 +608,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/apps/'
       preLoaderRoute: typeof AuthenticatedAppsIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/clerk/_authenticated/user-management': {
-      id: '/clerk/_authenticated/user-management'
-      path: '/user-management'
-      fullPath: '/clerk/user-management'
-      preLoaderRoute: typeof ClerkAuthenticatedUserManagementRouteImport
-      parentRoute: typeof ClerkAuthenticatedRouteRoute
-    }
-    '/clerk/(auth)/sign-up': {
-      id: '/clerk/(auth)/sign-up'
-      path: '/sign-up'
-      fullPath: '/clerk/sign-up'
-      preLoaderRoute: typeof ClerkauthSignUpRouteImport
-      parentRoute: typeof ClerkauthRouteRoute
-    }
-    '/clerk/(auth)/sign-in': {
-      id: '/clerk/(auth)/sign-in'
-      path: '/sign-in'
-      fullPath: '/clerk/sign-in'
-      preLoaderRoute: typeof ClerkauthSignInRouteImport
-      parentRoute: typeof ClerkauthRouteRoute
     }
     '/_authenticated/settings/notifications': {
       id: '/_authenticated/settings/notifications'
@@ -599,11 +637,88 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSettingsAccountRouteImport
       parentRoute: typeof AuthenticatedSettingsRouteRoute
     }
+    '/_authenticated/flight-sked/request': {
+      id: '/_authenticated/flight-sked/request'
+      path: '/flight-sked/request'
+      fullPath: '/flight-sked/request'
+      preLoaderRoute: typeof AuthenticatedFlightSkedRequestRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/flight-sked/flight-following': {
+      id: '/_authenticated/flight-sked/flight-following'
+      path: '/flight-sked/flight-following'
+      fullPath: '/flight-sked/flight-following'
+      preLoaderRoute: typeof AuthenticatedFlightSkedFlightFollowingRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/flight-sked/draft': {
+      id: '/_authenticated/flight-sked/draft'
+      path: '/flight-sked/draft'
+      fullPath: '/flight-sked/draft'
+      preLoaderRoute: typeof AuthenticatedFlightSkedDraftRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/errors/$error': {
       id: '/_authenticated/errors/$error'
       path: '/errors/$error'
       fullPath: '/errors/$error'
       preLoaderRoute: typeof AuthenticatedErrorsErrorRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/commercial/shipment-revenue': {
+      id: '/_authenticated/commercial/shipment-revenue'
+      path: '/commercial/shipment-revenue'
+      fullPath: '/commercial/shipment-revenue'
+      preLoaderRoute: typeof AuthenticatedCommercialShipmentRevenueRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/commercial/post-revenue': {
+      id: '/_authenticated/commercial/post-revenue'
+      path: '/commercial/post-revenue'
+      fullPath: '/commercial/post-revenue'
+      preLoaderRoute: typeof AuthenticatedCommercialPostRevenueRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/commercial/partners': {
+      id: '/_authenticated/commercial/partners'
+      path: '/commercial/partners'
+      fullPath: '/commercial/partners'
+      preLoaderRoute: typeof AuthenticatedCommercialPartnersRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/commercial/orphan-bookings': {
+      id: '/_authenticated/commercial/orphan-bookings'
+      path: '/commercial/orphan-bookings'
+      fullPath: '/commercial/orphan-bookings'
+      preLoaderRoute: typeof AuthenticatedCommercialOrphanBookingsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/commercial/generate-awb': {
+      id: '/_authenticated/commercial/generate-awb'
+      path: '/commercial/generate-awb'
+      fullPath: '/commercial/generate-awb'
+      preLoaderRoute: typeof AuthenticatedCommercialGenerateAwbRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/commercial/bookings': {
+      id: '/_authenticated/commercial/bookings'
+      path: '/commercial/bookings'
+      fullPath: '/commercial/bookings'
+      preLoaderRoute: typeof AuthenticatedCommercialBookingsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/commercial/awb-status': {
+      id: '/_authenticated/commercial/awb-status'
+      path: '/commercial/awb-status'
+      fullPath: '/commercial/awb-status'
+      preLoaderRoute: typeof AuthenticatedCommercialAwbStatusRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/commercial/allotments': {
+      id: '/_authenticated/commercial/allotments'
+      path: '/commercial/allotments'
+      fullPath: '/commercial/allotments'
+      preLoaderRoute: typeof AuthenticatedCommercialAllotmentsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
   }
@@ -635,9 +750,20 @@ const AuthenticatedSettingsRouteRouteWithChildren =
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedSettingsRouteRoute: typeof AuthenticatedSettingsRouteRouteWithChildren
   AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
+  AuthenticatedCommercialAllotmentsRoute: typeof AuthenticatedCommercialAllotmentsRoute
+  AuthenticatedCommercialAwbStatusRoute: typeof AuthenticatedCommercialAwbStatusRoute
+  AuthenticatedCommercialBookingsRoute: typeof AuthenticatedCommercialBookingsRoute
+  AuthenticatedCommercialGenerateAwbRoute: typeof AuthenticatedCommercialGenerateAwbRoute
+  AuthenticatedCommercialOrphanBookingsRoute: typeof AuthenticatedCommercialOrphanBookingsRoute
+  AuthenticatedCommercialPartnersRoute: typeof AuthenticatedCommercialPartnersRoute
+  AuthenticatedCommercialPostRevenueRoute: typeof AuthenticatedCommercialPostRevenueRoute
+  AuthenticatedCommercialShipmentRevenueRoute: typeof AuthenticatedCommercialShipmentRevenueRoute
   AuthenticatedErrorsErrorRoute: typeof AuthenticatedErrorsErrorRoute
+  AuthenticatedFlightSkedDraftRoute: typeof AuthenticatedFlightSkedDraftRoute
+  AuthenticatedFlightSkedFlightFollowingRoute: typeof AuthenticatedFlightSkedFlightFollowingRoute
+  AuthenticatedFlightSkedRequestRoute: typeof AuthenticatedFlightSkedRequestRoute
   AuthenticatedAppsIndexRoute: typeof AuthenticatedAppsIndexRoute
-  AuthenticatedChatsIndexRoute: typeof AuthenticatedChatsIndexRoute
+  AuthenticatedFlightSkedIndexRoute: typeof AuthenticatedFlightSkedIndexRoute
   AuthenticatedHelpCenterIndexRoute: typeof AuthenticatedHelpCenterIndexRoute
   AuthenticatedTasksIndexRoute: typeof AuthenticatedTasksIndexRoute
   AuthenticatedUsersIndexRoute: typeof AuthenticatedUsersIndexRoute
@@ -646,9 +772,26 @@ interface AuthenticatedRouteRouteChildren {
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedSettingsRouteRoute: AuthenticatedSettingsRouteRouteWithChildren,
   AuthenticatedIndexRoute: AuthenticatedIndexRoute,
+  AuthenticatedCommercialAllotmentsRoute:
+    AuthenticatedCommercialAllotmentsRoute,
+  AuthenticatedCommercialAwbStatusRoute: AuthenticatedCommercialAwbStatusRoute,
+  AuthenticatedCommercialBookingsRoute: AuthenticatedCommercialBookingsRoute,
+  AuthenticatedCommercialGenerateAwbRoute:
+    AuthenticatedCommercialGenerateAwbRoute,
+  AuthenticatedCommercialOrphanBookingsRoute:
+    AuthenticatedCommercialOrphanBookingsRoute,
+  AuthenticatedCommercialPartnersRoute: AuthenticatedCommercialPartnersRoute,
+  AuthenticatedCommercialPostRevenueRoute:
+    AuthenticatedCommercialPostRevenueRoute,
+  AuthenticatedCommercialShipmentRevenueRoute:
+    AuthenticatedCommercialShipmentRevenueRoute,
   AuthenticatedErrorsErrorRoute: AuthenticatedErrorsErrorRoute,
+  AuthenticatedFlightSkedDraftRoute: AuthenticatedFlightSkedDraftRoute,
+  AuthenticatedFlightSkedFlightFollowingRoute:
+    AuthenticatedFlightSkedFlightFollowingRoute,
+  AuthenticatedFlightSkedRequestRoute: AuthenticatedFlightSkedRequestRoute,
   AuthenticatedAppsIndexRoute: AuthenticatedAppsIndexRoute,
-  AuthenticatedChatsIndexRoute: AuthenticatedChatsIndexRoute,
+  AuthenticatedFlightSkedIndexRoute: AuthenticatedFlightSkedIndexRoute,
   AuthenticatedHelpCenterIndexRoute: AuthenticatedHelpCenterIndexRoute,
   AuthenticatedTasksIndexRoute: AuthenticatedTasksIndexRoute,
   AuthenticatedUsersIndexRoute: AuthenticatedUsersIndexRoute,
@@ -657,52 +800,8 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
-interface ClerkauthRouteRouteChildren {
-  ClerkauthSignInRoute: typeof ClerkauthSignInRoute
-  ClerkauthSignUpRoute: typeof ClerkauthSignUpRoute
-}
-
-const ClerkauthRouteRouteChildren: ClerkauthRouteRouteChildren = {
-  ClerkauthSignInRoute: ClerkauthSignInRoute,
-  ClerkauthSignUpRoute: ClerkauthSignUpRoute,
-}
-
-const ClerkauthRouteRouteWithChildren = ClerkauthRouteRoute._addFileChildren(
-  ClerkauthRouteRouteChildren,
-)
-
-interface ClerkAuthenticatedRouteRouteChildren {
-  ClerkAuthenticatedUserManagementRoute: typeof ClerkAuthenticatedUserManagementRoute
-}
-
-const ClerkAuthenticatedRouteRouteChildren: ClerkAuthenticatedRouteRouteChildren =
-  {
-    ClerkAuthenticatedUserManagementRoute:
-      ClerkAuthenticatedUserManagementRoute,
-  }
-
-const ClerkAuthenticatedRouteRouteWithChildren =
-  ClerkAuthenticatedRouteRoute._addFileChildren(
-    ClerkAuthenticatedRouteRouteChildren,
-  )
-
-interface ClerkRouteRouteChildren {
-  ClerkauthRouteRoute: typeof ClerkauthRouteRouteWithChildren
-  ClerkAuthenticatedRouteRoute: typeof ClerkAuthenticatedRouteRouteWithChildren
-}
-
-const ClerkRouteRouteChildren: ClerkRouteRouteChildren = {
-  ClerkauthRouteRoute: ClerkauthRouteRouteWithChildren,
-  ClerkAuthenticatedRouteRoute: ClerkAuthenticatedRouteRouteWithChildren,
-}
-
-const ClerkRouteRouteWithChildren = ClerkRouteRoute._addFileChildren(
-  ClerkRouteRouteChildren,
-)
-
 const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
-  ClerkRouteRoute: ClerkRouteRouteWithChildren,
   authForgotPasswordRoute: authForgotPasswordRoute,
   authOtpRoute: authOtpRoute,
   authSignInRoute: authSignInRoute,

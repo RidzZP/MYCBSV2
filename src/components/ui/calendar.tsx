@@ -179,7 +179,10 @@ function CalendarDayButton({
 
   const ref = React.useRef<HTMLButtonElement>(null)
   React.useEffect(() => {
-    if (modifiers.focused) ref.current?.focus()
+    // preventScroll: this effect re-runs whenever the calendar subtree
+    // remounts (e.g. parent re-render after data loads); a plain focus()
+    // would yank the page back up to the calendar.
+    if (modifiers.focused) ref.current?.focus({ preventScroll: true })
   }, [modifiers.focused])
 
   return (

@@ -1,5 +1,6 @@
 import { type SVGProps } from 'react'
 import { Root as Radio, Item } from '@radix-ui/react-radio-group'
+import { type ColorTheme } from '@/config/color-themes'
 import { CircleCheck, RotateCcw, Settings } from 'lucide-react'
 import { IconDir } from '@/assets/custom/icon-dir'
 import { IconLayoutCompact } from '@/assets/custom/icon-layout-compact'
@@ -61,6 +62,7 @@ export function ConfigDrawer() {
         </SheetHeader>
         <div className='space-y-6 overflow-y-auto px-4'>
           <ThemeConfig />
+          <ColorThemeConfig />
           <SidebarConfig />
           <LayoutConfig />
           <DirConfig />
@@ -120,6 +122,7 @@ function SectionTitle({
 function RadioGroupItem({
   item,
   isTheme = false,
+  idPrefix = '',
 }: {
   item: {
     value: string
@@ -127,13 +130,15 @@ function RadioGroupItem({
     icon: (props: SVGProps<SVGSVGElement>) => React.ReactElement
   }
   isTheme?: boolean
+  /** Keeps description ids unique when option values repeat across sections. */
+  idPrefix?: string
 }) {
   return (
     <Item
       value={item.value}
       className={cn('group outline-none', 'transition duration-200 ease-in')}
       aria-label={`Select ${item.label.toLowerCase()}`}
-      aria-describedby={`${item.value}-description`}
+      aria-describedby={`${idPrefix}${item.value}-description`}
     >
       <div
         className={cn(
@@ -163,7 +168,7 @@ function RadioGroupItem({
       </div>
       <div
         className='mt-1 text-xs'
-        id={`${item.value}-description`}
+        id={`${idPrefix}${item.value}-description`}
         aria-live='polite'
       >
         {item.label}
@@ -211,6 +216,100 @@ function ThemeConfig() {
       </Radio>
       <div id='theme-description' className='sr-only'>
         Choose between system preference, light mode, or dark mode
+      </div>
+    </div>
+  )
+}
+
+const colorThemeOptions: {
+  value: ColorTheme
+  label: string
+  swatch: [string, string, string]
+}[] = [
+  {
+    value: 'default',
+    label: 'Standard',
+    swatch: ['#0f172a', '#f1f5f9', '#ffffff'],
+  },
+  {
+    value: 'indo',
+    label: 'Indo Airlines',
+    swatch: ['#356cb4', '#f89838', '#ffffff'],
+  },
+  {
+    value: 'airmark',
+    label: 'Airmark',
+    swatch: ['#f00236', '#090733', '#ffffff'],
+  },
+]
+
+function ColorSwatch({
+  colors,
+  ...props
+}: SVGProps<SVGSVGElement> & { colors: [string, string, string] }) {
+  const [primary, secondary, surface] = colors
+  return (
+    <svg viewBox='0 0 79 51' fill='none' {...props}>
+      <rect width='79' height='51' rx='6' fill={surface} />
+      <rect width='22' height='51' rx='6' fill={secondary} />
+      <rect x='16' width='6' height='51' fill={secondary} />
+      <rect x='30' y='10' width='40' height='8' rx='2' fill={primary} />
+      <rect
+        x='30'
+        y='24'
+        width='28'
+        height='5'
+        rx='2'
+        fill={secondary}
+        opacity='0.5'
+      />
+      <rect
+        x='30'
+        y='34'
+        width='34'
+        height='5'
+        rx='2'
+        fill={primary}
+        opacity='0.35'
+      />
+    </svg>
+  )
+}
+
+function ColorThemeConfig() {
+  const { colorTheme, setColorTheme } = useTheme()
+  return (
+    <div>
+      <SectionTitle
+        title='Color Theme'
+        showReset={colorTheme !== 'default'}
+        onReset={() => setColorTheme('default')}
+        resetAriaLabel='Reset color theme to default'
+      />
+      <Radio
+        value={colorTheme}
+        onValueChange={(v) => setColorTheme(v as ColorTheme)}
+        className='grid w-full max-w-md grid-cols-3 gap-4'
+        aria-label='Select color theme'
+        aria-describedby='color-theme-description'
+      >
+        {colorThemeOptions.map(({ value, label, swatch }) => (
+          <RadioGroupItem
+            key={value}
+            item={{
+              value,
+              label,
+              icon: (props: SVGProps<SVGSVGElement>) => (
+                <ColorSwatch colors={swatch} {...props} />
+              ),
+            }}
+            isTheme
+            idPrefix='color-theme-'
+          />
+        ))}
+      </Radio>
+      <div id='color-theme-description' className='sr-only'>
+        Choose a brand color palette: standard, Indo Airlines, or Airmark
       </div>
     </div>
   )

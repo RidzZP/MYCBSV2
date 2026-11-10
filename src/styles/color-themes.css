@@ -1,0 +1,190 @@
+/*
+ * Brand color themes.
+ * Applied via <html data-color-theme="..."> and combined with the
+ * light/dark class from ThemeProvider. Each dark block must redefine every
+ * variable its light block sets.
+ *
+ * indo    — Based on myindoairlines.com
+ *           (blue #356cb4 buttons/footer, orange #f89838 accent/hover,
+ *            text #231f1f / #58595b)
+ * airmark — Based on airmark.sg
+ *           (red #f00236 buttons, #c92020 hover, navy #090733 footer,
+ *            text #333333 / #474747)
+ */
+
+/* ---------------------------------------------------------------- */
+/* Indo Airlines                                                     */
+/* ---------------------------------------------------------------- */
+[data-color-theme='indo'] {
+  --background: #ffffff;
+  --foreground: #231f1f;
+  --card: #ffffff;
+  --card-foreground: #231f1f;
+  --popover: #ffffff;
+  --popover-foreground: #231f1f;
+  --primary: #356cb4;
+  --primary-foreground: #ffffff;
+  --secondary: #fef0e1;
+  --secondary-foreground: #8f4706;
+  --muted: #f4f6f9;
+  --muted-foreground: #58595b;
+  --accent: #fde3c6;
+  --accent-foreground: #7a3c05;
+  --destructive: #dc3545;
+  --border: #dde4ee;
+  --input: #dde4ee;
+  --ring: #f89838;
+  --chart-1: #f89838;
+  --chart-2: #356cb4;
+  --chart-3: #ff6b35;
+  --chart-4: #4472ca;
+  --chart-5: #58595b;
+
+  /* Sidebar follows the site's blue footer */
+  --sidebar: #356cb4;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #f89838;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f89838;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #4a7dc0;
+  --sidebar-ring: #f89838;
+}
+
+.dark[data-color-theme='indo'] {
+  --background: #0f1a2b;
+  --foreground: #f2f4f7;
+  --card: #14223a;
+  --card-foreground: #f2f4f7;
+  --popover: #14223a;
+  --popover-foreground: #f2f4f7;
+  --primary: #6a9be0;
+  --primary-foreground: #0b1424;
+  --secondary: #1d2f4d;
+  --secondary-foreground: #f2f4f7;
+  --muted: #1d2f4d;
+  --muted-foreground: #9fb0c8;
+  --accent: #3a2914;
+  --accent-foreground: #fbc68e;
+  --destructive: #f0616f;
+  --border: rgb(255 255 255 / 10%);
+  --input: rgb(255 255 255 / 15%);
+  --ring: #f89838;
+  --chart-1: #f89838;
+  --chart-2: #6a9be0;
+  --chart-3: #ff8a5c;
+  --chart-4: #8fb0ec;
+  --chart-5: #b8bcc4;
+
+  --sidebar: #0b1424;
+  --sidebar-foreground: #f2f4f7;
+  --sidebar-primary: #f89838;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f89838;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgb(255 255 255 / 10%);
+  --sidebar-ring: #f89838;
+}
+
+/* Indo: orange touches like the site (blue buttons turn orange on hover,
+   orange highlights). Scoped so other themes are unaffected. */
+[data-color-theme='indo'] {
+  --indo-orange: #f89838;
+  --indo-orange-strong: #e9831f;
+}
+
+/* Primary (default variant) buttons: blue -> orange on hover */
+[data-color-theme='indo'] [data-slot='button'].bg-primary:hover {
+  background-color: var(--indo-orange);
+  color: #ffffff;
+}
+
+/* Current page in pagination */
+[data-color-theme='indo'] [data-slot='button'][aria-current='page'] {
+  background-color: var(--indo-orange);
+  color: #ffffff;
+}
+
+/* Bar charts use the orange brand color */
+[data-color-theme='indo'] .recharts-bar-rectangle path {
+  fill: var(--indo-orange);
+}
+
+/* Orange brand strip at the top of the sidebar, like the site's hr-bold */
+[data-color-theme='indo'] [data-slot='sidebar-inner'] {
+  border-top: 3px solid var(--indo-orange);
+}
+
+/* ---------------------------------------------------------------- */
+/* Airmark                                                           */
+/* ---------------------------------------------------------------- */
+[data-color-theme='airmark'] {
+  --background: #ffffff;
+  --foreground: #333333;
+  --card: #ffffff;
+  --card-foreground: #333333;
+  --popover: #ffffff;
+  --popover-foreground: #333333;
+  --primary: #f00236;
+  --primary-foreground: #ffffff;
+  --secondary: #f6f6f6;
+  --secondary-foreground: #333333;
+  --muted: #f6f6f6;
+  --muted-foreground: #6b6b6b;
+  --accent: #fde6eb;
+  --accent-foreground: #a3001f;
+  --destructive: #c92020;
+  --border: #e0e0e0;
+  --input: #d9d9d9;
+  --ring: #c92020;
+  --chart-1: #f00236;
+  --chart-2: #090733;
+  --chart-3: #c92020;
+  --chart-4: #474747;
+  --chart-5: #999999;
+
+  /* Sidebar follows the site's navy footer */
+  --sidebar: #090733;
+  --sidebar-foreground: #e6e6ef;
+  --sidebar-primary: #f00236;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1a1850;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #1f1d55;
+  --sidebar-ring: #f00236;
+}
+
+.dark[data-color-theme='airmark'] {
+  --background: #0b0a24;
+  --foreground: #f2f2f5;
+  --card: #121034;
+  --card-foreground: #f2f2f5;
+  --popover: #121034;
+  --popover-foreground: #f2f2f5;
+  --primary: #ff1f4f;
+  --primary-foreground: #ffffff;
+  --secondary: #1c1a45;
+  --secondary-foreground: #f2f2f5;
+  --muted: #1c1a45;
+  --muted-foreground: #a3a2bd;
+  --accent: #3a0d1a;
+  --accent-foreground: #ffb3c2;
+  --destructive: #f0616f;
+  --border: rgb(255 255 255 / 10%);
+  --input: rgb(255 255 255 / 15%);
+  --ring: #ff1f4f;
+  --chart-1: #ff1f4f;
+  --chart-2: #8a87e0;
+  --chart-3: #ff8095;
+  --chart-4: #c4c4d4;
+  --chart-5: #6f6d99;
+
+  --sidebar: #070620;
+  --sidebar-foreground: #e6e6ef;
+  --sidebar-primary: #ff1f4f;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1c1a45;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgb(255 255 255 / 10%);
+  --sidebar-ring: #ff1f4f;
+}

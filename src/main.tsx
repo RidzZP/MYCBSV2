@@ -10,6 +10,7 @@ import { RouterProvider, createRouter } from '@tanstack/react-router'
 import { toast } from 'sonner'
 import { useAuthStore } from '@/stores/auth-store'
 import { handleServerError } from '@/lib/handle-server-error'
+import { PageSkeleton } from '@/components/page-skeleton'
 import { DirectionProvider } from './context/direction-provider'
 import { FontProvider } from './context/font-provider'
 import { ThemeProvider } from './context/theme-provider'
@@ -78,6 +79,10 @@ const router = createRouter({
   context: { queryClient },
   defaultPreload: 'intent',
   defaultPreloadStaleTime: 0,
+  // show a skeleton while a lazy route chunk / loader is pending
+  defaultPendingComponent: PageSkeleton,
+  defaultPendingMs: 200,
+  defaultPendingMinMs: 300,
 })
 
 // Register the router instance for type safety
@@ -104,4 +109,15 @@ if (!rootElement.innerHTML) {
       </QueryClientProvider>
     </StrictMode>
   )
+  // Drop the static boot skeleton from index.html only once React has put
+  // something on screen, so there is never a blank frame in between.
+  const removeBootSkeleton = () =>
+    document.getElementById('boot-skeleton')?.remove()
+  const observer = new MutationObserver(() => {
+    if (rootElement.childElementCount > 0) {
+      removeBootSkeleton()
+      observer.disconnect()
+    }
+  })
+  observer.observe(rootElement, { childList: true })
 }

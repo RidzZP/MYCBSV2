@@ -44,6 +44,7 @@ describe('ConfigDrawer (integration)', () => {
 
     document.documentElement.classList.remove('light', 'dark')
     document.documentElement.removeAttribute('dir')
+    document.documentElement.removeAttribute('data-color-theme')
   })
 
   it('opens the drawer and renders the sections', async () => {
@@ -56,6 +57,7 @@ describe('ConfigDrawer (integration)', () => {
     await expect.element(drawer).toBeInTheDocument()
 
     await expect.element(drawer.getByText(/^Theme$/i)).toBeInTheDocument()
+    await expect.element(drawer.getByText(/^Color Theme$/i)).toBeInTheDocument()
     await expect.element(drawer.getByText(/^Layout$/i)).toBeInTheDocument()
     await expect
       .element(drawer.getByText(/^Sidebar$/i).first())
@@ -68,6 +70,64 @@ describe('ConfigDrawer (integration)', () => {
         })
       )
       .toBeInTheDocument()
+  })
+
+  describe('color theme', () => {
+    it('defaults to standard with no data-color-theme attribute', async () => {
+      const screen = await renderConfigDrawer()
+      await openDrawer(screen)
+
+      await expect
+        .element(screen.getByRole('radio', { name: /select standard/i }))
+        .toHaveAttribute('data-state', 'checked')
+      expect(document.documentElement.hasAttribute('data-color-theme')).toBe(
+        false
+      )
+    })
+
+    it('applies indo and airmark to <html> and cookie', async () => {
+      const screen = await renderConfigDrawer()
+      await openDrawer(screen)
+
+      await userEvent.click(
+        screen.getByRole('radio', { name: /select indo airlines/i })
+      )
+      await vi.waitFor(() =>
+        expect(document.documentElement.getAttribute('data-color-theme')).toBe(
+          'indo'
+        )
+      )
+      expect(getCookie('vite-ui-color-theme')).toBe('indo')
+
+      await userEvent.click(
+        screen.getByRole('radio', { name: /select airmark/i })
+      )
+      await vi.waitFor(() =>
+        expect(document.documentElement.getAttribute('data-color-theme')).toBe(
+          'airmark'
+        )
+      )
+      expect(getCookie('vite-ui-color-theme')).toBe('airmark')
+    })
+
+    it('section reset returns to standard', async () => {
+      const screen = await renderConfigDrawer()
+      await openDrawer(screen)
+
+      await userEvent.click(
+        screen.getByRole('radio', { name: /select airmark/i })
+      )
+      await userEvent.click(
+        screen.getByRole('button', { name: /reset color theme to default/i })
+      )
+
+      await vi.waitFor(() =>
+        expect(document.documentElement.hasAttribute('data-color-theme')).toBe(
+          false
+        )
+      )
+      expect(getCookie('vite-ui-color-theme')).toBe('default')
+    })
   })
 
   describe('theme preference', () => {
@@ -285,6 +345,9 @@ describe('ConfigDrawer (integration)', () => {
 
     await userEvent.click(screen.getByRole('radio', { name: /select dark/i }))
     await userEvent.click(
+      screen.getByRole('radio', { name: /select indo airlines/i })
+    )
+    await userEvent.click(
       screen.getByRole('radio', { name: /select right to left/i })
     )
     await userEvent.click(
@@ -310,6 +373,12 @@ describe('ConfigDrawer (integration)', () => {
     await vi.waitFor(() => expect(getCookie('sidebar_state')).toBe('true'))
     await vi.waitFor(() => expect(getCookie('dir')).toBeUndefined())
     await vi.waitFor(() => expect(getCookie('vite-ui-theme')).toBeUndefined())
+    await vi.waitFor(() =>
+      expect(getCookie('vite-ui-color-theme')).toBeUndefined()
+    )
+    expect(document.documentElement.hasAttribute('data-color-theme')).toBe(
+      false
+    )
     await vi.waitFor(() => expect(getCookie('layout_variant')).toBe('inset'))
     await vi.waitFor(() => expect(getCookie('layout_collapsible')).toBe('icon'))
     await vi.waitFor(() =>
