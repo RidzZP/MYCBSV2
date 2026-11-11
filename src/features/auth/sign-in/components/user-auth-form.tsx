@@ -1,150 +1,160 @@
-import { useState } from 'react'
-import { z } from 'zod'
-import { useForm } from 'react-hook-form'
-import { zodResolver } from '@hookform/resolvers/zod'
+import { useRef, useState } from 'react'
 import { Link, useNavigate } from '@tanstack/react-router'
-import { Loader2, LogIn } from 'lucide-react'
 import { toast } from 'sonner'
-import { IconFacebook, IconGithub } from '@/assets/brand-icons'
 import { useAuthStore } from '@/stores/auth-store'
 import { sleep, cn } from '@/lib/utils'
-import { Button } from '@/components/ui/button'
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from '@/components/ui/form'
-import { Input } from '@/components/ui/input'
-import { PasswordInput } from '@/components/password-input'
+import { DEMO_ACCOUNT, useAccessStore } from '@/features/access/data/store'
+import '../login.css'
 
-const formSchema = z.object({
-  email: z.email({
-    error: (iss) => (iss.input === '' ? 'Please enter your email.' : undefined),
-  }),
-  password: z
-    .string()
-    .min(1, 'Please enter your password.')
-    .min(7, 'Password must be at least 7 characters long.'),
-})
+const expiresIn24h = () => Date.now() + 24 * 60 * 60 * 1000
 
-interface UserAuthFormProps extends React.HTMLAttributes<HTMLFormElement> {
-  redirectTo?: string
+const errorText: Record<string, string> = {
+  'Invalid username or password.': 'Username atau kata sandi salah.',
+  'This account is inactive.': 'Akun ini tidak aktif.',
 }
 
-export function UserAuthForm({
-  className,
-  redirectTo,
-  ...props
-}: UserAuthFormProps) {
-  const [isLoading, setIsLoading] = useState(false)
+type UserAuthFormProps = React.HTMLAttributes<HTMLFormElement>
+
+export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
   const navigate = useNavigate()
   const { auth } = useAuthStore()
+  const login = useAccessStore((s) => s.login)
 
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
-    defaultValues: {
-      email: '',
-      password: '',
-    },
-  })
+  const [username, setUsername] = useState('')
+  const [password, setPassword] = useState('')
+  const [remember, setRemember] = useState(true)
+  const [showPw, setShowPw] = useState(false)
+  const [msg, setMsg] = useState('')
+  const [busy, setBusy] = useState(false)
+  const userRef = useRef<HTMLInputElement>(null)
+  const pwRef = useRef<HTMLInputElement>(null)
 
-  function onSubmit(data: z.infer<typeof formSchema>) {
-    setIsLoading(true)
+  async function onSubmit(e: React.FormEvent) {
+    e.preventDefault()
+    setMsg('')
+    const name = username.trim()
+    if (!name) {
+      setMsg('Masukkan username.')
+      userRef.current?.focus()
+      return
+    }
+    if (!password) {
+      setMsg('Masukkan kata sandi.')
+      pwRef.current?.focus()
+      return
+    }
 
-    toast.promise(sleep(2000), {
-      loading: 'Signing in...',
-      success: () => {
-        setIsLoading(false)
+    setBusy(true)
+    await sleep(600)
+    const result = login(name, password, remember)
+    setBusy(false)
+    if (!result.ok) {
+      setMsg(errorText[result.error] ?? result.error)
+      return
+    }
 
-        // Mock successful authentication with expiry computed at success time
-        const mockUser = {
-          accountNo: 'ACC001',
-          email: data.email,
-          role: ['user'],
-          exp: Date.now() + 24 * 60 * 60 * 1000, // 24 hours from now
-        }
-
-        // Set user and access token
-        auth.setUser(mockUser)
-        auth.setAccessToken('mock-access-token')
-
-        // Redirect to the stored location or default to dashboard
-        const targetPath = redirectTo || '/'
-        navigate({ to: targetPath, replace: true })
-
-        return `Welcome back, ${data.email}!`
-      },
-      error: 'Error',
+    const user = useAccessStore
+      .getState()
+      .users.find((u) => u.username.toLowerCase() === name.toLowerCase())
+    auth.setUser({
+      accountNo: user?.id ?? '',
+      email: user?.email ?? '',
+      role: user?.isMaster ? ['master'] : ['user'],
+      exp: expiresIn24h(),
     })
+    auth.setAccessToken('mock-access-token')
+    toast.success(`Selamat datang kembali, ${user?.name ?? name}!`)
+    navigate({ to: '/workspaces', replace: true })
   }
 
   return (
-    <Form {...form}>
-      <form
-        onSubmit={form.handleSubmit(onSubmit)}
-        className={cn('grid gap-3', className)}
-        {...props}
-      >
-        <FormField
-          control={form.control}
-          name='email'
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Email</FormLabel>
-              <FormControl>
-                <Input placeholder='name@example.com' {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
+    <form
+      noValidate
+      onSubmit={onSubmit}
+      className={cn('mi-login-form', className)}
+      {...props}
+    >
+      <h1>Selamat datang kembali</h1>
+      <p className='mi-lead'>Masuk dengan username dan kata sandi.</p>
+
+      <label htmlFor='username'>Username</label>
+      <div className='mi-field'>
+        <input
+          ref={userRef}
+          id='username'
+          name='username'
+          type='text'
+          className='mi-input'
+          autoComplete='username'
+          autoCapitalize='none'
+          spellCheck={false}
+          placeholder='Masukkan username'
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
+          autoFocus
         />
-        <FormField
-          control={form.control}
+      </div>
+
+      <div className='mi-row'>
+        <label htmlFor='password'>Kata sandi</label>
+        <Link to='/forgot-password'>Lupa kata sandi?</Link>
+      </div>
+      <div className='mi-field'>
+        <input
+          ref={pwRef}
+          id='password'
           name='password'
-          render={({ field }) => (
-            <FormItem className='relative'>
-              <FormLabel>Password</FormLabel>
-              <FormControl>
-                <PasswordInput placeholder='********' {...field} />
-              </FormControl>
-              <FormMessage />
-              <Link
-                to='/forgot-password'
-                className='absolute inset-e-0 -top-0.5 text-sm font-medium text-muted-foreground hover:opacity-75'
-              >
-                Forgot password?
-              </Link>
-            </FormItem>
-          )}
+          type={showPw ? 'text' : 'password'}
+          className='mi-input mi-has-toggle'
+          autoComplete='current-password'
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
         />
-        <Button className='mt-2' disabled={isLoading}>
-          {isLoading ? <Loader2 className='animate-spin' /> : <LogIn />}
-          Sign in
-        </Button>
+        <button
+          type='button'
+          className='mi-toggle-pw'
+          aria-label={
+            showPw ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'
+          }
+          aria-pressed={showPw}
+          onClick={() => setShowPw((v) => !v)}
+        >
+          <svg
+            width='18'
+            height='18'
+            viewBox='0 0 24 24'
+            fill='none'
+            stroke='currentColor'
+            strokeWidth='2'
+            aria-hidden='true'
+          >
+            <path d='M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z' />
+            <circle cx='12' cy='12' r='3' />
+            {showPw && <path d='M3 3l18 18' />}
+          </svg>
+        </button>
+      </div>
 
-        <div className='relative my-2'>
-          <div className='absolute inset-0 flex items-center'>
-            <span className='w-full border-t' />
-          </div>
-          <div className='relative flex justify-center text-xs uppercase'>
-            <span className='bg-background px-2 text-muted-foreground'>
-              Or continue with
-            </span>
-          </div>
-        </div>
+      <label className='mi-check'>
+        <input
+          type='checkbox'
+          name='remember'
+          checked={remember}
+          onChange={(e) => setRemember(e.target.checked)}
+        />
+        Tetap masuk di perangkat ini
+      </label>
 
-        <div className='grid grid-cols-2 gap-2'>
-          <Button variant='outline' type='button' disabled={isLoading}>
-            <IconGithub className='h-4 w-4' /> GitHub
-          </Button>
-          <Button variant='outline' type='button' disabled={isLoading}>
-            <IconFacebook className='h-4 w-4' /> Facebook
-          </Button>
-        </div>
-      </form>
-    </Form>
+      <button className='mi-btn' type='submit' disabled={busy}>
+        {busy ? 'Memproses…' : 'Masuk'}
+      </button>
+      <p className='mi-msg' role='alert'>
+        {msg}
+      </p>
+      <p className='mi-demo'>
+        Akun demo: <b>{DEMO_ACCOUNT.username}</b> /{' '}
+        <b>{DEMO_ACCOUNT.password}</b>
+      </p>
+    </form>
   )
 }

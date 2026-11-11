@@ -14,18 +14,19 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from '@/components/ui/tooltip'
+import { rowActionsGrid } from '@/components/row-actions'
 import { formatAwb } from '../data/awb'
 import { dimsVolumeWeight, fmt } from '../data/calc'
 import {
   bookingStatuses,
   bookingTypes,
   cargoAttributes,
-  groupCellStyle,
+  groupById,
   priorities,
   TENTATIVE_COLOR,
 } from '../data/constants'
 import { staffById } from '../data/mock'
-import { type Booking } from '../data/schema'
+import { type Booking, bookingLegs } from '../data/schema'
 import { canModify } from './helpers'
 
 type BookingsGridProps = {
@@ -90,9 +91,9 @@ export function BookingsGrid({
   return (
     <div className='overflow-x-auto rounded-md border'>
       <Table className='text-xs'>
-        <TableHeader className='bg-[#000084] [&_th]:font-bold [&_th]:text-white'>
-          <TableRow className='hover:bg-transparent'>
-            <TableHead className='w-20' />
+        <TableHeader>
+          <TableRow>
+            <TableHead className='w-px text-center'>Action</TableHead>
             <TableHead>ID</TableHead>
             <TableHead>Agent</TableHead>
             <TableHead>AWB</TableHead>
@@ -106,7 +107,7 @@ export function BookingsGrid({
           </TableRow>
         </TableHeader>
         <TableBody>
-          {bookings.map((b, i) => {
+          {bookings.map((b) => {
             const own = canModify(b)
             const agent = staffById(b.agentId)
             const tentative = b.statusId === 1
@@ -115,27 +116,31 @@ export function BookingsGrid({
               <TableRow
                 key={b.id}
                 data-testid='booking-row'
-                className={cn(
-                  'align-top',
-                  i % 2 ? 'bg-[#DCDCDC]/60' : 'bg-[#EEEEEE]/60',
-                  'dark:bg-transparent',
-                  selected && 'outline-2 -outline-offset-2 outline-[#008A8C]'
-                )}
+                data-state={selected ? 'selected' : undefined}
+                className='align-top'
                 style={tentative ? { color: TENTATIVE_COLOR } : undefined}
               >
-                <TableCell>
-                  <div className='grid grid-cols-2 gap-0.5'>
+                <TableCell className='w-px border-e'>
+                  <div className={rowActionsGrid}>
                     {own && (
                       <>
-                        <Act label='Select' onClick={() => onSelect(b)}>
+                        <Act
+                          label='Select'
+                          className='text-sky-600 dark:text-sky-400'
+                          onClick={() => onSelect(b)}
+                        >
                           <Crosshair />
                         </Act>
-                        <Act label='Edit' onClick={() => onEdit(b)}>
+                        <Act
+                          label='Edit'
+                          className='text-orange-500'
+                          onClick={() => onEdit(b)}
+                        >
                           <Pencil />
                         </Act>
                         <Act
                           label='Delete'
-                          className='text-red-600'
+                          className='text-destructive'
                           onClick={() => onDelete(b)}
                         >
                           <Trash2 />
@@ -145,7 +150,7 @@ export function BookingsGrid({
                     {b.statusId !== 3 && (
                       <Act
                         label='Confirm'
-                        className='text-green-600'
+                        className='text-emerald-600 dark:text-emerald-400'
                         onClick={() => onConfirm(b)}
                       >
                         <Check />
@@ -160,7 +165,7 @@ export function BookingsGrid({
                   {agent?.loginId ?? '-'}
                 </TableCell>
                 <TableCell>
-                  <pre className='min-h-10 w-32 rounded-sm bg-[#CCCCCC] p-1 font-mono text-[11px] whitespace-pre-wrap text-[#666666]'>
+                  <pre className='min-h-10 w-32 rounded-sm bg-muted p-1 font-mono text-[11px] whitespace-pre-wrap text-muted-foreground'>
                     {b.awbNbrs.map(formatAwb).join('\n')}
                   </pre>
                 </TableCell>
@@ -177,39 +182,41 @@ export function BookingsGrid({
                   <b>Priority:</b> {nameOf(priorities, b.priorityId)}
                 </TableCell>
                 <TableCell className='whitespace-nowrap'>
-                  <b>Flt 1:</b> {b.fltNbr1} {b.fltDate1}
-                  <br />
-                  <b>Flt 2:</b> {b.fltNbr2 || '-'} {b.fltDate2}
+                  {bookingLegs(b).map((l, n) => (
+                    <div key={n}>
+                      <b>Flt {n + 1}:</b> {l.fltNbr} {l.fltDate}
+                    </div>
+                  ))}
                 </TableCell>
-                <TableCell>
-                  {b.startStn}
-                  <br />
-                  {b.viaStn || '-'}
-                  <br />
-                  {b.endStn}
+                <TableCell className='whitespace-nowrap'>
+                  {[bookingLegs(b)[0]?.from, ...bookingLegs(b).map((l) => l.to)]
+                    .filter(Boolean)
+                    .join(' → ')}
                 </TableCell>
                 <TableCell className='min-w-44'>
                   {b.dims.length > 0 && (
-                    <table className='mb-1 w-full border text-center text-[11px]'>
-                      <thead className='bg-muted'>
-                        <tr>
-                          <th>Qty</th>
-                          <th>L</th>
-                          <th>W</th>
-                          <th>H</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {b.dims.map((d) => (
-                          <tr key={d.id}>
-                            <td>{d.qty}</td>
-                            <td>{d.l}</td>
-                            <td>{d.w}</td>
-                            <td>{d.h}</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
+                    <div className='mb-1 rounded-sm border'>
+                      <Table className='text-center text-[11px] [&_td]:h-auto [&_td]:px-1 [&_td]:py-0.5 [&_th]:h-6 [&_th]:px-1 [&_th]:text-center'>
+                        <TableHeader>
+                          <TableRow>
+                            <TableHead>Qty</TableHead>
+                            <TableHead>L</TableHead>
+                            <TableHead>W</TableHead>
+                            <TableHead>H</TableHead>
+                          </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                          {b.dims.map((d) => (
+                            <TableRow key={d.id}>
+                              <TableCell>{d.qty}</TableCell>
+                              <TableCell>{d.l}</TableCell>
+                              <TableCell>{d.w}</TableCell>
+                              <TableCell>{d.h}</TableCell>
+                            </TableRow>
+                          ))}
+                        </TableBody>
+                      </Table>
+                    </div>
                   )}
                   TTL W(kg): {fmt(b.weight)}
                   <br />
@@ -217,11 +224,17 @@ export function BookingsGrid({
                   <br />
                   TTL Vol Wgt: {fmt(dimsVolumeWeight(b.dims))}
                 </TableCell>
-                <TableCell
-                  className='text-center font-semibold whitespace-nowrap'
-                  style={groupCellStyle(b.bookingGroup)}
-                >
-                  #PAG : {b.estPag}
+                <TableCell className='text-center whitespace-nowrap'>
+                  <span
+                    className='inline-block rounded px-1.5 py-0.5 font-semibold'
+                    style={{
+                      backgroundColor: groupById(b.bookingGroup)?.color,
+                      color: b.bookingGroup === 2 ? '#fff' : '#000',
+                    }}
+                    title={groupById(b.bookingGroup)?.name}
+                  >
+                    #PAG : {b.estPag}
+                  </span>
                 </TableCell>
                 <TableCell>
                   <div className='grid grid-cols-3 gap-x-2 gap-y-0.5'>

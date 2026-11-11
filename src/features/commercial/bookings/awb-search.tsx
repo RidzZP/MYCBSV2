@@ -11,6 +11,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table'
+import { rowActionsGrid } from '@/components/row-actions'
 import { formatAwb, normalizeAwb } from '../data/awb'
 import { staffById } from '../data/mock'
 import { type Booking } from '../data/schema'
@@ -68,12 +69,7 @@ export function AwbSearch({ onPick, onClear, locked }: AwbSearchProps) {
           <Button type='submit' size='sm'>
             <Search /> GO
           </Button>
-          <Button
-            type='button'
-            size='sm'
-            className='bg-yellow-400 text-black hover:bg-yellow-300'
-            onClick={clear}
-          >
+          <Button type='button' size='sm' variant='outline' onClick={clear}>
             <X /> Clear Search
           </Button>
           {locked && (
@@ -90,9 +86,9 @@ export function AwbSearch({ onPick, onClear, locked }: AwbSearchProps) {
         {results && results.length > 0 && (
           <div className='overflow-x-auto rounded-md border'>
             <Table className='text-xs'>
-              <TableHeader className='bg-[#000084] [&_th]:font-bold [&_th]:text-white'>
-                <TableRow className='hover:bg-transparent'>
-                  <TableHead className='w-10' />
+              <TableHeader>
+                <TableRow>
+                  <TableHead className='w-px text-center'>Action</TableHead>
                   <TableHead>Name</TableHead>
                   <TableHead>AWB Nbr</TableHead>
                   <TableHead>Customer</TableHead>
@@ -110,16 +106,18 @@ export function AwbSearch({ onPick, onClear, locked }: AwbSearchProps) {
               <TableBody>
                 {results.map((b) => (
                   <TableRow key={b.id} data-testid='awb-result'>
-                    <TableCell>
-                      <Button
-                        size='icon'
-                        variant='outline'
-                        className='size-7'
-                        aria-label={`Select booking ${b.id}`}
-                        onClick={() => onPick(b)}
-                      >
-                        <MousePointerClick className='size-4' />
-                      </Button>
+                    <TableCell className='w-px border-e'>
+                      <div className={rowActionsGrid}>
+                        <Button
+                          size='icon'
+                          variant='outline'
+                          className='size-7 text-sky-600 dark:text-sky-400'
+                          aria-label={`Select booking ${b.id}`}
+                          onClick={() => onPick(b)}
+                        >
+                          <MousePointerClick className='size-4' />
+                        </Button>
+                      </div>
                     </TableCell>
                     <TableCell>{staffById(b.agentId)?.name ?? '-'}</TableCell>
                     <TableCell className='font-mono whitespace-pre'>

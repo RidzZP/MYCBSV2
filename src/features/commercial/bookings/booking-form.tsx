@@ -1,11 +1,16 @@
 import { useMemo, useState } from 'react'
 import { format } from 'date-fns'
-import { Calculator, ListPlus, Save } from 'lucide-react'
+import { Calculator, ChevronDown, ListPlus, Save } from 'lucide-react'
 import { toast } from 'sonner'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Checkbox } from '@/components/ui/checkbox'
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from '@/components/ui/collapsible'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import {
@@ -21,7 +26,6 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
-import { parseSkedDate } from '@/features/flight-sked/data/flight-segments'
 import { type FlightSegment } from '@/features/flight-sked/data/schema'
 import { awbIssueLabel, formatAwb, validateAwb } from '../data/awb'
 import { calculatePag, calculateRevenue, dimsQty, fmt } from '../data/calc'
@@ -34,13 +38,19 @@ import {
   currencies,
   priorities,
 } from '../data/constants'
-import { currentUser, getFlightsByDate, nextBookingId } from '../data/mock'
-import { type Booking, type BookingRates } from '../data/schema'
+import { currentUser, nextBookingId } from '../data/mock'
+import {
+  applyLegs,
+  type Booking,
+  bookingLegs,
+  type BookingRates,
+} from '../data/schema'
 import { useCommercialStore } from '../data/store'
 import { saveBooking } from './actions'
 import { CreateCompanyDialog } from './create-company-dialog'
 import { CustomerCombobox } from './customer-combobox'
 import { DimsEditor } from './dims-editor'
+import { FlightLegs } from './flight-legs'
 import {
   type BookingDraft,
   emptyDraft,
@@ -49,7 +59,7 @@ import {
   splitAwbs,
 } from './helpers'
 import { NumberInput } from './number-input'
-import { SecondFlightPicker } from './second-flight-picker'
+import { SkedDateInput } from './sked-date-input'
 
 type BookingFormProps = {
   mode: 'new' | 'update'
@@ -60,36 +70,56 @@ type BookingFormProps = {
 }
 
 const theme = {
-  new: {
-    title: 'Create New Bookings',
-    header: 'bg-[#00FF00] text-black',
-    secondTitle: 'Second Flight',
-    save: 'Save New Booking',
-    saveClass: 'bg-[#33CC33] text-white hover:bg-[#2DB82D]',
-  },
-  update: {
-    title: 'Selected Booking',
-    header: 'bg-[#FF9900] text-black',
-    secondTitle: 'Onward Flight',
-    save: 'UPDATE Booking',
-    saveClass: 'bg-[#FF9900] text-black hover:bg-[#E68A00]',
-  },
+  new: { title: 'Create New Booking', save: 'Save New Booking' },
+  update: { title: 'Selected Booking', save: 'Update Booking' },
 } as const
 
+type SectionId =
+  | 'flight'
+  | 'trans'
+  | 'cargo'
+  | 'dims'
+  | 'remarks'
+  | 'classes'
+  | 'rates'
+  | 'status'
+
+/** Accordion section (open state is owned by the form for "Expand all"). */
 function Section({
   title,
+  open,
+  onOpenChange,
   children,
   className,
+  testId,
 }: {
   title: string
+  open: boolean
+  onOpenChange: (open: boolean) => void
   children: React.ReactNode
   className?: string
+  testId?: string
 }) {
   return (
-    <fieldset className={cn('rounded-md border p-3', className)}>
-      <legend className='px-1 text-sm font-semibold'>{title}</legend>
-      {children}
-    </fieldset>
+    <Collapsible
+      open={open}
+      onOpenChange={onOpenChange}
+      className={cn('rounded-md border', className)}
+      data-testid={testId}
+    >
+      <CollapsibleTrigger className='flex w-full items-center gap-2 px-3 py-2 text-start text-sm font-semibold hover:bg-muted/50'>
+        <ChevronDown
+          className={cn(
+            'size-4 shrink-0 transition-transform',
+            !open && '-rotate-90'
+          )}
+        />
+        {title}
+      </CollapsibleTrigger>
+      <CollapsibleContent className='border-t p-3'>
+        {children}
+      </CollapsibleContent>
+    </Collapsible>
   )
 }
 
@@ -128,7 +158,9 @@ export function BookingForm({
   const partners = useCommercialStore((s) => s.partners)
 
   const [draft, setDraft] = useState<BookingDraft>(() =>
-    booking ? structuredClone(booking) : emptyDraft(flight)
+    booking
+      ? { ...structuredClone(booking), legs: bookingLegs(booking) }
+      : emptyDraft(flight)
   )
   const [awbText, setAwbText] = useState(
     booking ? booking.awbNbrs.map(formatAwb).join('\n') : ''
@@ -138,20 +170,10 @@ export function BookingForm({
 
   const set = <K extends keyof BookingDraft>(key: K, value: BookingDraft[K]) =>
     setDraft((d) => ({ ...d, [key]: value }))
-  const setRate = <K extends keyof BookingRates>(key: K, value: BookingRates[K]) =>
-    setDraft((d) => ({ ...d, rates: { ...d.rates, [key]: value } }))
-
-  /** Flight 1 segment (update mode may move the booking to another flight). */
-  const first = useMemo(() => {
-    if (draft.fltNbr1 === flight.fltNbr && draft.fltDate1 === flight.startDate)
-      return flight
-    if (!isSkedDate(draft.fltDate1)) return null
-    return (
-      getFlightsByDate(parseSkedDate(draft.fltDate1)).find(
-        (f) => f.fltNbr === draft.fltNbr1
-      ) ?? null
-    )
-  }, [draft.fltNbr1, draft.fltDate1, flight])
+  const setRate = <K extends keyof BookingRates>(
+    key: K,
+    value: BookingRates[K]
+  ) => setDraft((d) => ({ ...d, rates: { ...d.rates, [key]: value } }))
 
   const qtyMismatch = draft.dims.length > 0 && draft.qty !== dimsQty(draft.dims)
 
@@ -222,34 +244,20 @@ export function BookingForm({
       }
     })
 
-  const pickSecond = (f: FlightSegment | null) => {
-    if (!first) return
-    setDraft((d) =>
-      f
-        ? {
-            ...d,
-            fltNbr2: f.fltNbr,
-            fltDate2: f.startDate,
-            viaStn: first.stnEnd,
-            endStn: f.stnEnd,
-          }
-        : { ...d, fltNbr2: '', fltDate2: '', viaStn: '', endStn: first.stnEnd }
-    )
-  }
-
   const save = () => {
     const errs: string[] = []
     if (!draft.customerName) errs.push('Customer is required.')
     if (draft.weight <= 0) errs.push('Total weight must be greater than 0.')
     if (qtyMismatch)
       errs.push("Total quantity doesn't match with detail quantity.")
-    if (!draft.fltNbr1.trim()) errs.push('Flight 1 number is required.')
-    if (!isSkedDate(draft.fltDate1))
-      errs.push('Flight 1 date must be in dd-MMM-yy format (e.g. 05-Nov-26).')
-    if (draft.fltNbr2.trim() && !isSkedDate(draft.fltDate2))
-      errs.push('Flight 2 date must be in dd-MMM-yy format.')
-    if (!draft.startStn.trim() || !draft.endStn.trim())
-      errs.push('Start and End station are required.')
+    draft.legs.forEach((l, i) => {
+      const n = i + 1
+      if (!l.fltNbr.trim()) errs.push(`Leg ${n}: flight number is required.`)
+      if (!isSkedDate(l.fltDate))
+        errs.push(`Leg ${n}: flight date is required.`)
+      if (!l.from.trim() || !l.to.trim())
+        errs.push(`Leg ${n}: From and To station are required.`)
+    })
     setErrors(errs)
     if (errs.length) return
 
@@ -259,15 +267,15 @@ export function BookingForm({
     rates.estimatedRevenue = calculateRevenue(rates)
 
     const now = new Date()
+    const legs = draft.legs.map((l) => ({
+      fltNbr: l.fltNbr.trim(),
+      fltDate: l.fltDate,
+      from: l.from.trim().toUpperCase(),
+      to: l.to.trim().toUpperCase(),
+    }))
     const saved: Booking = {
-      ...draft,
+      ...applyLegs(draft, legs),
       awbNbrs: splitAwbs(awbText).map((a) => a.replace(/[\s-]/g, '')),
-      fltNbr1: draft.fltNbr1.trim(),
-      fltNbr2: draft.fltNbr2.trim(),
-      fltDate2: draft.fltNbr2.trim() ? draft.fltDate2 : '',
-      startStn: draft.startStn.trim().toUpperCase(),
-      viaStn: draft.viaStn.trim().toUpperCase(),
-      endStn: draft.endStn.trim().toUpperCase(),
       rates,
       id: booking?.id ?? nextBookingId(),
       agentId: booking?.agentId ?? currentUser.agentId,
@@ -291,70 +299,78 @@ export function BookingForm({
 
   const onlyNew = mode === 'new'
 
+  // all sections open by default; Trans-shipment only when it has a value
+  const [openMap, setOpenMap] = useState<Record<SectionId, boolean>>(() => ({
+    flight: true,
+    trans: [
+      draft.inwardFltNbr,
+      draft.inwardFltDate,
+      draft.outwardFltNbr,
+      draft.outwardFltDate,
+    ].some(Boolean),
+    cargo: true,
+    dims: true,
+    remarks: true,
+    classes: true,
+    rates: true,
+    status: true,
+  }))
+  // "Expand all" intent: checked by default, toggling opens/closes every section
+  const [expandAll, setExpandAll] = useState(true)
+  const sec = (id: SectionId) => ({
+    open: openMap[id],
+    onOpenChange: (o: boolean) => setOpenMap((m) => ({ ...m, [id]: o })),
+  })
+  const setAll = (o: boolean) =>
+    setOpenMap(
+      (m) =>
+        Object.fromEntries(Object.keys(m).map((k) => [k, o])) as Record<
+          SectionId,
+          boolean
+        >
+    )
+
   return (
     <Card className='gap-0 overflow-hidden py-0' data-testid={`${p}-form`}>
-      <div className={cn('px-4 py-2 font-bold', t.header)}>{t.title}</div>
-      <CardContent className='flex flex-col gap-4 p-4'>
-        {/* Flight details (folds the legacy inline edit into update mode) */}
-        <Section title='Flight Details'>
-          <div className='grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7'>
-            <Field label='Flight 1' htmlFor={`${p}-flt1`}>
-              <Input
-                id={`${p}-flt1`}
-                value={draft.fltNbr1}
-                readOnly={onlyNew}
-                maxLength={15}
-                onChange={(e) => set('fltNbr1', e.target.value.toUpperCase())}
-              />
-            </Field>
-            <Field label='Flight 1 Date' htmlFor={`${p}-fltd1`}>
-              <Input
-                id={`${p}-fltd1`}
-                value={draft.fltDate1}
-                readOnly={onlyNew}
-                maxLength={10}
-                placeholder='dd-MMM-yy'
-                onChange={(e) => set('fltDate1', e.target.value)}
-              />
-            </Field>
-            <Field label='Flight 2' htmlFor={`${p}-flt2`}>
-              <Input
-                id={`${p}-flt2`}
-                value={draft.fltNbr2}
-                readOnly={onlyNew}
-                maxLength={15}
-                onChange={(e) => set('fltNbr2', e.target.value.toUpperCase())}
-              />
-            </Field>
-            <Field label='Flight 2 Date' htmlFor={`${p}-fltd2`}>
-              <Input
-                id={`${p}-fltd2`}
-                value={draft.fltDate2}
-                readOnly={onlyNew}
-                maxLength={10}
-                placeholder='dd-MMM-yy'
-                onChange={(e) => set('fltDate2', e.target.value)}
-              />
-            </Field>
-            {(['startStn', 'viaStn', 'endStn'] as const).map((k) => (
-              <Field
-                key={k}
-                label={{ startStn: 'Start', viaStn: 'VIA', endStn: 'End' }[k]}
-                htmlFor={`${p}-${k}`}
-              >
-                <Input
-                  id={`${p}-${k}`}
-                  value={draft[k]}
-                  readOnly={onlyNew}
-                  maxLength={4}
-                  onChange={(e) => set(k, e.target.value.toUpperCase())}
-                />
-              </Field>
-            ))}
-          </div>
+      <div className='flex items-center justify-between gap-2 border-b bg-muted/60 px-4 py-2.5'>
+        <span className='font-semibold'>
+          {t.title}
+          {booking && (
+            <span className='ms-2 font-normal text-muted-foreground'>
+              #{booking.id}
+            </span>
+          )}
+        </span>
+        <label
+          htmlFor={`${p}-expand-all`}
+          className='flex cursor-pointer items-center gap-2 text-sm'
+        >
+          <Checkbox
+            id={`${p}-expand-all`}
+            checked={expandAll}
+            onCheckedChange={(v) => {
+              setExpandAll(v === true)
+              setAll(v === true)
+            }}
+          />
+          Expand all
+        </label>
+      </div>
+      <CardContent className='flex flex-col gap-3 p-4'>
+        <Section
+          title='Flight Details'
+          {...sec('flight')}
+          testId={`${p}-sec-flight`}
+        >
+          <FlightLegs
+            idPrefix={p}
+            legs={draft.legs}
+            lockFirst={onlyNew}
+            onChange={(legs) => set('legs', legs)}
+          />
         </Section>
 
-        <Section title='Trans-shipment'>
+        <Section title='Trans-shipment' {...sec('trans')}>
           <div className='grid grid-cols-2 gap-3 sm:grid-cols-4'>
             {(
               [
@@ -365,34 +381,27 @@ export function BookingForm({
               ] as const
             ).map(([k, label]) => (
               <Field key={k} label={label} htmlFor={`${p}-${k}`}>
-                <Input
-                  id={`${p}-${k}`}
-                  value={draft[k]}
-                  maxLength={10}
-                  onChange={(e) => set(k, e.target.value)}
-                />
+                {k.endsWith('Date') ? (
+                  <SkedDateInput
+                    id={`${p}-${k}`}
+                    value={draft[k]}
+                    clearable
+                    onChange={(v) => set(k, v)}
+                  />
+                ) : (
+                  <Input
+                    id={`${p}-${k}`}
+                    value={draft[k]}
+                    maxLength={10}
+                    onChange={(e) => set(k, e.target.value.toUpperCase())}
+                  />
+                )}
               </Field>
             ))}
           </div>
         </Section>
 
-        <Section title={t.secondTitle}>
-          {first ? (
-            <SecondFlightPicker
-              first={first}
-              fltNbr2={draft.fltNbr2}
-              fltDate2={draft.fltDate2}
-              onPick={pickSecond}
-            />
-          ) : (
-            <p className='text-xs text-muted-foreground'>
-              Flight 1 is not in the published schedule — enter Flight 2
-              manually above.
-            </p>
-          )}
-        </Section>
-
-        <Section title='Cargo Description'>
+        <Section title='Cargo Description' {...sec('cargo')}>
           <div className='grid gap-3 sm:grid-cols-2 lg:grid-cols-4'>
             <Field label='Booking Type' htmlFor={`${p}-type`}>
               <Select
@@ -528,7 +537,7 @@ export function BookingForm({
           </div>
         </Section>
 
-        <Section title='Cargo Dimensions'>
+        <Section title='Cargo Dimensions' {...sec('dims')}>
           <div className='flex flex-col gap-3'>
             <div className='grid grid-cols-3 gap-3 sm:w-fit sm:grid-cols-[repeat(3,9rem)]'>
               <Field label='Ttl Wgt (kg) *' htmlFor={`${p}-wgt`}>
@@ -569,7 +578,11 @@ export function BookingForm({
               <Button type='button' variant='outline' onClick={calcPag}>
                 <Calculator /> Calculate Volume &amp; Estimated Cargo PAG Size
               </Button>
-              <Field label='TTL Vol (cbm)' htmlFor={`${p}-vol`} className='w-32'>
+              <Field
+                label='TTL Vol (cbm)'
+                htmlFor={`${p}-vol`}
+                className='w-32'
+              >
                 <NumberInput
                   id={`${p}-vol`}
                   value={draft.volume}
@@ -593,7 +606,7 @@ export function BookingForm({
         </Section>
 
         <div className='grid gap-4 lg:grid-cols-2'>
-          <Section title='Remarks'>
+          <Section title='Remarks' {...sec('remarks')}>
             <div className='grid gap-3'>
               <Field label='Instructions to Ground Ops' htmlFor={`${p}-gh`}>
                 <Textarea
@@ -615,7 +628,7 @@ export function BookingForm({
               </Field>
             </div>
           </Section>
-          <Section title='Cargo Classifications'>
+          <Section title='Cargo Classifications' {...sec('classes')}>
             <div className='grid grid-cols-2 gap-2 sm:grid-cols-3'>
               {cargoAttributes.map((a) => (
                 <label
@@ -636,7 +649,7 @@ export function BookingForm({
         </div>
 
         {currentUser.fCommercialRevenue === 1 && (
-          <Section title='Cargo Rates'>
+          <Section title='Cargo Rates' {...sec('rates')}>
             <div className='grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6'>
               <Field label='Total Wgt (kg)' htmlFor={`${p}-r-twgt`}>
                 <Input id={`${p}-r-twgt`} value={fmt(draft.weight)} readOnly />
@@ -723,7 +736,7 @@ export function BookingForm({
           </Section>
         )}
 
-        <Section title='Booking Status'>
+        <Section title='Booking Status' {...sec('status')}>
           <div className='grid gap-3 sm:grid-cols-[12rem_1fr]'>
             <Field label='Status' htmlFor={`${p}-status`}>
               <Select
@@ -767,7 +780,11 @@ export function BookingForm({
         )}
 
         <div className='flex justify-end'>
-          <Button type='button' className={t.saveClass} onClick={save}>
+          <Button
+            type='button'
+            variant={mode === 'new' ? 'success' : 'warning'}
+            onClick={save}
+          >
             <Save /> {t.save}
           </Button>
         </div>

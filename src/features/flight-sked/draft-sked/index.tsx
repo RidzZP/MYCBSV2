@@ -32,6 +32,7 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip'
 import { ConfirmDialog } from '@/components/confirm-dialog'
+import { rowActionsGrid } from '@/components/row-actions'
 import { SkedPage } from '../components/sked-page'
 import { TableSkeleton } from '../components/sked-skeleton'
 import { type DraftHeader, initialDrafts } from './data'
@@ -139,16 +140,10 @@ export function DraftSked() {
       description='Create, revise, approve and publish weekly flight schedules.'
       actions={
         <div className='flex gap-2'>
-          <Button
-            className='bg-emerald-600 text-white hover:bg-emerald-700'
-            onClick={() => setForm({ mode: 'new' })}
-          >
+          <Button variant='success' onClick={() => setForm({ mode: 'new' })}>
             <FilePlus2 /> NEW VERSION
           </Button>
-          <Button
-            variant='secondary'
-            onClick={() => setForm({ mode: 'update' })}
-          >
+          <Button variant='warning' onClick={() => setForm({ mode: 'update' })}>
             <FilePenLine /> UPDATE / REVISION
           </Button>
         </div>
@@ -194,9 +189,9 @@ export function DraftSked() {
             <>
               <div className='overflow-x-auto rounded-md border'>
                 <Table>
-                  <TableHeader className='bg-muted'>
+                  <TableHeader>
                     <TableRow>
-                      <TableHead>Actions</TableHead>
+                      <TableHead className='w-px text-center'>Action</TableHead>
                       <TableHead>Version</TableHead>
                       <TableHead>Period Date</TableHead>
                       <TableHead>Uploaded On</TableHead>
@@ -220,8 +215,8 @@ export function DraftSked() {
                       const approved = d.approvalStatus === 'Approved'
                       return (
                         <TableRow key={d.id}>
-                          <TableCell>
-                            <div className='flex gap-1'>
+                          <TableCell className='w-px border-e'>
+                            <div className={rowActionsGrid}>
                               {d.isDraft && (
                                 <ActionButton
                                   label={approved ? 'Unapprove' : 'Approve'}

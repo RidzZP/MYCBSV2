@@ -15,6 +15,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from '@/components/ui/tooltip'
+import { rowActionsGrid } from '@/components/row-actions'
 import { PagUtilization } from '@/features/flight-sked/components/pag-utilization'
 import { type FlightSegment } from '@/features/flight-sked/data/schema'
 import { bookingGroups } from '../data/constants'
@@ -30,6 +31,8 @@ import {
 } from './helpers'
 
 const OVER = 'font-semibold text-red-600'
+
+const fmtKg = (kg: number) => `${Math.round(kg).toLocaleString('en-US')} kg`
 
 /** Top row: allotted PAG per airline as circles, padded with empty circles. */
 export function AllotmentIcons({
@@ -106,11 +109,12 @@ export function FlightsGrid({
     )
 
   return (
-    <div className='overflow-x-auto rounded-md border'>
+    // fixed-height scroll area with a sticky header keeps the page short
+    <div className='max-h-[34rem] overflow-auto rounded-md border [&_[data-slot=table-container]]:overflow-visible'>
       <Table className='text-xs'>
-        <TableHeader className='bg-[#000084] [&_th]:font-bold [&_th]:text-white'>
-          <TableRow className='hover:bg-transparent'>
-            <TableHead className='w-10' />
+        <TableHeader className='sticky top-0 z-10'>
+          <TableRow>
+            <TableHead className='w-px text-center'>Action</TableHead>
             <TableHead>Tail</TableHead>
             <TableHead>Flight</TableHead>
             <TableHead>Route</TableHead>
@@ -120,6 +124,7 @@ export function FlightsGrid({
               Bookings
             </TableHead>
             <TableHead>PAG</TableHead>
+            <TableHead>Normal / Interline</TableHead>
             <TableHead className='text-center'>
               PAG Allocation
               <br />
@@ -138,30 +143,28 @@ export function FlightsGrid({
           </TableRow>
         </TableHeader>
         <TableBody>
-          {rows.map(({ f, load, cap, allotment }, i) => {
+          {rows.map(({ f, load, cap, allotment }) => {
             const selected = flightKey(f) === selectedKey
             return (
               <TableRow
                 key={flightKey(f)}
                 data-testid='flight-row'
-                className={cn(
-                  i % 2 ? 'bg-[#DCDCDC]/60' : 'bg-[#EEEEEE]/60',
-                  'dark:bg-transparent',
-                  selected &&
-                    'bg-[#008A8C] font-bold text-white hover:bg-[#008A8C] dark:bg-[#008A8C]'
-                )}
+                data-state={selected ? 'selected' : undefined}
+                className={cn(selected && 'font-semibold')}
               >
-                <TableCell>
-                  <Button
-                    size='icon'
-                    variant={selected ? 'secondary' : 'outline'}
-                    className='size-7'
-                    aria-label={`Select ${f.fltNbr}`}
-                    disabled={locked && !selected}
-                    onClick={() => onSelect(f)}
-                  >
-                    <MousePointerClick className='size-4' />
-                  </Button>
+                <TableCell className='w-px border-e'>
+                  <div className={rowActionsGrid}>
+                    <Button
+                      size='icon'
+                      variant={selected ? 'default' : 'outline'}
+                      className='size-7'
+                      aria-label={`Select ${f.fltNbr}`}
+                      disabled={locked && !selected}
+                      onClick={() => onSelect(f)}
+                    >
+                      <MousePointerClick className='size-4' />
+                    </Button>
+                  </div>
                 </TableCell>
                 <TableCell className='font-medium'>{f.tailNbr}</TableCell>
                 <TableCell className='font-semibold whitespace-nowrap'>
@@ -180,32 +183,31 @@ export function FlightsGrid({
                 <TableCell
                   className={cn(
                     'text-center',
-                    load.confirmed < load.total && OVER,
-                    selected && 'text-white'
+                    load.confirmed < load.total && OVER
                   )}
                 >
                   {load.confirmed} / {load.total}
                 </TableCell>
                 <TableCell className='min-w-48'>
-                  <div className='flex flex-col gap-1 rounded-sm bg-white p-1 text-black'>
+                  <div className='flex w-fit flex-col gap-1 rounded-sm bg-white p-1 text-black'>
                     <AllotmentIcons allotment={allotment} maxPag={cap.maxPag} />
-                    <PagUtilization
-                      pag={load.pag}
-                      maxPAG={cap.maxPag}
-                      bookings={{
-                        normalWeight: load.normalWeight,
-                        normalBookings: load.normalBookings,
-                        interlineWeight: load.interlineWeight,
-                        interlineBookings: load.interlineBookings,
-                      }}
-                    />
+                    <PagUtilization pag={load.pag} maxPAG={cap.maxPag} />
+                  </div>
+                </TableCell>
+                <TableCell className='text-[11px] leading-tight whitespace-nowrap'>
+                  <div>
+                    <span className='text-muted-foreground'>Normal</span>{' '}
+                    {fmtKg(load.normalWeight)} · {load.normalBookings} bkg
+                  </div>
+                  <div>
+                    <span className='text-muted-foreground'>Interline</span>{' '}
+                    {fmtKg(load.interlineWeight)} · {load.interlineBookings} bkg
                   </div>
                 </TableCell>
                 <TableCell
                   className={cn(
                     'text-center',
-                    load.usedPag > cap.maxPag && OVER,
-                    selected && 'text-white'
+                    load.usedPag > cap.maxPag && OVER
                   )}
                 >
                   {load.usedPag.toFixed(1)} / {cap.maxPag}
@@ -213,8 +215,7 @@ export function FlightsGrid({
                 <TableCell
                   className={cn(
                     'text-center',
-                    load.usedWeight > cap.maxWeight && OVER,
-                    selected && 'text-white'
+                    load.usedWeight > cap.maxWeight && OVER
                   )}
                 >
                   {kgToTonnes(load.usedWeight)} / {kgToTonnes(cap.maxWeight)}
@@ -222,8 +223,7 @@ export function FlightsGrid({
                 <TableCell
                   className={cn(
                     'text-center',
-                    load.usedVolume > cap.maxVolume && OVER,
-                    selected && 'text-white'
+                    load.usedVolume > cap.maxVolume && OVER
                   )}
                 >
                   {load.usedVolume.toFixed(1)} / {cap.maxVolume}
@@ -237,10 +237,15 @@ export function FlightsGrid({
   )
 }
 
-/** Airline legend under the flights grid. */
-export function AirlineLegend() {
+/** Airline / PAG legend. */
+export function AirlineLegend({ vertical }: { vertical?: boolean }) {
   return (
-    <div className='flex flex-wrap items-center gap-x-4 gap-y-1 text-xs'>
+    <div
+      className={cn(
+        'flex gap-x-4 gap-y-1.5 text-xs',
+        vertical ? 'flex-col' : 'flex-wrap items-center'
+      )}
+    >
       {bookingGroups.map((g) => (
         <span key={g.id} className='flex items-center gap-1.5'>
           <span

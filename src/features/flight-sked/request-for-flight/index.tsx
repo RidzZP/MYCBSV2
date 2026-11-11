@@ -41,6 +41,7 @@ import {
 } from '@/components/ui/table'
 import { Textarea } from '@/components/ui/textarea'
 import { ConfirmDialog } from '@/components/confirm-dialog'
+import { rowActionsGrid } from '@/components/row-actions'
 import { SkedPage } from '../components/sked-page'
 import { TableSkeleton } from '../components/sked-skeleton'
 import {
@@ -98,7 +99,7 @@ export function RequestForFlight() {
                 Schedule team to process.
               </CardDescription>
             </div>
-            <Button onClick={() => setAdding(true)}>
+            <Button variant='success' onClick={() => setAdding(true)}>
               <Plus /> New Request
             </Button>
           </div>
@@ -155,9 +156,9 @@ export function RequestForFlight() {
             <>
               <div className='max-h-[560px] overflow-auto rounded-md border'>
                 <Table>
-                  <TableHeader className='sticky top-0 z-10 bg-muted'>
+                  <TableHeader className='sticky top-0 z-10'>
                     <TableRow>
-                      <TableHead className='w-20' />
+                      <TableHead className='w-px text-center'>Action</TableHead>
                       <TableHead>Requested On (UTC)</TableHead>
                       <TableHead>Airline</TableHead>
                       <TableHead>Customer</TableHead>
@@ -181,29 +182,31 @@ export function RequestForFlight() {
                     )}
                     {rows.map((r) => (
                       <TableRow key={r.id} className='align-top'>
-                        <TableCell>
-                          {canEdit(r) && (
-                            <div className='flex gap-1'>
-                              <Button
-                                size='icon'
-                                variant='ghost'
-                                className='size-7'
-                                onClick={() => setEditing(r)}
-                                aria-label='Edit'
-                              >
-                                <Pencil />
-                              </Button>
-                              <Button
-                                size='icon'
-                                variant='ghost'
-                                className='size-7 text-destructive'
-                                onClick={() => setDeleting(r)}
-                                aria-label='Delete'
-                              >
-                                <Trash2 />
-                              </Button>
-                            </div>
-                          )}
+                        <TableCell className='w-px border-e'>
+                          <div className={rowActionsGrid}>
+                            {canEdit(r) && (
+                              <div className='flex gap-1'>
+                                <Button
+                                  size='icon'
+                                  variant='ghost'
+                                  className='size-7 text-orange-500'
+                                  onClick={() => setEditing(r)}
+                                  aria-label='Edit'
+                                >
+                                  <Pencil />
+                                </Button>
+                                <Button
+                                  size='icon'
+                                  variant='ghost'
+                                  className='size-7 text-destructive'
+                                  onClick={() => setDeleting(r)}
+                                  aria-label='Delete'
+                                >
+                                  <Trash2 />
+                                </Button>
+                              </div>
+                            )}
+                          </div>
                         </TableCell>
                         <TableCell className='text-xs whitespace-nowrap'>
                           <div>Date: {r.utcReqDate}</div>
@@ -468,7 +471,7 @@ function AddRequestDialog({
           <Button variant='outline' onClick={() => onOpenChange(false)}>
             Cancel
           </Button>
-          <Button type='submit' form='flight-request-form'>
+          <Button variant='success' type='submit' form='flight-request-form'>
             Submit
           </Button>
         </DialogFooter>
@@ -553,7 +556,9 @@ function EditStatusForm({
         <Button variant='outline' onClick={onCancel}>
           Cancel
         </Button>
-        <Button onClick={() => onSubmit(status, remarks)}>Save</Button>
+        <Button variant='success' onClick={() => onSubmit(status, remarks)}>
+          Save
+        </Button>
       </DialogFooter>
     </>
   )

@@ -19,6 +19,14 @@ const buttonVariants = cva(
         ghost:
           'hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50',
         link: 'text-primary underline-offset-4 hover:underline',
+        // Standard action colors (muted to match the theme's brightness):
+        // success = add / create / save, warning = edit / selected,
+        // info = view / print / export.
+        success:
+          'bg-emerald-600 text-white shadow-xs hover:bg-emerald-600/90 focus-visible:ring-emerald-600/30 dark:bg-emerald-700 dark:hover:bg-emerald-700/90',
+        warning:
+          'bg-orange-500 text-white shadow-xs hover:bg-orange-500/90 focus-visible:ring-orange-500/30 dark:bg-orange-600 dark:hover:bg-orange-600/90',
+        info: 'bg-sky-600 text-white shadow-xs hover:bg-sky-600/90 focus-visible:ring-sky-600/30 dark:bg-sky-700 dark:hover:bg-sky-700/90',
       },
       size: {
         default: 'h-9 px-4 py-2 has-[>svg]:px-3',

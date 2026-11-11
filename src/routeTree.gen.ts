@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as WorkspacesRouteImport } from './routes/workspaces'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthenticatedIndexRouteImport } from './routes/_authenticated/index'
 import { Route as errors503RouteImport } from './routes/(errors)/503'
@@ -23,19 +24,50 @@ import { Route as authOtpRouteImport } from './routes/(auth)/otp'
 import { Route as authForgotPasswordRouteImport } from './routes/(auth)/forgot-password'
 import { Route as AuthenticatedSettingsRouteRouteImport } from './routes/_authenticated/settings/route'
 import { Route as AuthenticatedUsersIndexRouteImport } from './routes/_authenticated/users/index'
-import { Route as AuthenticatedTasksIndexRouteImport } from './routes/_authenticated/tasks/index'
 import { Route as AuthenticatedSettingsIndexRouteImport } from './routes/_authenticated/settings/index'
 import { Route as AuthenticatedHelpCenterIndexRouteImport } from './routes/_authenticated/help-center/index'
 import { Route as AuthenticatedFlightSkedIndexRouteImport } from './routes/_authenticated/flight-sked/index'
-import { Route as AuthenticatedAppsIndexRouteImport } from './routes/_authenticated/apps/index'
+import { Route as AuthenticatedTechnicsVendorsRouteImport } from './routes/_authenticated/technics/vendors'
+import { Route as AuthenticatedTechnicsStatusesRouteImport } from './routes/_authenticated/technics/statuses'
+import { Route as AuthenticatedTechnicsStationsRouteImport } from './routes/_authenticated/technics/stations'
+import { Route as AuthenticatedTechnicsStationAccessRouteImport } from './routes/_authenticated/technics/station-access'
+import { Route as AuthenticatedTechnicsRolesRouteImport } from './routes/_authenticated/technics/roles'
+import { Route as AuthenticatedTechnicsPartsReportRouteImport } from './routes/_authenticated/technics/parts-report'
+import { Route as AuthenticatedTechnicsPartsRouteImport } from './routes/_authenticated/technics/parts'
+import { Route as AuthenticatedTechnicsInventoryRouteImport } from './routes/_authenticated/technics/inventory'
 import { Route as AuthenticatedSettingsNotificationsRouteImport } from './routes/_authenticated/settings/notifications'
 import { Route as AuthenticatedSettingsDisplayRouteImport } from './routes/_authenticated/settings/display'
 import { Route as AuthenticatedSettingsAppearanceRouteImport } from './routes/_authenticated/settings/appearance'
 import { Route as AuthenticatedSettingsAccountRouteImport } from './routes/_authenticated/settings/account'
+import { Route as AuthenticatedReferencesStationOpsHoursRouteImport } from './routes/_authenticated/references/station-ops-hours'
+import { Route as AuthenticatedReferencesPartnersRouteImport } from './routes/_authenticated/references/partners'
+import { Route as AuthenticatedReferencesOperationListsRouteImport } from './routes/_authenticated/references/operation-lists'
+import { Route as AuthenticatedReferencesFltOpsListRouteImport } from './routes/_authenticated/references/flt-ops-list'
+import { Route as AuthenticatedReferencesDelayCodesRouteImport } from './routes/_authenticated/references/delay-codes'
+import { Route as AuthenticatedReferencesCheckAwbRouteImport } from './routes/_authenticated/references/check-awb'
+import { Route as AuthenticatedReferencesAvgFuelBurnRouteImport } from './routes/_authenticated/references/avg-fuel-burn'
+import { Route as AuthenticatedLibraryAnnouncementsRouteImport } from './routes/_authenticated/library/announcements'
+import { Route as AuthenticatedHrStaffRouteImport } from './routes/_authenticated/hr/staff'
+import { Route as AuthenticatedHrLegalDocumentsRouteImport } from './routes/_authenticated/hr/legal-documents'
+import { Route as AuthenticatedGroundOpsAwbLabelRouteImport } from './routes/_authenticated/ground-ops/awb-label'
 import { Route as AuthenticatedFlightSkedRequestRouteImport } from './routes/_authenticated/flight-sked/request'
 import { Route as AuthenticatedFlightSkedFlightFollowingRouteImport } from './routes/_authenticated/flight-sked/flight-following'
 import { Route as AuthenticatedFlightSkedDraftRouteImport } from './routes/_authenticated/flight-sked/draft'
+import { Route as AuthenticatedFlightOpsMonthlyReportRouteImport } from './routes/_authenticated/flight-ops/monthly-report'
+import { Route as AuthenticatedFlightOpsMissingEodrRouteImport } from './routes/_authenticated/flight-ops/missing-eodr'
+import { Route as AuthenticatedFlightOpsFltMovementTextRouteImport } from './routes/_authenticated/flight-ops/flt-movement-text'
+import { Route as AuthenticatedFlightOpsFltMovementRouteImport } from './routes/_authenticated/flight-ops/flt-movement'
+import { Route as AuthenticatedFlightOpsEOdrRouteImport } from './routes/_authenticated/flight-ops/e-odr'
+import { Route as AuthenticatedFlightOpsEDorRouteImport } from './routes/_authenticated/flight-ops/e-dor'
+import { Route as AuthenticatedFlightOpsCpdRouteImport } from './routes/_authenticated/flight-ops/cpd'
 import { Route as AuthenticatedErrorsErrorRouteImport } from './routes/_authenticated/errors/$error'
+import { Route as AuthenticatedDispatcherUnitsRouteImport } from './routes/_authenticated/dispatcher/units'
+import { Route as AuthenticatedDispatcherSettingsRouteImport } from './routes/_authenticated/dispatcher/settings'
+import { Route as AuthenticatedDispatcherScheduleRouteImport } from './routes/_authenticated/dispatcher/schedule'
+import { Route as AuthenticatedDispatcherDriversRouteImport } from './routes/_authenticated/dispatcher/drivers'
+import { Route as AuthenticatedDispatcherDriverUnitsRouteImport } from './routes/_authenticated/dispatcher/driver-units'
+import { Route as AuthenticatedDispatcherDriverReportRouteImport } from './routes/_authenticated/dispatcher/driver-report'
+import { Route as AuthenticatedDispatcherDriverMonitorRouteImport } from './routes/_authenticated/dispatcher/driver-monitor'
 import { Route as AuthenticatedCommercialShipmentRevenueRouteImport } from './routes/_authenticated/commercial/shipment-revenue'
 import { Route as AuthenticatedCommercialPostRevenueRouteImport } from './routes/_authenticated/commercial/post-revenue'
 import { Route as AuthenticatedCommercialPartnersRouteImport } from './routes/_authenticated/commercial/partners'
@@ -44,7 +76,14 @@ import { Route as AuthenticatedCommercialGenerateAwbRouteImport } from './routes
 import { Route as AuthenticatedCommercialBookingsRouteImport } from './routes/_authenticated/commercial/bookings'
 import { Route as AuthenticatedCommercialAwbStatusRouteImport } from './routes/_authenticated/commercial/awb-status'
 import { Route as AuthenticatedCommercialAllotmentsRouteImport } from './routes/_authenticated/commercial/allotments'
+import { Route as AuthenticatedAdminChangePasswordRouteImport } from './routes/_authenticated/admin/change-password'
+import { Route as AuthenticatedAdminAccessManagementRouteImport } from './routes/_authenticated/admin/access-management'
 
+const WorkspacesRoute = WorkspacesRouteImport.update({
+  id: '/workspaces',
+  path: '/workspaces',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
@@ -115,11 +154,6 @@ const AuthenticatedUsersIndexRoute = AuthenticatedUsersIndexRouteImport.update({
   path: '/users/',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedTasksIndexRoute = AuthenticatedTasksIndexRouteImport.update({
-  id: '/tasks/',
-  path: '/tasks/',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
 const AuthenticatedSettingsIndexRoute =
   AuthenticatedSettingsIndexRouteImport.update({
     id: '/',
@@ -138,11 +172,54 @@ const AuthenticatedFlightSkedIndexRoute =
     path: '/flight-sked/',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
-const AuthenticatedAppsIndexRoute = AuthenticatedAppsIndexRouteImport.update({
-  id: '/apps/',
-  path: '/apps/',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
+const AuthenticatedTechnicsVendorsRoute =
+  AuthenticatedTechnicsVendorsRouteImport.update({
+    id: '/technics/vendors',
+    path: '/technics/vendors',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedTechnicsStatusesRoute =
+  AuthenticatedTechnicsStatusesRouteImport.update({
+    id: '/technics/statuses',
+    path: '/technics/statuses',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedTechnicsStationsRoute =
+  AuthenticatedTechnicsStationsRouteImport.update({
+    id: '/technics/stations',
+    path: '/technics/stations',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedTechnicsStationAccessRoute =
+  AuthenticatedTechnicsStationAccessRouteImport.update({
+    id: '/technics/station-access',
+    path: '/technics/station-access',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedTechnicsRolesRoute =
+  AuthenticatedTechnicsRolesRouteImport.update({
+    id: '/technics/roles',
+    path: '/technics/roles',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedTechnicsPartsReportRoute =
+  AuthenticatedTechnicsPartsReportRouteImport.update({
+    id: '/technics/parts-report',
+    path: '/technics/parts-report',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedTechnicsPartsRoute =
+  AuthenticatedTechnicsPartsRouteImport.update({
+    id: '/technics/parts',
+    path: '/technics/parts',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedTechnicsInventoryRoute =
+  AuthenticatedTechnicsInventoryRouteImport.update({
+    id: '/technics/inventory',
+    path: '/technics/inventory',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedSettingsNotificationsRoute =
   AuthenticatedSettingsNotificationsRouteImport.update({
     id: '/notifications',
@@ -167,6 +244,71 @@ const AuthenticatedSettingsAccountRoute =
     path: '/account',
     getParentRoute: () => AuthenticatedSettingsRouteRoute,
   } as any)
+const AuthenticatedReferencesStationOpsHoursRoute =
+  AuthenticatedReferencesStationOpsHoursRouteImport.update({
+    id: '/references/station-ops-hours',
+    path: '/references/station-ops-hours',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedReferencesPartnersRoute =
+  AuthenticatedReferencesPartnersRouteImport.update({
+    id: '/references/partners',
+    path: '/references/partners',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedReferencesOperationListsRoute =
+  AuthenticatedReferencesOperationListsRouteImport.update({
+    id: '/references/operation-lists',
+    path: '/references/operation-lists',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedReferencesFltOpsListRoute =
+  AuthenticatedReferencesFltOpsListRouteImport.update({
+    id: '/references/flt-ops-list',
+    path: '/references/flt-ops-list',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedReferencesDelayCodesRoute =
+  AuthenticatedReferencesDelayCodesRouteImport.update({
+    id: '/references/delay-codes',
+    path: '/references/delay-codes',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedReferencesCheckAwbRoute =
+  AuthenticatedReferencesCheckAwbRouteImport.update({
+    id: '/references/check-awb',
+    path: '/references/check-awb',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedReferencesAvgFuelBurnRoute =
+  AuthenticatedReferencesAvgFuelBurnRouteImport.update({
+    id: '/references/avg-fuel-burn',
+    path: '/references/avg-fuel-burn',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedLibraryAnnouncementsRoute =
+  AuthenticatedLibraryAnnouncementsRouteImport.update({
+    id: '/library/announcements',
+    path: '/library/announcements',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedHrStaffRoute = AuthenticatedHrStaffRouteImport.update({
+  id: '/hr/staff',
+  path: '/hr/staff',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedHrLegalDocumentsRoute =
+  AuthenticatedHrLegalDocumentsRouteImport.update({
+    id: '/hr/legal-documents',
+    path: '/hr/legal-documents',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedGroundOpsAwbLabelRoute =
+  AuthenticatedGroundOpsAwbLabelRouteImport.update({
+    id: '/ground-ops/awb-label',
+    path: '/ground-ops/awb-label',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedFlightSkedRequestRoute =
   AuthenticatedFlightSkedRequestRouteImport.update({
     id: '/flight-sked/request',
@@ -185,10 +327,94 @@ const AuthenticatedFlightSkedDraftRoute =
     path: '/flight-sked/draft',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedFlightOpsMonthlyReportRoute =
+  AuthenticatedFlightOpsMonthlyReportRouteImport.update({
+    id: '/flight-ops/monthly-report',
+    path: '/flight-ops/monthly-report',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedFlightOpsMissingEodrRoute =
+  AuthenticatedFlightOpsMissingEodrRouteImport.update({
+    id: '/flight-ops/missing-eodr',
+    path: '/flight-ops/missing-eodr',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedFlightOpsFltMovementTextRoute =
+  AuthenticatedFlightOpsFltMovementTextRouteImport.update({
+    id: '/flight-ops/flt-movement-text',
+    path: '/flight-ops/flt-movement-text',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedFlightOpsFltMovementRoute =
+  AuthenticatedFlightOpsFltMovementRouteImport.update({
+    id: '/flight-ops/flt-movement',
+    path: '/flight-ops/flt-movement',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedFlightOpsEOdrRoute =
+  AuthenticatedFlightOpsEOdrRouteImport.update({
+    id: '/flight-ops/e-odr',
+    path: '/flight-ops/e-odr',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedFlightOpsEDorRoute =
+  AuthenticatedFlightOpsEDorRouteImport.update({
+    id: '/flight-ops/e-dor',
+    path: '/flight-ops/e-dor',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedFlightOpsCpdRoute =
+  AuthenticatedFlightOpsCpdRouteImport.update({
+    id: '/flight-ops/cpd',
+    path: '/flight-ops/cpd',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedErrorsErrorRoute =
   AuthenticatedErrorsErrorRouteImport.update({
     id: '/errors/$error',
     path: '/errors/$error',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedDispatcherUnitsRoute =
+  AuthenticatedDispatcherUnitsRouteImport.update({
+    id: '/dispatcher/units',
+    path: '/dispatcher/units',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedDispatcherSettingsRoute =
+  AuthenticatedDispatcherSettingsRouteImport.update({
+    id: '/dispatcher/settings',
+    path: '/dispatcher/settings',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedDispatcherScheduleRoute =
+  AuthenticatedDispatcherScheduleRouteImport.update({
+    id: '/dispatcher/schedule',
+    path: '/dispatcher/schedule',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedDispatcherDriversRoute =
+  AuthenticatedDispatcherDriversRouteImport.update({
+    id: '/dispatcher/drivers',
+    path: '/dispatcher/drivers',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedDispatcherDriverUnitsRoute =
+  AuthenticatedDispatcherDriverUnitsRouteImport.update({
+    id: '/dispatcher/driver-units',
+    path: '/dispatcher/driver-units',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedDispatcherDriverReportRoute =
+  AuthenticatedDispatcherDriverReportRouteImport.update({
+    id: '/dispatcher/driver-report',
+    path: '/dispatcher/driver-report',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedDispatcherDriverMonitorRoute =
+  AuthenticatedDispatcherDriverMonitorRouteImport.update({
+    id: '/dispatcher/driver-monitor',
+    path: '/dispatcher/driver-monitor',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedCommercialShipmentRevenueRoute =
@@ -239,9 +465,22 @@ const AuthenticatedCommercialAllotmentsRoute =
     path: '/commercial/allotments',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedAdminChangePasswordRoute =
+  AuthenticatedAdminChangePasswordRouteImport.update({
+    id: '/admin/change-password',
+    path: '/admin/change-password',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAdminAccessManagementRoute =
+  AuthenticatedAdminAccessManagementRouteImport.update({
+    id: '/admin/access-management',
+    path: '/admin/access-management',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AuthenticatedIndexRoute
+  '/workspaces': typeof WorkspacesRoute
   '/settings': typeof AuthenticatedSettingsRouteRouteWithChildren
   '/forgot-password': typeof authForgotPasswordRoute
   '/otp': typeof authOtpRoute
@@ -253,6 +492,8 @@ export interface FileRoutesByFullPath {
   '/404': typeof errors404Route
   '/500': typeof errors500Route
   '/503': typeof errors503Route
+  '/admin/access-management': typeof AuthenticatedAdminAccessManagementRoute
+  '/admin/change-password': typeof AuthenticatedAdminChangePasswordRoute
   '/commercial/allotments': typeof AuthenticatedCommercialAllotmentsRoute
   '/commercial/awb-status': typeof AuthenticatedCommercialAwbStatusRoute
   '/commercial/bookings': typeof AuthenticatedCommercialBookingsRoute
@@ -261,22 +502,54 @@ export interface FileRoutesByFullPath {
   '/commercial/partners': typeof AuthenticatedCommercialPartnersRoute
   '/commercial/post-revenue': typeof AuthenticatedCommercialPostRevenueRoute
   '/commercial/shipment-revenue': typeof AuthenticatedCommercialShipmentRevenueRoute
+  '/dispatcher/driver-monitor': typeof AuthenticatedDispatcherDriverMonitorRoute
+  '/dispatcher/driver-report': typeof AuthenticatedDispatcherDriverReportRoute
+  '/dispatcher/driver-units': typeof AuthenticatedDispatcherDriverUnitsRoute
+  '/dispatcher/drivers': typeof AuthenticatedDispatcherDriversRoute
+  '/dispatcher/schedule': typeof AuthenticatedDispatcherScheduleRoute
+  '/dispatcher/settings': typeof AuthenticatedDispatcherSettingsRoute
+  '/dispatcher/units': typeof AuthenticatedDispatcherUnitsRoute
   '/errors/$error': typeof AuthenticatedErrorsErrorRoute
+  '/flight-ops/cpd': typeof AuthenticatedFlightOpsCpdRoute
+  '/flight-ops/e-dor': typeof AuthenticatedFlightOpsEDorRoute
+  '/flight-ops/e-odr': typeof AuthenticatedFlightOpsEOdrRoute
+  '/flight-ops/flt-movement': typeof AuthenticatedFlightOpsFltMovementRoute
+  '/flight-ops/flt-movement-text': typeof AuthenticatedFlightOpsFltMovementTextRoute
+  '/flight-ops/missing-eodr': typeof AuthenticatedFlightOpsMissingEodrRoute
+  '/flight-ops/monthly-report': typeof AuthenticatedFlightOpsMonthlyReportRoute
   '/flight-sked/draft': typeof AuthenticatedFlightSkedDraftRoute
   '/flight-sked/flight-following': typeof AuthenticatedFlightSkedFlightFollowingRoute
   '/flight-sked/request': typeof AuthenticatedFlightSkedRequestRoute
+  '/ground-ops/awb-label': typeof AuthenticatedGroundOpsAwbLabelRoute
+  '/hr/legal-documents': typeof AuthenticatedHrLegalDocumentsRoute
+  '/hr/staff': typeof AuthenticatedHrStaffRoute
+  '/library/announcements': typeof AuthenticatedLibraryAnnouncementsRoute
+  '/references/avg-fuel-burn': typeof AuthenticatedReferencesAvgFuelBurnRoute
+  '/references/check-awb': typeof AuthenticatedReferencesCheckAwbRoute
+  '/references/delay-codes': typeof AuthenticatedReferencesDelayCodesRoute
+  '/references/flt-ops-list': typeof AuthenticatedReferencesFltOpsListRoute
+  '/references/operation-lists': typeof AuthenticatedReferencesOperationListsRoute
+  '/references/partners': typeof AuthenticatedReferencesPartnersRoute
+  '/references/station-ops-hours': typeof AuthenticatedReferencesStationOpsHoursRoute
   '/settings/account': typeof AuthenticatedSettingsAccountRoute
   '/settings/appearance': typeof AuthenticatedSettingsAppearanceRoute
   '/settings/display': typeof AuthenticatedSettingsDisplayRoute
   '/settings/notifications': typeof AuthenticatedSettingsNotificationsRoute
-  '/apps/': typeof AuthenticatedAppsIndexRoute
+  '/technics/inventory': typeof AuthenticatedTechnicsInventoryRoute
+  '/technics/parts': typeof AuthenticatedTechnicsPartsRoute
+  '/technics/parts-report': typeof AuthenticatedTechnicsPartsReportRoute
+  '/technics/roles': typeof AuthenticatedTechnicsRolesRoute
+  '/technics/station-access': typeof AuthenticatedTechnicsStationAccessRoute
+  '/technics/stations': typeof AuthenticatedTechnicsStationsRoute
+  '/technics/statuses': typeof AuthenticatedTechnicsStatusesRoute
+  '/technics/vendors': typeof AuthenticatedTechnicsVendorsRoute
   '/flight-sked/': typeof AuthenticatedFlightSkedIndexRoute
   '/help-center/': typeof AuthenticatedHelpCenterIndexRoute
   '/settings/': typeof AuthenticatedSettingsIndexRoute
-  '/tasks/': typeof AuthenticatedTasksIndexRoute
   '/users/': typeof AuthenticatedUsersIndexRoute
 }
 export interface FileRoutesByTo {
+  '/workspaces': typeof WorkspacesRoute
   '/forgot-password': typeof authForgotPasswordRoute
   '/otp': typeof authOtpRoute
   '/sign-in': typeof authSignInRoute
@@ -288,6 +561,8 @@ export interface FileRoutesByTo {
   '/500': typeof errors500Route
   '/503': typeof errors503Route
   '/': typeof AuthenticatedIndexRoute
+  '/admin/access-management': typeof AuthenticatedAdminAccessManagementRoute
+  '/admin/change-password': typeof AuthenticatedAdminChangePasswordRoute
   '/commercial/allotments': typeof AuthenticatedCommercialAllotmentsRoute
   '/commercial/awb-status': typeof AuthenticatedCommercialAwbStatusRoute
   '/commercial/bookings': typeof AuthenticatedCommercialBookingsRoute
@@ -296,24 +571,56 @@ export interface FileRoutesByTo {
   '/commercial/partners': typeof AuthenticatedCommercialPartnersRoute
   '/commercial/post-revenue': typeof AuthenticatedCommercialPostRevenueRoute
   '/commercial/shipment-revenue': typeof AuthenticatedCommercialShipmentRevenueRoute
+  '/dispatcher/driver-monitor': typeof AuthenticatedDispatcherDriverMonitorRoute
+  '/dispatcher/driver-report': typeof AuthenticatedDispatcherDriverReportRoute
+  '/dispatcher/driver-units': typeof AuthenticatedDispatcherDriverUnitsRoute
+  '/dispatcher/drivers': typeof AuthenticatedDispatcherDriversRoute
+  '/dispatcher/schedule': typeof AuthenticatedDispatcherScheduleRoute
+  '/dispatcher/settings': typeof AuthenticatedDispatcherSettingsRoute
+  '/dispatcher/units': typeof AuthenticatedDispatcherUnitsRoute
   '/errors/$error': typeof AuthenticatedErrorsErrorRoute
+  '/flight-ops/cpd': typeof AuthenticatedFlightOpsCpdRoute
+  '/flight-ops/e-dor': typeof AuthenticatedFlightOpsEDorRoute
+  '/flight-ops/e-odr': typeof AuthenticatedFlightOpsEOdrRoute
+  '/flight-ops/flt-movement': typeof AuthenticatedFlightOpsFltMovementRoute
+  '/flight-ops/flt-movement-text': typeof AuthenticatedFlightOpsFltMovementTextRoute
+  '/flight-ops/missing-eodr': typeof AuthenticatedFlightOpsMissingEodrRoute
+  '/flight-ops/monthly-report': typeof AuthenticatedFlightOpsMonthlyReportRoute
   '/flight-sked/draft': typeof AuthenticatedFlightSkedDraftRoute
   '/flight-sked/flight-following': typeof AuthenticatedFlightSkedFlightFollowingRoute
   '/flight-sked/request': typeof AuthenticatedFlightSkedRequestRoute
+  '/ground-ops/awb-label': typeof AuthenticatedGroundOpsAwbLabelRoute
+  '/hr/legal-documents': typeof AuthenticatedHrLegalDocumentsRoute
+  '/hr/staff': typeof AuthenticatedHrStaffRoute
+  '/library/announcements': typeof AuthenticatedLibraryAnnouncementsRoute
+  '/references/avg-fuel-burn': typeof AuthenticatedReferencesAvgFuelBurnRoute
+  '/references/check-awb': typeof AuthenticatedReferencesCheckAwbRoute
+  '/references/delay-codes': typeof AuthenticatedReferencesDelayCodesRoute
+  '/references/flt-ops-list': typeof AuthenticatedReferencesFltOpsListRoute
+  '/references/operation-lists': typeof AuthenticatedReferencesOperationListsRoute
+  '/references/partners': typeof AuthenticatedReferencesPartnersRoute
+  '/references/station-ops-hours': typeof AuthenticatedReferencesStationOpsHoursRoute
   '/settings/account': typeof AuthenticatedSettingsAccountRoute
   '/settings/appearance': typeof AuthenticatedSettingsAppearanceRoute
   '/settings/display': typeof AuthenticatedSettingsDisplayRoute
   '/settings/notifications': typeof AuthenticatedSettingsNotificationsRoute
-  '/apps': typeof AuthenticatedAppsIndexRoute
+  '/technics/inventory': typeof AuthenticatedTechnicsInventoryRoute
+  '/technics/parts': typeof AuthenticatedTechnicsPartsRoute
+  '/technics/parts-report': typeof AuthenticatedTechnicsPartsReportRoute
+  '/technics/roles': typeof AuthenticatedTechnicsRolesRoute
+  '/technics/station-access': typeof AuthenticatedTechnicsStationAccessRoute
+  '/technics/stations': typeof AuthenticatedTechnicsStationsRoute
+  '/technics/statuses': typeof AuthenticatedTechnicsStatusesRoute
+  '/technics/vendors': typeof AuthenticatedTechnicsVendorsRoute
   '/flight-sked': typeof AuthenticatedFlightSkedIndexRoute
   '/help-center': typeof AuthenticatedHelpCenterIndexRoute
   '/settings': typeof AuthenticatedSettingsIndexRoute
-  '/tasks': typeof AuthenticatedTasksIndexRoute
   '/users': typeof AuthenticatedUsersIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/workspaces': typeof WorkspacesRoute
   '/_authenticated/settings': typeof AuthenticatedSettingsRouteRouteWithChildren
   '/(auth)/forgot-password': typeof authForgotPasswordRoute
   '/(auth)/otp': typeof authOtpRoute
@@ -326,6 +633,8 @@ export interface FileRoutesById {
   '/(errors)/500': typeof errors500Route
   '/(errors)/503': typeof errors503Route
   '/_authenticated/': typeof AuthenticatedIndexRoute
+  '/_authenticated/admin/access-management': typeof AuthenticatedAdminAccessManagementRoute
+  '/_authenticated/admin/change-password': typeof AuthenticatedAdminChangePasswordRoute
   '/_authenticated/commercial/allotments': typeof AuthenticatedCommercialAllotmentsRoute
   '/_authenticated/commercial/awb-status': typeof AuthenticatedCommercialAwbStatusRoute
   '/_authenticated/commercial/bookings': typeof AuthenticatedCommercialBookingsRoute
@@ -334,25 +643,57 @@ export interface FileRoutesById {
   '/_authenticated/commercial/partners': typeof AuthenticatedCommercialPartnersRoute
   '/_authenticated/commercial/post-revenue': typeof AuthenticatedCommercialPostRevenueRoute
   '/_authenticated/commercial/shipment-revenue': typeof AuthenticatedCommercialShipmentRevenueRoute
+  '/_authenticated/dispatcher/driver-monitor': typeof AuthenticatedDispatcherDriverMonitorRoute
+  '/_authenticated/dispatcher/driver-report': typeof AuthenticatedDispatcherDriverReportRoute
+  '/_authenticated/dispatcher/driver-units': typeof AuthenticatedDispatcherDriverUnitsRoute
+  '/_authenticated/dispatcher/drivers': typeof AuthenticatedDispatcherDriversRoute
+  '/_authenticated/dispatcher/schedule': typeof AuthenticatedDispatcherScheduleRoute
+  '/_authenticated/dispatcher/settings': typeof AuthenticatedDispatcherSettingsRoute
+  '/_authenticated/dispatcher/units': typeof AuthenticatedDispatcherUnitsRoute
   '/_authenticated/errors/$error': typeof AuthenticatedErrorsErrorRoute
+  '/_authenticated/flight-ops/cpd': typeof AuthenticatedFlightOpsCpdRoute
+  '/_authenticated/flight-ops/e-dor': typeof AuthenticatedFlightOpsEDorRoute
+  '/_authenticated/flight-ops/e-odr': typeof AuthenticatedFlightOpsEOdrRoute
+  '/_authenticated/flight-ops/flt-movement': typeof AuthenticatedFlightOpsFltMovementRoute
+  '/_authenticated/flight-ops/flt-movement-text': typeof AuthenticatedFlightOpsFltMovementTextRoute
+  '/_authenticated/flight-ops/missing-eodr': typeof AuthenticatedFlightOpsMissingEodrRoute
+  '/_authenticated/flight-ops/monthly-report': typeof AuthenticatedFlightOpsMonthlyReportRoute
   '/_authenticated/flight-sked/draft': typeof AuthenticatedFlightSkedDraftRoute
   '/_authenticated/flight-sked/flight-following': typeof AuthenticatedFlightSkedFlightFollowingRoute
   '/_authenticated/flight-sked/request': typeof AuthenticatedFlightSkedRequestRoute
+  '/_authenticated/ground-ops/awb-label': typeof AuthenticatedGroundOpsAwbLabelRoute
+  '/_authenticated/hr/legal-documents': typeof AuthenticatedHrLegalDocumentsRoute
+  '/_authenticated/hr/staff': typeof AuthenticatedHrStaffRoute
+  '/_authenticated/library/announcements': typeof AuthenticatedLibraryAnnouncementsRoute
+  '/_authenticated/references/avg-fuel-burn': typeof AuthenticatedReferencesAvgFuelBurnRoute
+  '/_authenticated/references/check-awb': typeof AuthenticatedReferencesCheckAwbRoute
+  '/_authenticated/references/delay-codes': typeof AuthenticatedReferencesDelayCodesRoute
+  '/_authenticated/references/flt-ops-list': typeof AuthenticatedReferencesFltOpsListRoute
+  '/_authenticated/references/operation-lists': typeof AuthenticatedReferencesOperationListsRoute
+  '/_authenticated/references/partners': typeof AuthenticatedReferencesPartnersRoute
+  '/_authenticated/references/station-ops-hours': typeof AuthenticatedReferencesStationOpsHoursRoute
   '/_authenticated/settings/account': typeof AuthenticatedSettingsAccountRoute
   '/_authenticated/settings/appearance': typeof AuthenticatedSettingsAppearanceRoute
   '/_authenticated/settings/display': typeof AuthenticatedSettingsDisplayRoute
   '/_authenticated/settings/notifications': typeof AuthenticatedSettingsNotificationsRoute
-  '/_authenticated/apps/': typeof AuthenticatedAppsIndexRoute
+  '/_authenticated/technics/inventory': typeof AuthenticatedTechnicsInventoryRoute
+  '/_authenticated/technics/parts': typeof AuthenticatedTechnicsPartsRoute
+  '/_authenticated/technics/parts-report': typeof AuthenticatedTechnicsPartsReportRoute
+  '/_authenticated/technics/roles': typeof AuthenticatedTechnicsRolesRoute
+  '/_authenticated/technics/station-access': typeof AuthenticatedTechnicsStationAccessRoute
+  '/_authenticated/technics/stations': typeof AuthenticatedTechnicsStationsRoute
+  '/_authenticated/technics/statuses': typeof AuthenticatedTechnicsStatusesRoute
+  '/_authenticated/technics/vendors': typeof AuthenticatedTechnicsVendorsRoute
   '/_authenticated/flight-sked/': typeof AuthenticatedFlightSkedIndexRoute
   '/_authenticated/help-center/': typeof AuthenticatedHelpCenterIndexRoute
   '/_authenticated/settings/': typeof AuthenticatedSettingsIndexRoute
-  '/_authenticated/tasks/': typeof AuthenticatedTasksIndexRoute
   '/_authenticated/users/': typeof AuthenticatedUsersIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/workspaces'
     | '/settings'
     | '/forgot-password'
     | '/otp'
@@ -364,6 +705,8 @@ export interface FileRouteTypes {
     | '/404'
     | '/500'
     | '/503'
+    | '/admin/access-management'
+    | '/admin/change-password'
     | '/commercial/allotments'
     | '/commercial/awb-status'
     | '/commercial/bookings'
@@ -372,22 +715,54 @@ export interface FileRouteTypes {
     | '/commercial/partners'
     | '/commercial/post-revenue'
     | '/commercial/shipment-revenue'
+    | '/dispatcher/driver-monitor'
+    | '/dispatcher/driver-report'
+    | '/dispatcher/driver-units'
+    | '/dispatcher/drivers'
+    | '/dispatcher/schedule'
+    | '/dispatcher/settings'
+    | '/dispatcher/units'
     | '/errors/$error'
+    | '/flight-ops/cpd'
+    | '/flight-ops/e-dor'
+    | '/flight-ops/e-odr'
+    | '/flight-ops/flt-movement'
+    | '/flight-ops/flt-movement-text'
+    | '/flight-ops/missing-eodr'
+    | '/flight-ops/monthly-report'
     | '/flight-sked/draft'
     | '/flight-sked/flight-following'
     | '/flight-sked/request'
+    | '/ground-ops/awb-label'
+    | '/hr/legal-documents'
+    | '/hr/staff'
+    | '/library/announcements'
+    | '/references/avg-fuel-burn'
+    | '/references/check-awb'
+    | '/references/delay-codes'
+    | '/references/flt-ops-list'
+    | '/references/operation-lists'
+    | '/references/partners'
+    | '/references/station-ops-hours'
     | '/settings/account'
     | '/settings/appearance'
     | '/settings/display'
     | '/settings/notifications'
-    | '/apps/'
+    | '/technics/inventory'
+    | '/technics/parts'
+    | '/technics/parts-report'
+    | '/technics/roles'
+    | '/technics/station-access'
+    | '/technics/stations'
+    | '/technics/statuses'
+    | '/technics/vendors'
     | '/flight-sked/'
     | '/help-center/'
     | '/settings/'
-    | '/tasks/'
     | '/users/'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/workspaces'
     | '/forgot-password'
     | '/otp'
     | '/sign-in'
@@ -399,6 +774,8 @@ export interface FileRouteTypes {
     | '/500'
     | '/503'
     | '/'
+    | '/admin/access-management'
+    | '/admin/change-password'
     | '/commercial/allotments'
     | '/commercial/awb-status'
     | '/commercial/bookings'
@@ -407,23 +784,55 @@ export interface FileRouteTypes {
     | '/commercial/partners'
     | '/commercial/post-revenue'
     | '/commercial/shipment-revenue'
+    | '/dispatcher/driver-monitor'
+    | '/dispatcher/driver-report'
+    | '/dispatcher/driver-units'
+    | '/dispatcher/drivers'
+    | '/dispatcher/schedule'
+    | '/dispatcher/settings'
+    | '/dispatcher/units'
     | '/errors/$error'
+    | '/flight-ops/cpd'
+    | '/flight-ops/e-dor'
+    | '/flight-ops/e-odr'
+    | '/flight-ops/flt-movement'
+    | '/flight-ops/flt-movement-text'
+    | '/flight-ops/missing-eodr'
+    | '/flight-ops/monthly-report'
     | '/flight-sked/draft'
     | '/flight-sked/flight-following'
     | '/flight-sked/request'
+    | '/ground-ops/awb-label'
+    | '/hr/legal-documents'
+    | '/hr/staff'
+    | '/library/announcements'
+    | '/references/avg-fuel-burn'
+    | '/references/check-awb'
+    | '/references/delay-codes'
+    | '/references/flt-ops-list'
+    | '/references/operation-lists'
+    | '/references/partners'
+    | '/references/station-ops-hours'
     | '/settings/account'
     | '/settings/appearance'
     | '/settings/display'
     | '/settings/notifications'
-    | '/apps'
+    | '/technics/inventory'
+    | '/technics/parts'
+    | '/technics/parts-report'
+    | '/technics/roles'
+    | '/technics/station-access'
+    | '/technics/stations'
+    | '/technics/statuses'
+    | '/technics/vendors'
     | '/flight-sked'
     | '/help-center'
     | '/settings'
-    | '/tasks'
     | '/users'
   id:
     | '__root__'
     | '/_authenticated'
+    | '/workspaces'
     | '/_authenticated/settings'
     | '/(auth)/forgot-password'
     | '/(auth)/otp'
@@ -436,6 +845,8 @@ export interface FileRouteTypes {
     | '/(errors)/500'
     | '/(errors)/503'
     | '/_authenticated/'
+    | '/_authenticated/admin/access-management'
+    | '/_authenticated/admin/change-password'
     | '/_authenticated/commercial/allotments'
     | '/_authenticated/commercial/awb-status'
     | '/_authenticated/commercial/bookings'
@@ -444,24 +855,56 @@ export interface FileRouteTypes {
     | '/_authenticated/commercial/partners'
     | '/_authenticated/commercial/post-revenue'
     | '/_authenticated/commercial/shipment-revenue'
+    | '/_authenticated/dispatcher/driver-monitor'
+    | '/_authenticated/dispatcher/driver-report'
+    | '/_authenticated/dispatcher/driver-units'
+    | '/_authenticated/dispatcher/drivers'
+    | '/_authenticated/dispatcher/schedule'
+    | '/_authenticated/dispatcher/settings'
+    | '/_authenticated/dispatcher/units'
     | '/_authenticated/errors/$error'
+    | '/_authenticated/flight-ops/cpd'
+    | '/_authenticated/flight-ops/e-dor'
+    | '/_authenticated/flight-ops/e-odr'
+    | '/_authenticated/flight-ops/flt-movement'
+    | '/_authenticated/flight-ops/flt-movement-text'
+    | '/_authenticated/flight-ops/missing-eodr'
+    | '/_authenticated/flight-ops/monthly-report'
     | '/_authenticated/flight-sked/draft'
     | '/_authenticated/flight-sked/flight-following'
     | '/_authenticated/flight-sked/request'
+    | '/_authenticated/ground-ops/awb-label'
+    | '/_authenticated/hr/legal-documents'
+    | '/_authenticated/hr/staff'
+    | '/_authenticated/library/announcements'
+    | '/_authenticated/references/avg-fuel-burn'
+    | '/_authenticated/references/check-awb'
+    | '/_authenticated/references/delay-codes'
+    | '/_authenticated/references/flt-ops-list'
+    | '/_authenticated/references/operation-lists'
+    | '/_authenticated/references/partners'
+    | '/_authenticated/references/station-ops-hours'
     | '/_authenticated/settings/account'
     | '/_authenticated/settings/appearance'
     | '/_authenticated/settings/display'
     | '/_authenticated/settings/notifications'
-    | '/_authenticated/apps/'
+    | '/_authenticated/technics/inventory'
+    | '/_authenticated/technics/parts'
+    | '/_authenticated/technics/parts-report'
+    | '/_authenticated/technics/roles'
+    | '/_authenticated/technics/station-access'
+    | '/_authenticated/technics/stations'
+    | '/_authenticated/technics/statuses'
+    | '/_authenticated/technics/vendors'
     | '/_authenticated/flight-sked/'
     | '/_authenticated/help-center/'
     | '/_authenticated/settings/'
-    | '/_authenticated/tasks/'
     | '/_authenticated/users/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  WorkspacesRoute: typeof WorkspacesRoute
   authForgotPasswordRoute: typeof authForgotPasswordRoute
   authOtpRoute: typeof authOtpRoute
   authSignInRoute: typeof authSignInRoute
@@ -476,6 +919,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/workspaces': {
+      id: '/workspaces'
+      path: '/workspaces'
+      fullPath: '/workspaces'
+      preLoaderRoute: typeof WorkspacesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated': {
       id: '/_authenticated'
       path: ''
@@ -574,13 +1024,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedUsersIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/tasks/': {
-      id: '/_authenticated/tasks/'
-      path: '/tasks'
-      fullPath: '/tasks/'
-      preLoaderRoute: typeof AuthenticatedTasksIndexRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
     '/_authenticated/settings/': {
       id: '/_authenticated/settings/'
       path: '/'
@@ -602,11 +1045,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedFlightSkedIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/apps/': {
-      id: '/_authenticated/apps/'
-      path: '/apps'
-      fullPath: '/apps/'
-      preLoaderRoute: typeof AuthenticatedAppsIndexRouteImport
+    '/_authenticated/technics/vendors': {
+      id: '/_authenticated/technics/vendors'
+      path: '/technics/vendors'
+      fullPath: '/technics/vendors'
+      preLoaderRoute: typeof AuthenticatedTechnicsVendorsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/technics/statuses': {
+      id: '/_authenticated/technics/statuses'
+      path: '/technics/statuses'
+      fullPath: '/technics/statuses'
+      preLoaderRoute: typeof AuthenticatedTechnicsStatusesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/technics/stations': {
+      id: '/_authenticated/technics/stations'
+      path: '/technics/stations'
+      fullPath: '/technics/stations'
+      preLoaderRoute: typeof AuthenticatedTechnicsStationsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/technics/station-access': {
+      id: '/_authenticated/technics/station-access'
+      path: '/technics/station-access'
+      fullPath: '/technics/station-access'
+      preLoaderRoute: typeof AuthenticatedTechnicsStationAccessRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/technics/roles': {
+      id: '/_authenticated/technics/roles'
+      path: '/technics/roles'
+      fullPath: '/technics/roles'
+      preLoaderRoute: typeof AuthenticatedTechnicsRolesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/technics/parts-report': {
+      id: '/_authenticated/technics/parts-report'
+      path: '/technics/parts-report'
+      fullPath: '/technics/parts-report'
+      preLoaderRoute: typeof AuthenticatedTechnicsPartsReportRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/technics/parts': {
+      id: '/_authenticated/technics/parts'
+      path: '/technics/parts'
+      fullPath: '/technics/parts'
+      preLoaderRoute: typeof AuthenticatedTechnicsPartsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/technics/inventory': {
+      id: '/_authenticated/technics/inventory'
+      path: '/technics/inventory'
+      fullPath: '/technics/inventory'
+      preLoaderRoute: typeof AuthenticatedTechnicsInventoryRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/settings/notifications': {
@@ -637,6 +1129,83 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSettingsAccountRouteImport
       parentRoute: typeof AuthenticatedSettingsRouteRoute
     }
+    '/_authenticated/references/station-ops-hours': {
+      id: '/_authenticated/references/station-ops-hours'
+      path: '/references/station-ops-hours'
+      fullPath: '/references/station-ops-hours'
+      preLoaderRoute: typeof AuthenticatedReferencesStationOpsHoursRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/references/partners': {
+      id: '/_authenticated/references/partners'
+      path: '/references/partners'
+      fullPath: '/references/partners'
+      preLoaderRoute: typeof AuthenticatedReferencesPartnersRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/references/operation-lists': {
+      id: '/_authenticated/references/operation-lists'
+      path: '/references/operation-lists'
+      fullPath: '/references/operation-lists'
+      preLoaderRoute: typeof AuthenticatedReferencesOperationListsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/references/flt-ops-list': {
+      id: '/_authenticated/references/flt-ops-list'
+      path: '/references/flt-ops-list'
+      fullPath: '/references/flt-ops-list'
+      preLoaderRoute: typeof AuthenticatedReferencesFltOpsListRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/references/delay-codes': {
+      id: '/_authenticated/references/delay-codes'
+      path: '/references/delay-codes'
+      fullPath: '/references/delay-codes'
+      preLoaderRoute: typeof AuthenticatedReferencesDelayCodesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/references/check-awb': {
+      id: '/_authenticated/references/check-awb'
+      path: '/references/check-awb'
+      fullPath: '/references/check-awb'
+      preLoaderRoute: typeof AuthenticatedReferencesCheckAwbRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/references/avg-fuel-burn': {
+      id: '/_authenticated/references/avg-fuel-burn'
+      path: '/references/avg-fuel-burn'
+      fullPath: '/references/avg-fuel-burn'
+      preLoaderRoute: typeof AuthenticatedReferencesAvgFuelBurnRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/library/announcements': {
+      id: '/_authenticated/library/announcements'
+      path: '/library/announcements'
+      fullPath: '/library/announcements'
+      preLoaderRoute: typeof AuthenticatedLibraryAnnouncementsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/hr/staff': {
+      id: '/_authenticated/hr/staff'
+      path: '/hr/staff'
+      fullPath: '/hr/staff'
+      preLoaderRoute: typeof AuthenticatedHrStaffRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/hr/legal-documents': {
+      id: '/_authenticated/hr/legal-documents'
+      path: '/hr/legal-documents'
+      fullPath: '/hr/legal-documents'
+      preLoaderRoute: typeof AuthenticatedHrLegalDocumentsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/ground-ops/awb-label': {
+      id: '/_authenticated/ground-ops/awb-label'
+      path: '/ground-ops/awb-label'
+      fullPath: '/ground-ops/awb-label'
+      preLoaderRoute: typeof AuthenticatedGroundOpsAwbLabelRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/flight-sked/request': {
       id: '/_authenticated/flight-sked/request'
       path: '/flight-sked/request'
@@ -658,11 +1227,109 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedFlightSkedDraftRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/flight-ops/monthly-report': {
+      id: '/_authenticated/flight-ops/monthly-report'
+      path: '/flight-ops/monthly-report'
+      fullPath: '/flight-ops/monthly-report'
+      preLoaderRoute: typeof AuthenticatedFlightOpsMonthlyReportRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/flight-ops/missing-eodr': {
+      id: '/_authenticated/flight-ops/missing-eodr'
+      path: '/flight-ops/missing-eodr'
+      fullPath: '/flight-ops/missing-eodr'
+      preLoaderRoute: typeof AuthenticatedFlightOpsMissingEodrRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/flight-ops/flt-movement-text': {
+      id: '/_authenticated/flight-ops/flt-movement-text'
+      path: '/flight-ops/flt-movement-text'
+      fullPath: '/flight-ops/flt-movement-text'
+      preLoaderRoute: typeof AuthenticatedFlightOpsFltMovementTextRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/flight-ops/flt-movement': {
+      id: '/_authenticated/flight-ops/flt-movement'
+      path: '/flight-ops/flt-movement'
+      fullPath: '/flight-ops/flt-movement'
+      preLoaderRoute: typeof AuthenticatedFlightOpsFltMovementRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/flight-ops/e-odr': {
+      id: '/_authenticated/flight-ops/e-odr'
+      path: '/flight-ops/e-odr'
+      fullPath: '/flight-ops/e-odr'
+      preLoaderRoute: typeof AuthenticatedFlightOpsEOdrRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/flight-ops/e-dor': {
+      id: '/_authenticated/flight-ops/e-dor'
+      path: '/flight-ops/e-dor'
+      fullPath: '/flight-ops/e-dor'
+      preLoaderRoute: typeof AuthenticatedFlightOpsEDorRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/flight-ops/cpd': {
+      id: '/_authenticated/flight-ops/cpd'
+      path: '/flight-ops/cpd'
+      fullPath: '/flight-ops/cpd'
+      preLoaderRoute: typeof AuthenticatedFlightOpsCpdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/errors/$error': {
       id: '/_authenticated/errors/$error'
       path: '/errors/$error'
       fullPath: '/errors/$error'
       preLoaderRoute: typeof AuthenticatedErrorsErrorRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/dispatcher/units': {
+      id: '/_authenticated/dispatcher/units'
+      path: '/dispatcher/units'
+      fullPath: '/dispatcher/units'
+      preLoaderRoute: typeof AuthenticatedDispatcherUnitsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/dispatcher/settings': {
+      id: '/_authenticated/dispatcher/settings'
+      path: '/dispatcher/settings'
+      fullPath: '/dispatcher/settings'
+      preLoaderRoute: typeof AuthenticatedDispatcherSettingsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/dispatcher/schedule': {
+      id: '/_authenticated/dispatcher/schedule'
+      path: '/dispatcher/schedule'
+      fullPath: '/dispatcher/schedule'
+      preLoaderRoute: typeof AuthenticatedDispatcherScheduleRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/dispatcher/drivers': {
+      id: '/_authenticated/dispatcher/drivers'
+      path: '/dispatcher/drivers'
+      fullPath: '/dispatcher/drivers'
+      preLoaderRoute: typeof AuthenticatedDispatcherDriversRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/dispatcher/driver-units': {
+      id: '/_authenticated/dispatcher/driver-units'
+      path: '/dispatcher/driver-units'
+      fullPath: '/dispatcher/driver-units'
+      preLoaderRoute: typeof AuthenticatedDispatcherDriverUnitsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/dispatcher/driver-report': {
+      id: '/_authenticated/dispatcher/driver-report'
+      path: '/dispatcher/driver-report'
+      fullPath: '/dispatcher/driver-report'
+      preLoaderRoute: typeof AuthenticatedDispatcherDriverReportRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/dispatcher/driver-monitor': {
+      id: '/_authenticated/dispatcher/driver-monitor'
+      path: '/dispatcher/driver-monitor'
+      fullPath: '/dispatcher/driver-monitor'
+      preLoaderRoute: typeof AuthenticatedDispatcherDriverMonitorRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/commercial/shipment-revenue': {
@@ -721,6 +1388,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedCommercialAllotmentsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/admin/change-password': {
+      id: '/_authenticated/admin/change-password'
+      path: '/admin/change-password'
+      fullPath: '/admin/change-password'
+      preLoaderRoute: typeof AuthenticatedAdminChangePasswordRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/admin/access-management': {
+      id: '/_authenticated/admin/access-management'
+      path: '/admin/access-management'
+      fullPath: '/admin/access-management'
+      preLoaderRoute: typeof AuthenticatedAdminAccessManagementRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
@@ -750,6 +1431,8 @@ const AuthenticatedSettingsRouteRouteWithChildren =
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedSettingsRouteRoute: typeof AuthenticatedSettingsRouteRouteWithChildren
   AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
+  AuthenticatedAdminAccessManagementRoute: typeof AuthenticatedAdminAccessManagementRoute
+  AuthenticatedAdminChangePasswordRoute: typeof AuthenticatedAdminChangePasswordRoute
   AuthenticatedCommercialAllotmentsRoute: typeof AuthenticatedCommercialAllotmentsRoute
   AuthenticatedCommercialAwbStatusRoute: typeof AuthenticatedCommercialAwbStatusRoute
   AuthenticatedCommercialBookingsRoute: typeof AuthenticatedCommercialBookingsRoute
@@ -758,20 +1441,54 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedCommercialPartnersRoute: typeof AuthenticatedCommercialPartnersRoute
   AuthenticatedCommercialPostRevenueRoute: typeof AuthenticatedCommercialPostRevenueRoute
   AuthenticatedCommercialShipmentRevenueRoute: typeof AuthenticatedCommercialShipmentRevenueRoute
+  AuthenticatedDispatcherDriverMonitorRoute: typeof AuthenticatedDispatcherDriverMonitorRoute
+  AuthenticatedDispatcherDriverReportRoute: typeof AuthenticatedDispatcherDriverReportRoute
+  AuthenticatedDispatcherDriverUnitsRoute: typeof AuthenticatedDispatcherDriverUnitsRoute
+  AuthenticatedDispatcherDriversRoute: typeof AuthenticatedDispatcherDriversRoute
+  AuthenticatedDispatcherScheduleRoute: typeof AuthenticatedDispatcherScheduleRoute
+  AuthenticatedDispatcherSettingsRoute: typeof AuthenticatedDispatcherSettingsRoute
+  AuthenticatedDispatcherUnitsRoute: typeof AuthenticatedDispatcherUnitsRoute
   AuthenticatedErrorsErrorRoute: typeof AuthenticatedErrorsErrorRoute
+  AuthenticatedFlightOpsCpdRoute: typeof AuthenticatedFlightOpsCpdRoute
+  AuthenticatedFlightOpsEDorRoute: typeof AuthenticatedFlightOpsEDorRoute
+  AuthenticatedFlightOpsEOdrRoute: typeof AuthenticatedFlightOpsEOdrRoute
+  AuthenticatedFlightOpsFltMovementRoute: typeof AuthenticatedFlightOpsFltMovementRoute
+  AuthenticatedFlightOpsFltMovementTextRoute: typeof AuthenticatedFlightOpsFltMovementTextRoute
+  AuthenticatedFlightOpsMissingEodrRoute: typeof AuthenticatedFlightOpsMissingEodrRoute
+  AuthenticatedFlightOpsMonthlyReportRoute: typeof AuthenticatedFlightOpsMonthlyReportRoute
   AuthenticatedFlightSkedDraftRoute: typeof AuthenticatedFlightSkedDraftRoute
   AuthenticatedFlightSkedFlightFollowingRoute: typeof AuthenticatedFlightSkedFlightFollowingRoute
   AuthenticatedFlightSkedRequestRoute: typeof AuthenticatedFlightSkedRequestRoute
-  AuthenticatedAppsIndexRoute: typeof AuthenticatedAppsIndexRoute
+  AuthenticatedGroundOpsAwbLabelRoute: typeof AuthenticatedGroundOpsAwbLabelRoute
+  AuthenticatedHrLegalDocumentsRoute: typeof AuthenticatedHrLegalDocumentsRoute
+  AuthenticatedHrStaffRoute: typeof AuthenticatedHrStaffRoute
+  AuthenticatedLibraryAnnouncementsRoute: typeof AuthenticatedLibraryAnnouncementsRoute
+  AuthenticatedReferencesAvgFuelBurnRoute: typeof AuthenticatedReferencesAvgFuelBurnRoute
+  AuthenticatedReferencesCheckAwbRoute: typeof AuthenticatedReferencesCheckAwbRoute
+  AuthenticatedReferencesDelayCodesRoute: typeof AuthenticatedReferencesDelayCodesRoute
+  AuthenticatedReferencesFltOpsListRoute: typeof AuthenticatedReferencesFltOpsListRoute
+  AuthenticatedReferencesOperationListsRoute: typeof AuthenticatedReferencesOperationListsRoute
+  AuthenticatedReferencesPartnersRoute: typeof AuthenticatedReferencesPartnersRoute
+  AuthenticatedReferencesStationOpsHoursRoute: typeof AuthenticatedReferencesStationOpsHoursRoute
+  AuthenticatedTechnicsInventoryRoute: typeof AuthenticatedTechnicsInventoryRoute
+  AuthenticatedTechnicsPartsRoute: typeof AuthenticatedTechnicsPartsRoute
+  AuthenticatedTechnicsPartsReportRoute: typeof AuthenticatedTechnicsPartsReportRoute
+  AuthenticatedTechnicsRolesRoute: typeof AuthenticatedTechnicsRolesRoute
+  AuthenticatedTechnicsStationAccessRoute: typeof AuthenticatedTechnicsStationAccessRoute
+  AuthenticatedTechnicsStationsRoute: typeof AuthenticatedTechnicsStationsRoute
+  AuthenticatedTechnicsStatusesRoute: typeof AuthenticatedTechnicsStatusesRoute
+  AuthenticatedTechnicsVendorsRoute: typeof AuthenticatedTechnicsVendorsRoute
   AuthenticatedFlightSkedIndexRoute: typeof AuthenticatedFlightSkedIndexRoute
   AuthenticatedHelpCenterIndexRoute: typeof AuthenticatedHelpCenterIndexRoute
-  AuthenticatedTasksIndexRoute: typeof AuthenticatedTasksIndexRoute
   AuthenticatedUsersIndexRoute: typeof AuthenticatedUsersIndexRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedSettingsRouteRoute: AuthenticatedSettingsRouteRouteWithChildren,
   AuthenticatedIndexRoute: AuthenticatedIndexRoute,
+  AuthenticatedAdminAccessManagementRoute:
+    AuthenticatedAdminAccessManagementRoute,
+  AuthenticatedAdminChangePasswordRoute: AuthenticatedAdminChangePasswordRoute,
   AuthenticatedCommercialAllotmentsRoute:
     AuthenticatedCommercialAllotmentsRoute,
   AuthenticatedCommercialAwbStatusRoute: AuthenticatedCommercialAwbStatusRoute,
@@ -785,15 +1502,60 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
     AuthenticatedCommercialPostRevenueRoute,
   AuthenticatedCommercialShipmentRevenueRoute:
     AuthenticatedCommercialShipmentRevenueRoute,
+  AuthenticatedDispatcherDriverMonitorRoute:
+    AuthenticatedDispatcherDriverMonitorRoute,
+  AuthenticatedDispatcherDriverReportRoute:
+    AuthenticatedDispatcherDriverReportRoute,
+  AuthenticatedDispatcherDriverUnitsRoute:
+    AuthenticatedDispatcherDriverUnitsRoute,
+  AuthenticatedDispatcherDriversRoute: AuthenticatedDispatcherDriversRoute,
+  AuthenticatedDispatcherScheduleRoute: AuthenticatedDispatcherScheduleRoute,
+  AuthenticatedDispatcherSettingsRoute: AuthenticatedDispatcherSettingsRoute,
+  AuthenticatedDispatcherUnitsRoute: AuthenticatedDispatcherUnitsRoute,
   AuthenticatedErrorsErrorRoute: AuthenticatedErrorsErrorRoute,
+  AuthenticatedFlightOpsCpdRoute: AuthenticatedFlightOpsCpdRoute,
+  AuthenticatedFlightOpsEDorRoute: AuthenticatedFlightOpsEDorRoute,
+  AuthenticatedFlightOpsEOdrRoute: AuthenticatedFlightOpsEOdrRoute,
+  AuthenticatedFlightOpsFltMovementRoute:
+    AuthenticatedFlightOpsFltMovementRoute,
+  AuthenticatedFlightOpsFltMovementTextRoute:
+    AuthenticatedFlightOpsFltMovementTextRoute,
+  AuthenticatedFlightOpsMissingEodrRoute:
+    AuthenticatedFlightOpsMissingEodrRoute,
+  AuthenticatedFlightOpsMonthlyReportRoute:
+    AuthenticatedFlightOpsMonthlyReportRoute,
   AuthenticatedFlightSkedDraftRoute: AuthenticatedFlightSkedDraftRoute,
   AuthenticatedFlightSkedFlightFollowingRoute:
     AuthenticatedFlightSkedFlightFollowingRoute,
   AuthenticatedFlightSkedRequestRoute: AuthenticatedFlightSkedRequestRoute,
-  AuthenticatedAppsIndexRoute: AuthenticatedAppsIndexRoute,
+  AuthenticatedGroundOpsAwbLabelRoute: AuthenticatedGroundOpsAwbLabelRoute,
+  AuthenticatedHrLegalDocumentsRoute: AuthenticatedHrLegalDocumentsRoute,
+  AuthenticatedHrStaffRoute: AuthenticatedHrStaffRoute,
+  AuthenticatedLibraryAnnouncementsRoute:
+    AuthenticatedLibraryAnnouncementsRoute,
+  AuthenticatedReferencesAvgFuelBurnRoute:
+    AuthenticatedReferencesAvgFuelBurnRoute,
+  AuthenticatedReferencesCheckAwbRoute: AuthenticatedReferencesCheckAwbRoute,
+  AuthenticatedReferencesDelayCodesRoute:
+    AuthenticatedReferencesDelayCodesRoute,
+  AuthenticatedReferencesFltOpsListRoute:
+    AuthenticatedReferencesFltOpsListRoute,
+  AuthenticatedReferencesOperationListsRoute:
+    AuthenticatedReferencesOperationListsRoute,
+  AuthenticatedReferencesPartnersRoute: AuthenticatedReferencesPartnersRoute,
+  AuthenticatedReferencesStationOpsHoursRoute:
+    AuthenticatedReferencesStationOpsHoursRoute,
+  AuthenticatedTechnicsInventoryRoute: AuthenticatedTechnicsInventoryRoute,
+  AuthenticatedTechnicsPartsRoute: AuthenticatedTechnicsPartsRoute,
+  AuthenticatedTechnicsPartsReportRoute: AuthenticatedTechnicsPartsReportRoute,
+  AuthenticatedTechnicsRolesRoute: AuthenticatedTechnicsRolesRoute,
+  AuthenticatedTechnicsStationAccessRoute:
+    AuthenticatedTechnicsStationAccessRoute,
+  AuthenticatedTechnicsStationsRoute: AuthenticatedTechnicsStationsRoute,
+  AuthenticatedTechnicsStatusesRoute: AuthenticatedTechnicsStatusesRoute,
+  AuthenticatedTechnicsVendorsRoute: AuthenticatedTechnicsVendorsRoute,
   AuthenticatedFlightSkedIndexRoute: AuthenticatedFlightSkedIndexRoute,
   AuthenticatedHelpCenterIndexRoute: AuthenticatedHelpCenterIndexRoute,
-  AuthenticatedTasksIndexRoute: AuthenticatedTasksIndexRoute,
   AuthenticatedUsersIndexRoute: AuthenticatedUsersIndexRoute,
 }
 
@@ -802,6 +1564,7 @@ const AuthenticatedRouteRouteWithChildren =
 
 const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  WorkspacesRoute: WorkspacesRoute,
   authForgotPasswordRoute: authForgotPasswordRoute,
   authOtpRoute: authOtpRoute,
   authSignInRoute: authSignInRoute,

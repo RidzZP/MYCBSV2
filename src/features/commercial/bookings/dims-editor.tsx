@@ -10,6 +10,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table'
+import { rowActionsGrid } from '@/components/row-actions'
 import { type Dimension } from '../data/schema'
 import { NumberInput } from './number-input'
 
@@ -57,7 +58,7 @@ export function DimsEditor({ dims, onChange, idPrefix }: DimsEditorProps) {
         <Button
           type='button'
           size='sm'
-          variant='outline'
+          variant='success'
           onClick={add}
           disabled={row.qty <= 0 || row.l <= 0 || row.w <= 0 || row.h <= 0}
         >
@@ -69,7 +70,7 @@ export function DimsEditor({ dims, onChange, idPrefix }: DimsEditorProps) {
           <Table className='text-xs'>
             <TableHeader>
               <TableRow>
-                <TableHead className='w-10' />
+                <TableHead className='w-px text-center'>Action</TableHead>
                 <TableHead>Qty</TableHead>
                 <TableHead>L(cm)</TableHead>
                 <TableHead>W(cm)</TableHead>
@@ -79,17 +80,21 @@ export function DimsEditor({ dims, onChange, idPrefix }: DimsEditorProps) {
             <TableBody>
               {dims.map((d) => (
                 <TableRow key={d.id}>
-                  <TableCell className='py-1'>
-                    <Button
-                      type='button'
-                      size='icon'
-                      variant='ghost'
-                      className='size-6 text-red-600'
-                      aria-label='Delete dimension'
-                      onClick={() => onChange(dims.filter((x) => x.id !== d.id))}
-                    >
-                      <Trash2 className='size-3.5' />
-                    </Button>
+                  <TableCell className='w-px border-e py-1'>
+                    <div className={rowActionsGrid}>
+                      <Button
+                        type='button'
+                        size='icon'
+                        variant='ghost'
+                        className='size-6 text-red-600'
+                        aria-label='Delete dimension'
+                        onClick={() =>
+                          onChange(dims.filter((x) => x.id !== d.id))
+                        }
+                      >
+                        <Trash2 className='size-3.5' />
+                      </Button>
+                    </div>
                   </TableCell>
                   <TableCell className='py-1'>{d.qty}</TableCell>
                   <TableCell className='py-1'>{d.l}</TableCell>

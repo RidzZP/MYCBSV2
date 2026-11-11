@@ -281,7 +281,9 @@ export function ShipmentDialog({
           <Button variant='outline' onClick={() => onOpenChange(false)}>
             Cancel
           </Button>
-          <Button onClick={submit}>Save</Button>
+          <Button variant='success' onClick={submit}>
+            Save
+          </Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

@@ -1,58 +1,54 @@
-import { Link, useSearch } from '@tanstack/react-router'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
-import { AuthLayout } from '../auth-layout'
+import { useState } from 'react'
 import { UserAuthForm } from './components/user-auth-form'
+import './login.css'
+
+const BRAND = 'My Indo Airlines'
 
 export function SignIn() {
-  const { redirect } = useSearch({ from: '/(auth)/sign-in' })
+  const [logoOk, setLogoOk] = useState(true)
 
   return (
-    <AuthLayout>
-      <Card className='max-w-sm gap-4'>
-        <CardHeader>
-          <CardTitle className='text-lg tracking-tight'>Sign in</CardTitle>
-          <CardDescription>
-            Enter your email and password below to log into{' '}
-            <br className='max-sm:hidden' /> your account. Don't have an
-            account?{' '}
-            <Link
-              to='/sign-up'
-              className='text-nowrap underline underline-offset-4 hover:text-primary'
-            >
-              Sign Up
-            </Link>
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <UserAuthForm redirectTo={redirect} />
-        </CardContent>
-        <CardFooter>
-          <p className='px-8 text-center text-sm text-muted-foreground'>
-            By clicking sign in, you agree to our{' '}
-            <a
-              href='/terms'
-              className='underline underline-offset-4 hover:text-primary'
-            >
-              Terms of Service
-            </a>{' '}
-            and{' '}
-            <a
-              href='/privacy'
-              className='underline underline-offset-4 hover:text-primary'
-            >
-              Privacy Policy
-            </a>
-            .
+    <div className='mi-login'>
+      <main className='mi-card'>
+        <section className='mi-left'>
+          <a className='mi-brand' href='/'>
+            {logoOk ? (
+              <img
+                className='mi-brand-logo'
+                src='/images/MYINDOlogo.jpg'
+                alt={BRAND}
+                onError={() => setLogoOk(false)}
+              />
+            ) : (
+              <>
+                <span className='mi-brand-mark'>
+                  <svg viewBox='0 0 24 24' aria-hidden='true'>
+                    <path d='M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5l8 2.5Z' />
+                  </svg>
+                </span>
+                <span>{BRAND}</span>
+              </>
+            )}
+          </a>
+
+          <div className='mi-form-wrap'>
+            <UserAuthForm />
+          </div>
+
+          <p className='mi-foot'>
+            © {new Date().getFullYear()} {BRAND} · <a href='#'>Privasi</a> ·{' '}
+            <a href='#'>Ketentuan</a>
           </p>
-        </CardFooter>
-      </Card>
-    </AuthLayout>
+        </section>
+
+        <aside className='mi-right' aria-hidden='true'>
+          <div className='mi-collage'>
+            <div className='mi-shot mi-shot-1' />
+            <div className='mi-shot mi-shot-2' />
+            <div className='mi-seam' />
+          </div>
+        </aside>
+      </main>
+    </div>
   )
 }

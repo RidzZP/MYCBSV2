@@ -121,7 +121,9 @@ export function NewAgentDialog({
             >
               Cancel
             </Button>
-            <Button type='submit'>Save</Button>
+            <Button variant='success' type='submit'>
+              Save
+            </Button>
           </DialogFooter>
         </form>
       </DialogContent>

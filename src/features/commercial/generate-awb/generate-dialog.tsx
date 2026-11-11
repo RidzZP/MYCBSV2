@@ -275,7 +275,7 @@ function GenerateForm({
         >
           Cancel
         </Button>
-        <Button type='submit' disabled={processing}>
+        <Button variant='success' type='submit' disabled={processing}>
           {processing ? (
             <>
               <Loader2 className='animate-spin' /> Processing…

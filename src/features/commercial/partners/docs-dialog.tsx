@@ -16,6 +16,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table'
+import { rowActionsGrid } from '@/components/row-actions'
 import { agentTypeName } from '../data/constants'
 import { type Partner, type PartnerDocument } from '../data/schema'
 import { fmtDate } from './lib'
@@ -35,7 +36,7 @@ export function ViewFileButton({ doc }: { doc: PartnerDocument }) {
     <Button
       variant='ghost'
       size='icon'
-      className='size-8'
+      className='size-8 text-sky-600 dark:text-sky-400'
       aria-label={`View file ${doc.documentNumber}`}
       onClick={() => viewDocumentFile(doc)}
     >
@@ -70,18 +71,23 @@ export function DocsDialog({
             <Table>
               <TableHeader>
                 <TableRow>
+                  <TableHead className='w-px text-center'>Action</TableHead>
                   <TableHead className='w-10'>#</TableHead>
                   <TableHead>Document Type</TableHead>
                   <TableHead>Document Number</TableHead>
                   <TableHead>Issue Date</TableHead>
                   <TableHead>Expiry Date</TableHead>
                   <TableHead>Status</TableHead>
-                  <TableHead className='w-16'>Actions</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {partner?.documents.map((d, i) => (
                   <TableRow key={d.id}>
+                    <TableCell className='w-px border-e'>
+                      <div className={rowActionsGrid}>
+                        <ViewFileButton doc={d} />
+                      </div>
+                    </TableCell>
                     <TableCell>{i + 1}</TableCell>
                     <TableCell>{d.documentType}</TableCell>
                     <TableCell className='font-mono text-xs'>
@@ -93,9 +99,6 @@ export function DocsDialog({
                     </TableCell>
                     <TableCell>
                       <DocStatusBadge doc={d} />
-                    </TableCell>
-                    <TableCell>
-                      <ViewFileButton doc={d} />
                     </TableCell>
                   </TableRow>
                 ))}

@@ -22,6 +22,8 @@ import {
   allotmentKey,
   type AwbRecord,
   type Booking,
+  bookingLegs,
+  type FlightLeg,
 } from '../data/schema'
 
 export const flightKey = (f: FlightSegment) =>
@@ -47,10 +49,29 @@ export const departureOf = (f: FlightSegment) =>
 export const arrivalOf = (f: FlightSegment) =>
   toDateTime(f.endDate || f.startDate, f.timeEnd)
 
-/** Does booking `b` fly on segment `f` (leg 1 or leg 2)? */
-export const onFlight = (b: Booking, f: { fltNbr: string; startDate: string }) =>
-  (b.fltNbr1 === f.fltNbr && b.fltDate1 === f.startDate) ||
-  (b.fltNbr2 === f.fltNbr && b.fltDate2 === f.startDate)
+/** Does booking `b` fly on segment `f` (any of its legs)? */
+export const onFlight = (
+  b: Booking,
+  f: { fltNbr: string; startDate: string }
+) =>
+  bookingLegs(b).some((l) => l.fltNbr === f.fltNbr && l.fltDate === f.startDate)
+
+/** Published segment for a leg, if the flight exists in the schedule. */
+export function segmentOfLeg(leg: FlightLeg): FlightSegment | null {
+  if (!leg.fltNbr || !isSkedDate(leg.fltDate)) return null
+  return (
+    getFlightsByDate(parseSkedDate(leg.fltDate)).find(
+      (f) => f.fltNbr === leg.fltNbr && (!leg.from || f.stnStart === leg.from)
+    ) ?? null
+  )
+}
+
+export const legOfSegment = (f: FlightSegment): FlightLeg => ({
+  fltNbr: f.fltNbr,
+  fltDate: f.startDate,
+  from: f.stnStart,
+  to: f.stnEnd,
+})
 
 export const activeBookingsOn = (
   bookings: Booking[],
@@ -104,9 +125,7 @@ export function loadOf(bookings: Booking[]): FlightLoad {
     load.usedVolume += b.volume
     const code = bookingGroups.find((g) => g.id === b.bookingGroup)?.code
     if (code) pag[code] = round2(pag[code] + b.estPag)
-    const normal = b.awbNbrs.some((a) =>
-      normalizeAwb(a).startsWith(AWB_PREFIX)
-    )
+    const normal = b.awbNbrs.some((a) => normalizeAwb(a).startsWith(AWB_PREFIX))
     if (normal) {
       load.normalWeight += b.weight
       load.normalBookings++
@@ -174,7 +193,16 @@ export const splitAwbs = (text: string) =>
     .map((s) => s.trim())
     .filter(Boolean)
 
-export type BookingDraft = Omit<Booking, 'id' | 'agentId' | 'bookingGroup' | 'dateCreated' | 'timeCreated' | 'deleted'>
+export type BookingDraft = Omit<
+  Booking,
+  | 'id'
+  | 'agentId'
+  | 'bookingGroup'
+  | 'dateCreated'
+  | 'timeCreated'
+  | 'deleted'
+  | 'legs'
+> & { legs: FlightLeg[] }
 
 export function emptyDraft(f: FlightSegment | null): BookingDraft {
   return {
@@ -198,6 +226,9 @@ export function emptyDraft(f: FlightSegment | null): BookingDraft {
     fltDate1: f?.startDate ?? '',
     fltNbr2: '',
     fltDate2: '',
+    legs: f
+      ? [legOfSegment(f)]
+      : [{ fltNbr: '', fltDate: '', from: '', to: '' }],
     inwardFltNbr: '',
     inwardFltDate: '',
     outwardFltNbr: '',

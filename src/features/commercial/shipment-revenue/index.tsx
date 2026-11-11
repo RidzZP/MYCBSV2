@@ -25,6 +25,7 @@ import {
   TableRow,
 } from '@/components/ui/table'
 import { ConfirmDialog } from '@/components/confirm-dialog'
+import { rowActionsGrid } from '@/components/row-actions'
 import { parseSkedDate } from '@/features/flight-sked/data/flight-segments'
 import { type FlightSegment } from '@/features/flight-sked/data/schema'
 import { CommercialPage, TableSkeleton } from '../components/commercial-page'
@@ -295,9 +296,9 @@ export function ShipmentRevenue() {
             ) : (
               <div className='max-h-[360px] overflow-auto rounded-md border'>
                 <Table>
-                  <TableHeader className='sticky top-0 z-10 bg-muted'>
+                  <TableHeader className='sticky top-0 z-10'>
                     <TableRow>
-                      <TableHead className='w-20' />
+                      <TableHead className='w-px text-center'>Action</TableHead>
                       <TableHead>Tail</TableHead>
                       <TableHead>Flight</TableHead>
                       <TableHead>Start</TableHead>
@@ -323,23 +324,22 @@ export function ShipmentRevenue() {
                         <TableRow
                           key={flightKey(f)}
                           data-state={selected ? 'selected' : undefined}
-                          className={cn(
-                            selected &&
-                              'bg-[#008A8C] font-semibold text-white hover:bg-[#008A8C]/90 data-[state=selected]:bg-[#008A8C]'
-                          )}
+                          className={cn(selected && 'font-semibold')}
                         >
-                          <TableCell>
-                            <Button
-                              size='sm'
-                              variant={selected ? 'secondary' : 'outline'}
-                              className='h-7'
-                              onClick={() => {
-                                setSelectedKey(flightKey(f))
-                                scrollToRevenue()
-                              }}
-                            >
-                              Select
-                            </Button>
+                          <TableCell className='w-px border-e'>
+                            <div className={rowActionsGrid}>
+                              <Button
+                                size='sm'
+                                variant={selected ? 'secondary' : 'outline'}
+                                className='h-7'
+                                onClick={() => {
+                                  setSelectedKey(flightKey(f))
+                                  scrollToRevenue()
+                                }}
+                              >
+                                Select
+                              </Button>
+                            </div>
                           </TableCell>
                           <TableCell>{f.tailNbr}</TableCell>
                           <TableCell className='font-medium'>
@@ -387,6 +387,7 @@ export function ShipmentRevenue() {
                   <Download /> Export
                 </Button>
                 <Button
+                  variant='success'
                   disabled={!flight || revenueLoading}
                   onClick={() => setAdding(true)}
                 >
@@ -434,9 +435,11 @@ export function ShipmentRevenue() {
               ) : (
                 <div className='overflow-auto rounded-md border'>
                   <Table data-testid='shipment-table'>
-                    <TableHeader className='bg-muted'>
+                    <TableHeader>
                       <TableRow>
-                        <TableHead className='w-20' />
+                        <TableHead className='w-px text-center'>
+                          Action
+                        </TableHead>
                         <TableHead>ID</TableHead>
                         <TableHead>Booking</TableHead>
                         <TableHead>AWB Number</TableHead>
@@ -452,12 +455,12 @@ export function ShipmentRevenue() {
                         const cur = currencyName(r.currencyId)
                         return (
                           <TableRow key={r.id} className='align-top'>
-                            <TableCell>
-                              <div className='flex gap-1'>
+                            <TableCell className='w-px border-e'>
+                              <div className={rowActionsGrid}>
                                 <Button
                                   size='icon'
                                   variant='ghost'
-                                  className='size-7'
+                                  className='size-7 text-orange-500'
                                   aria-label='Edit'
                                   onClick={() => setEditing(r)}
                                 >

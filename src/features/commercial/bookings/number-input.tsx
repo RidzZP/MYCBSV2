@@ -13,7 +13,11 @@ type NumberInputProps = Omit<
  * Numeric text box (legacy `restrictInput`: digits and "." only). Keeps the
  * typed text locally so partial input like "1." is not lost on re-render.
  */
-export function NumberInput({ value, onValueChange, ...props }: NumberInputProps) {
+export function NumberInput({
+  value,
+  onValueChange,
+  ...props
+}: NumberInputProps) {
   const [text, setText] = useState(String(value))
   const [prev, setPrev] = useState(value)
   if (value !== prev) {

@@ -20,6 +20,7 @@ import {
   TableRow,
 } from '@/components/ui/table'
 import { ConfirmDialog } from '@/components/confirm-dialog'
+import { rowActionsGrid } from '@/components/row-actions'
 import { agentTypeName, agentTypes, departments } from '../data/constants'
 import { currentUser } from '../data/mock'
 import { type Partner } from '../data/schema'
@@ -197,6 +198,7 @@ export function PartnersTab() {
           </Select>
         </div>
         <Button
+          variant='success'
           className='ms-auto'
           onClick={() => {
             setEditing(null)
@@ -213,6 +215,7 @@ export function PartnersTab() {
         <Table>
           <TableHeader>
             <TableRow>
+              <TableHead className='w-px text-center'>Action</TableHead>
               <TableHead>Company Name</TableHead>
               <TableHead>Type</TableHead>
               <TableHead>{bookingNameHeader(Number(dept))}</TableHead>
@@ -221,7 +224,6 @@ export function PartnersTab() {
               <TableHead>Phone</TableHead>
               <TableHead>Email Address</TableHead>
               <TableHead>Documents</TableHead>
-              <TableHead className='w-28 text-center'>Actions</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -236,6 +238,44 @@ export function PartnersTab() {
                 const c = docCounts(p)
                 return (
                   <TableRow key={p.id} data-testid='partner-row'>
+                    <TableCell className='w-px border-e'>
+                      <div className={rowActionsGrid}>
+                        <Button
+                          variant='ghost'
+                          size='icon'
+                          className='size-8 text-sky-600 dark:text-sky-400'
+                          aria-label='View documents'
+                          onClick={() => setViewing(p)}
+                        >
+                          <Eye />
+                        </Button>
+                        {canEdit(p) && (
+                          <>
+                            <Button
+                              variant='ghost'
+                              size='icon'
+                              className='size-8 text-orange-500'
+                              aria-label='Edit partner'
+                              onClick={() => {
+                                setEditing(p)
+                                setFormOpen(true)
+                              }}
+                            >
+                              <Pencil />
+                            </Button>
+                            <Button
+                              variant='ghost'
+                              size='icon'
+                              className='size-8 text-destructive'
+                              aria-label='Delete partner'
+                              onClick={() => setDeleting(p)}
+                            >
+                              <Trash2 />
+                            </Button>
+                          </>
+                        )}
+                      </div>
+                    </TableCell>
                     <TableCell className='font-medium'>
                       {p.companyName}
                     </TableCell>
@@ -263,44 +303,6 @@ export function PartnersTab() {
                           )}
                         </div>
                       )}
-                    </TableCell>
-                    <TableCell>
-                      <div className='flex justify-center gap-1'>
-                        <Button
-                          variant='ghost'
-                          size='icon'
-                          className='size-8'
-                          aria-label='View documents'
-                          onClick={() => setViewing(p)}
-                        >
-                          <Eye />
-                        </Button>
-                        {canEdit(p) && (
-                          <>
-                            <Button
-                              variant='ghost'
-                              size='icon'
-                              className='size-8'
-                              aria-label='Edit partner'
-                              onClick={() => {
-                                setEditing(p)
-                                setFormOpen(true)
-                              }}
-                            >
-                              <Pencil />
-                            </Button>
-                            <Button
-                              variant='ghost'
-                              size='icon'
-                              className='size-8 text-destructive'
-                              aria-label='Delete partner'
-                              onClick={() => setDeleting(p)}
-                            >
-                              <Trash2 />
-                            </Button>
-                          </>
-                        )}
-                      </div>
                     </TableCell>
                   </TableRow>
                 )

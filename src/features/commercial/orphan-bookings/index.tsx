@@ -36,13 +36,14 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip'
 import { ConfirmDialog } from '@/components/confirm-dialog'
+import { rowActionsGrid } from '@/components/row-actions'
 import { parseSkedDate } from '@/features/flight-sked/data/flight-segments'
 import { CommercialPage, TableSkeleton } from '../components/commercial-page'
 import { formatAwb } from '../data/awb'
 import {
   bookingTypes,
   cargoAttributes,
-  groupCellStyle,
+  groupById,
   priorities,
 } from '../data/constants'
 import { currentUser, getFlightsByDate, staffById } from '../data/mock'
@@ -175,8 +176,8 @@ export function OrphanBookings() {
               <div className='overflow-x-auto rounded-md border'>
                 <Table className='text-xs'>
                   <TableHeader>
-                    <TableRow className='bg-[#000084] hover:bg-[#000084] [&>th]:text-white'>
-                      <TableHead className='w-20' />
+                    <TableRow>
+                      <TableHead className='w-px text-center'>Action</TableHead>
                       <TableHead>ID</TableHead>
                       <TableHead>Agent</TableHead>
                       <TableHead>AWB</TableHead>
@@ -243,7 +244,8 @@ export function OrphanBookings() {
           booking={editing}
           onClose={() => setEditing(null)}
           onSave={(patch) => {
-            const next = { ...editing, ...patch }
+            // legs are re-derived from the edited fltNbr/date/station columns
+            const next = { ...editing, ...patch, legs: undefined }
             update((s) => ({
               bookings: s.bookings.map((b) => (b.id === editing.id ? next : b)),
             }))
@@ -289,18 +291,15 @@ function OrphanRow({
     0
   )
   return (
-    <TableRow
-      data-testid='orphan-row'
-      className='align-top odd:bg-[#EEEEEE] even:bg-[#DCDCDC] dark:odd:bg-muted/40 dark:even:bg-muted/70'
-    >
-      <TableCell>
-        <div className='flex gap-1'>
+    <TableRow data-testid='orphan-row' className='align-top'>
+      <TableCell className='w-px border-e'>
+        <div className={rowActionsGrid}>
           <Tooltip>
             <TooltipTrigger asChild>
               <Button
                 size='icon'
                 variant='ghost'
-                className='size-7'
+                className='size-7 text-orange-500'
                 aria-label={`Edit booking ${b.id}`}
                 onClick={onEdit}
               >
@@ -314,7 +313,7 @@ function OrphanRow({
               <Button
                 size='icon'
                 variant='ghost'
-                className='size-7 text-red-600 hover:text-red-700'
+                className='size-7 text-destructive hover:text-destructive'
                 aria-label={`Delete booking ${b.id}`}
                 onClick={onDelete}
               >
@@ -332,7 +331,7 @@ function OrphanRow({
         <span className='text-muted-foreground'>{agent?.loginId ?? '-'}</span>
       </TableCell>
       <TableCell>
-        <div className='min-w-28 rounded border bg-[#CCCCCC] px-1.5 py-1 font-mono text-[#666666]'>
+        <div className='min-w-28 rounded border bg-muted px-1.5 py-1 font-mono text-muted-foreground'>
           {b.awbNbrs.map((a) => (
             <div key={a}>{formatAwb(a)}</div>
           ))}
@@ -364,26 +363,30 @@ function OrphanRow({
       </TableCell>
       <TableCell className='min-w-44'>
         {b.dims.length > 0 && (
-          <table className='mb-1 w-full border text-[10px]'>
-            <thead className='bg-muted'>
-              <tr>
-                <th className='px-1'>Qty</th>
-                <th className='px-1'>L</th>
-                <th className='px-1'>W</th>
-                <th className='px-1'>H</th>
-              </tr>
-            </thead>
-            <tbody>
-              {b.dims.map((d) => (
-                <tr key={d.id} className='text-center'>
-                  <td>{d.qty}</td>
-                  <td>{d.l}</td>
-                  <td>{d.w}</td>
-                  <td>{d.h}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <div className='mb-1 rounded-sm border'>
+            <Table className='text-[10px]'>
+              <TableHeader>
+                <TableRow>
+                  {['Qty', 'L', 'W', 'H'].map((h) => (
+                    <TableHead key={h} className='h-6 px-1 text-center'>
+                      {h}
+                    </TableHead>
+                  ))}
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {b.dims.map((d) => (
+                  <TableRow key={d.id}>
+                    {[d.qty, d.l, d.w, d.h].map((v, i) => (
+                      <TableCell key={i} className='px-1 py-0.5 text-center'>
+                        {v}
+                      </TableCell>
+                    ))}
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
         )}
         TTL W(kg): {b.weight.toLocaleString('en-US')}
         <br />
@@ -395,11 +398,15 @@ function OrphanRow({
           </>
         )}
       </TableCell>
-      <TableCell
-        className='text-center font-semibold whitespace-nowrap'
-        style={groupCellStyle(b.bookingGroup)}
-      >
-        #PAG : {b.estPag}
+      <TableCell className='font-semibold whitespace-nowrap'>
+        <span className='inline-flex items-center gap-1.5'>
+          <span
+            className='inline-block size-2.5 rounded-full border border-black/20'
+            style={{ backgroundColor: groupById(b.bookingGroup)?.color }}
+            title={groupById(b.bookingGroup)?.name}
+          />
+          #PAG : {b.estPag}
+        </span>
       </TableCell>
       <TableCell>
         <div className='grid min-w-56 grid-cols-3 gap-x-2 gap-y-0.5'>
@@ -549,7 +556,7 @@ function EditFlightDialog({
           <Button variant='outline' onClick={onClose}>
             Cancel
           </Button>
-          <Button type='submit' form='orphan-edit'>
+          <Button variant='success' type='submit' form='orphan-edit'>
             Save
           </Button>
         </DialogFooter>

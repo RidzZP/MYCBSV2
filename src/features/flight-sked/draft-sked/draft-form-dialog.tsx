@@ -253,7 +253,7 @@ function DraftForm({ mode, drafts, editing, onOpenChange, onSave }: Props) {
           </Select>
         </div>
         <div className='flex items-end'>
-          <Button variant='secondary' onClick={generateText}>
+          <Button variant='success' onClick={generateText}>
             <Wand2 /> Generate Text
           </Button>
         </div>
@@ -361,7 +361,9 @@ function DraftForm({ mode, drafts, editing, onOpenChange, onSave }: Props) {
         <Button variant='outline' onClick={() => onOpenChange(false)}>
           Close
         </Button>
-        <Button onClick={save}>Save Draft</Button>
+        <Button variant='success' onClick={save}>
+          Save Draft
+        </Button>
       </DialogFooter>
 
       <Dialog open={fullScreen} onOpenChange={setFullScreen}>

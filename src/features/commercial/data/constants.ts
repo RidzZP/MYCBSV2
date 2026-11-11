@@ -14,8 +14,7 @@ export const bookingGroups = bookingCustomers.map((c) => ({
   color: c.color,
 }))
 
-export const groupById = (id: number) =>
-  bookingGroups.find((g) => g.id === id)
+export const groupById = (id: number) => bookingGroups.find((g) => g.id === id)
 
 /** Background used by the Bookings grid "Nbr PAG" cell (legacy colors). */
 export function groupCellStyle(id: number): CSSProperties {
@@ -66,20 +65,52 @@ export const cargoAttributes = [
   { key: 'oddSize', short: 'Odd', label: 'Odd Size Cargo', phrase: 'Odd Size' },
   { key: 'long', short: 'Long', label: 'Long Cargo', phrase: 'Long Cargo' },
   { key: 'coldRoom', short: 'Cold', label: 'Cold Room', phrase: 'Cold Room' },
-  { key: 'perishable', short: 'Perish', label: 'Perishable', phrase: 'Perishable' },
-  { key: 'dangerousGoods', short: 'DG', label: 'Dangerous Goods', phrase: 'Dangerous Goods' },
+  {
+    key: 'perishable',
+    short: 'Perish',
+    label: 'Perishable',
+    phrase: 'Perishable',
+  },
+  {
+    key: 'dangerousGoods',
+    short: 'DG',
+    label: 'Dangerous Goods',
+    phrase: 'Dangerous Goods',
+  },
   { key: 'fragile', short: 'Fragile', label: 'Fragile', phrase: 'Fragile' },
-  { key: 'highDensity', short: 'Dense', label: 'High Density', phrase: 'High Density' },
+  {
+    key: 'highDensity',
+    short: 'Dense',
+    label: 'High Density',
+    phrase: 'High Density',
+  },
   { key: 'valuable', short: 'Value', label: 'Valuable', phrase: 'Valuable' },
   { key: 'vaccine', short: 'Vacc', label: 'Vaccine', phrase: 'Vaccine' },
-  { key: 'useBulk', short: 'Bulk', label: 'Use Bulk', phrase: 'For Bulk Loading' },
-  { key: 'generalCargo', short: 'GenCgo', label: 'General Cargo', phrase: 'General Cargo' },
-  { key: 'avi', short: 'AVI', label: 'Live Animals (AVI)', phrase: 'Live Animals' },
+  {
+    key: 'useBulk',
+    short: 'Bulk',
+    label: 'Use Bulk',
+    phrase: 'For Bulk Loading',
+  },
+  {
+    key: 'generalCargo',
+    short: 'GenCgo',
+    label: 'General Cargo',
+    phrase: 'General Cargo',
+  },
+  {
+    key: 'avi',
+    short: 'AVI',
+    label: 'Live Animals (AVI)',
+    phrase: 'Live Animals',
+  },
 ] as const
 export type CargoAttributeKey = (typeof cargoAttributes)[number]['key']
 export type CargoAttributes = Record<CargoAttributeKey, boolean>
 export const emptyAttributes = (): CargoAttributes =>
-  Object.fromEntries(cargoAttributes.map((a) => [a.key, false])) as CargoAttributes
+  Object.fromEntries(
+    cargoAttributes.map((a) => [a.key, false])
+  ) as CargoAttributes
 
 /** Legacy sizing constants (GlobalVariables.vb). */
 export const PIVOT_WEIGHT = 1650

@@ -17,6 +17,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table'
+import { rowActionsGrid } from '@/components/row-actions'
 import { agentTypeName, agentTypes, departments } from '../data/constants'
 import { useCommercialStore } from '../data/store'
 import { ViewFileButton } from './docs-dialog'
@@ -163,6 +164,7 @@ export function DocumentsTab() {
         <Table>
           <TableHeader>
             <TableRow>
+              <TableHead className='w-px text-center'>Action</TableHead>
               <TableHead>Document Number</TableHead>
               <TableHead>Document Type</TableHead>
               <TableHead>Partner</TableHead>
@@ -170,7 +172,6 @@ export function DocumentsTab() {
               <TableHead>Created Date</TableHead>
               <TableHead>Expiry Date</TableHead>
               <TableHead>Status</TableHead>
-              <TableHead className='w-16'>Actions</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -183,6 +184,11 @@ export function DocumentsTab() {
             ) : (
               pageRows.map(({ doc, partner }) => (
                 <TableRow key={doc.id} data-testid='doc-row'>
+                  <TableCell className='w-px border-e'>
+                    <div className={rowActionsGrid}>
+                      <ViewFileButton doc={doc} />
+                    </div>
+                  </TableCell>
                   <TableCell className='font-mono text-xs'>
                     {doc.documentNumber}
                   </TableCell>
@@ -199,9 +205,6 @@ export function DocumentsTab() {
                   </TableCell>
                   <TableCell>
                     <DocStatusBadge doc={doc} />
-                  </TableCell>
-                  <TableCell>
-                    <ViewFileButton doc={doc} />
                   </TableCell>
                 </TableRow>
               ))

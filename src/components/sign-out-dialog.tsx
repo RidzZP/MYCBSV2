@@ -1,6 +1,7 @@
 import { useNavigate, useLocation } from '@tanstack/react-router'
 import { useAuthStore } from '@/stores/auth-store'
 import { ConfirmDialog } from '@/components/confirm-dialog'
+import { useAccessStore } from '@/features/access/data/store'
 
 interface SignOutDialogProps {
   open: boolean
@@ -14,6 +15,7 @@ export function SignOutDialog({ open, onOpenChange }: SignOutDialogProps) {
 
   const handleSignOut = () => {
     auth.reset()
+    useAccessStore.getState().logout()
     // Preserve current location for redirect after sign-in
     const currentPath = location.href
     navigate({

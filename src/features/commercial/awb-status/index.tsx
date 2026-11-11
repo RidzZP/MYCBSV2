@@ -31,6 +31,7 @@ import {
   TableRow,
 } from '@/components/ui/table'
 import { ConfirmDialog } from '@/components/confirm-dialog'
+import { rowActionsGrid } from '@/components/row-actions'
 import { parseSkedDate } from '@/features/flight-sked/data/flight-segments'
 import { CommercialPage, TableSkeleton } from '../components/commercial-page'
 import {
@@ -219,7 +220,7 @@ export function AwbStatus() {
                     value={prefix}
                     maxLength={3}
                     inputMode='numeric'
-                    className='w-20 bg-[#99CCFF]/40 font-mono'
+                    className='w-20 font-mono'
                     onChange={(e) => setPrefix(e.target.value)}
                   />
                 </div>
@@ -416,7 +417,11 @@ export function AwbStatus() {
                             ))}
                           </div>
                           <div className='mt-3 flex items-center gap-3'>
-                            <Button size='sm' onClick={addStatus}>
+                            <Button
+                              variant='success'
+                              size='sm'
+                              onClick={addStatus}
+                            >
                               <Plus /> Insert
                             </Button>
                             {formError && (
@@ -482,9 +487,11 @@ function HistoryTable({
   return (
     <div className='overflow-auto rounded-md border'>
       <Table data-testid={testId}>
-        <TableHeader className='bg-muted'>
+        <TableHeader>
           <TableRow>
-            {withActions && <TableHead className='w-12' />}
+            {withActions && (
+              <TableHead className='w-px text-center'>Action</TableHead>
+            )}
             <TableHead>Status</TableHead>
             <TableHead>Discrepancy</TableHead>
             <TableHead>Flight</TableHead>
@@ -508,18 +515,20 @@ function HistoryTable({
           {rows.map((r) => (
             <TableRow key={r.key} title={r.note}>
               {withActions && (
-                <TableCell>
-                  {r.onDelete && (
-                    <Button
-                      size='icon'
-                      variant='ghost'
-                      className='size-7 text-destructive'
-                      aria-label='Delete status'
-                      onClick={r.onDelete}
-                    >
-                      <Trash2 />
-                    </Button>
-                  )}
+                <TableCell className='w-px border-e'>
+                  <div className={rowActionsGrid}>
+                    {r.onDelete && (
+                      <Button
+                        size='icon'
+                        variant='ghost'
+                        className='size-7 text-destructive'
+                        aria-label='Delete status'
+                        onClick={r.onDelete}
+                      >
+                        <Trash2 />
+                      </Button>
+                    )}
+                  </div>
                 </TableCell>
               )}
               <TableCell>

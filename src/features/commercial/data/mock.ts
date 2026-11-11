@@ -87,7 +87,17 @@ export function getFlightsByPeriod(periodStart: string): FlightSegment[] {
 export { getPeriodStarts, formatSkedDate }
 
 // ---------------------------------------------------------------- partners
-const cities = ['Jakarta', 'Surabaya', 'Medan', 'Batam', 'Denpasar', 'Makassar', 'Balikpapan', 'Singapore', 'Hong Kong']
+const cities = [
+  'Jakarta',
+  'Surabaya',
+  'Medan',
+  'Batam',
+  'Denpasar',
+  'Makassar',
+  'Balikpapan',
+  'Singapore',
+  'Hong Kong',
+]
 
 function makeDocuments(departmentId: number): Partner['documents'] {
   const today = startOfDay(new Date())
@@ -151,7 +161,10 @@ export const initialAwbs: AwbRecord[] = []
 function newAwb(partner: Partner | null, status: number): AwbRecord {
   const rec: AwbRecord = {
     awb: makeAwb(serial++),
-    dateGenerated: format(addDays(today, -f.number.int({ min: 20, max: 120 })), DATE),
+    dateGenerated: format(
+      addDays(today, -f.number.int({ min: 20, max: 120 })),
+      DATE
+    ),
     assigned: partner !== null,
     companyId: partner?.id ?? null,
     companyName: partner?.companyName ?? '',
@@ -169,7 +182,18 @@ for (const a of agents)
   for (let i = 0; i < f.number.int({ min: 0, max: 12 }); i++) newAwb(a, 100)
 
 // ---------------------------------------------------------------- bookings
-const items = ['Garments', 'Electronics', 'Spare Parts', 'Seafood', 'Documents', 'Pharmaceuticals', 'Fresh Fruit', 'Machinery', 'E-commerce Parcels', 'Live Crabs']
+const items = [
+  'Garments',
+  'Electronics',
+  'Spare Parts',
+  'Seafood',
+  'Documents',
+  'Pharmaceuticals',
+  'Fresh Fruit',
+  'Machinery',
+  'E-commerce Parcels',
+  'Live Crabs',
+]
 
 function makeDims(): Dimension[] {
   return Array.from({ length: f.number.int({ min: 0, max: 3 }) }, () => ({
@@ -183,7 +207,10 @@ function makeDims(): Dimension[] {
 
 let bookingId = 50_000
 
-function makeBooking(seg: { fltNbr: string; startDate: string; stnStart: string; stnEnd: string }, extra?: Partial<Booking>): Booking {
+function makeBooking(
+  seg: { fltNbr: string; startDate: string; stnStart: string; stnEnd: string },
+  extra?: Partial<Booking>
+): Booking {
   const group = f.helpers.weightedArrayElement([
     { weight: 2, value: 1 },
     { weight: 2, value: 2 },
@@ -191,14 +218,25 @@ function makeBooking(seg: { fltNbr: string; startDate: string; stnStart: string;
     { weight: 1, value: 4 },
     { weight: 1, value: 5 },
   ])
-  const agent = f.helpers.arrayElement(staff.filter((s) => s.bookingGroup === group))
+  const agent = f.helpers.arrayElement(
+    staff.filter((s) => s.bookingGroup === group)
+  )
   const customer = f.helpers.arrayElement(agents)
   const dims = makeDims()
-  const qty = dims.length ? dims.reduce((s, d) => s + d.qty, 0) : f.number.int({ min: 1, max: 40 })
+  const qty = dims.length
+    ? dims.reduce((s, d) => s + d.qty, 0)
+    : f.number.int({ min: 1, max: 40 })
   const weight = f.number.int({ min: 50, max: 3200 })
-  const calc = calculatePag({ dims, volume: f.number.float({ min: 0.2, max: 12, fractionDigits: 2 }), weight, pivotWeight: PIVOT_WEIGHT, currentPag: 0 })
+  const calc = calculatePag({
+    dims,
+    volume: f.number.float({ min: 0.2, max: 12, fractionDigits: 2 }),
+    weight,
+    pivotWeight: PIVOT_WEIGHT,
+    currentPag: 0,
+  })
   const attributes = emptyAttributes()
-  for (const a of f.helpers.arrayElements(cargoAttributes, { min: 0, max: 2 })) attributes[a.key] = true
+  for (const a of f.helpers.arrayElements(cargoAttributes, { min: 0, max: 2 }))
+    attributes[a.key] = true
   if (!Object.values(attributes).some(Boolean)) attributes.generalCargo = true
 
   const rate = f.number.float({ min: 0.6, max: 2.4, fractionDigits: 2 })
@@ -221,7 +259,9 @@ function makeBooking(seg: { fltNbr: string; startDate: string; stnStart: string;
   rates.estimatedRevenue = calculateRevenue(rates)
 
   // AWB: take one of the customer's unused stock, or generate one
-  const stock = initialAwbs.find((r) => r.companyId === customer.id && r.status === 100)
+  const stock = initialAwbs.find(
+    (r) => r.companyId === customer.id && r.status === 100
+  )
   const awbRec = stock ?? newAwb(customer, 100)
   const id = ++bookingId
   const statusId: BookingStatusId = f.datatype.boolean(0.7) ? 3 : 1
@@ -236,7 +276,9 @@ function makeBooking(seg: { fltNbr: string; startDate: string; stnStart: string;
     customerName: customer.companyName,
     pic: f.person.firstName(),
     itemDetails: f.helpers.arrayElement(items),
-    itemDescription: f.datatype.boolean(0.4) ? f.commerce.productDescription().slice(0, 120) : '',
+    itemDescription: f.datatype.boolean(0.4)
+      ? f.commerce.productDescription().slice(0, 120)
+      : '',
     bookingTypeId: f.helpers.arrayElement(bookingTypes).id,
     priorityId: f.helpers.arrayElement(priorities).id,
     qty,
@@ -257,12 +299,18 @@ function makeBooking(seg: { fltNbr: string; startDate: string; stnStart: string;
     outwardFltNbr: '',
     outwardFltDate: '',
     instructionsToGH: f.datatype.boolean(0.2) ? 'Handle with care' : '',
-    otherInstructions: cargoAttributes.filter((a) => attributes[a.key]).map((a) => a.phrase).join(' '),
+    otherInstructions: cargoAttributes
+      .filter((a) => attributes[a.key])
+      .map((a) => a.phrase)
+      .join(' '),
     attributes,
     statusId,
     statusRemarks: '',
     rates,
-    dateCreated: format(addDays(today, -f.number.int({ min: 1, max: 20 })), DATE),
+    dateCreated: format(
+      addDays(today, -f.number.int({ min: 1, max: 20 })),
+      DATE
+    ),
     timeCreated: format(f.date.recent(), 'HH:mm'),
     deleted: false,
     ...extra,
@@ -290,8 +338,19 @@ for (let i = 0; i < 9; i++) {
   const date = formatSkedDate(addDays(today, f.number.int({ min: -9, max: 6 })))
   initialBookings.push(
     makeBooking(
-      { fltNbr: `2Y ${f.number.int({ min: 900, max: 989 })}`, startDate: date, stnStart: 'CGK', stnEnd: f.helpers.arrayElement(['SUB', 'KNO', 'BTH', 'DPS']) },
-      f.datatype.boolean(0.4) ? { fltNbr2: `2Y ${f.number.int({ min: 600, max: 699 })}`, fltDate2: date, viaStn: 'SUB' } : undefined
+      {
+        fltNbr: `2Y ${f.number.int({ min: 900, max: 989 })}`,
+        startDate: date,
+        stnStart: 'CGK',
+        stnEnd: f.helpers.arrayElement(['SUB', 'KNO', 'BTH', 'DPS']),
+      },
+      f.datatype.boolean(0.4)
+        ? {
+            fltNbr2: `2Y ${f.number.int({ min: 600, max: 699 })}`,
+            fltDate2: date,
+            viaStn: 'SUB',
+          }
+        : undefined
     )
   )
 }
@@ -322,7 +381,9 @@ for (const period of getPeriodStarts().slice(2, 7)) {
       qty: { MYI: take(4), AAE: take(2), AAC: take(2), MYJ: take(1), MYG: 0 },
       remarks: f.datatype.boolean(0.2) ? 'Block space agreement' : '',
       plannedRevenue: f.number.int({ min: 2, max: 20 }) * 500,
-      actualRevenue: f.datatype.boolean(0.4) ? f.number.int({ min: 2, max: 20 }) * 450 : 0,
+      actualRevenue: f.datatype.boolean(0.4)
+        ? f.number.int({ min: 2, max: 20 }) * 450
+        : 0,
     })
   }
 }
@@ -339,7 +400,15 @@ export const initialAwbHistory: AwbStatusEntry[] = initialBookings
       ['FOH', 'RCS', 'MAN', 'DEP'],
       ['FOH', 'RCS', 'MAN', 'DEP', 'RCF', 'NFD', 'DLV'],
     ])
-    const ids: Record<string, number> = { FOH: 8, RCS: 11, MAN: 12, DEP: 17, RCF: 18, NFD: 21, DLV: 23 }
+    const ids: Record<string, number> = {
+      FOH: 8,
+      RCS: 11,
+      MAN: 12,
+      DEP: 17,
+      RCF: 18,
+      NFD: 21,
+      DLV: 23,
+    }
     return steps.map((code) => ({
       id: ++historyId,
       awb: b.awbNbrs[0],

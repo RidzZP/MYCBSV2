@@ -207,10 +207,13 @@ export function GenerateAwb() {
                   />
                 </div>
                 <div className='ms-auto flex gap-2'>
-                  <Button onClick={() => setGenerateOpen(true)}>
+                  <Button
+                    variant='success'
+                    onClick={() => setGenerateOpen(true)}
+                  >
                     <FilePlus2 /> Generate AWB
                   </Button>
-                  <Button variant='outline' onClick={() => setAgentOpen(true)}>
+                  <Button variant='success' onClick={() => setAgentOpen(true)}>
                     <Plus /> New Agent
                   </Button>
                 </div>
@@ -236,12 +239,10 @@ export function GenerateAwb() {
                         <TableRow
                           key={r.id}
                           data-testid={free ? 'free-row' : 'agent-row'}
-                          className={cn(free && 'font-bold hover:bg-[#fff3c4]')}
-                          style={
-                            free
-                              ? { backgroundColor: '#fffbea', color: '#000' }
-                              : undefined
-                          }
+                          className={cn(
+                            free &&
+                              'bg-primary/10 font-bold hover:bg-primary/15'
+                          )}
                         >
                           <TableCell>{r.name}</TableCell>
                           <TableCell className='text-center' data-col='total'>

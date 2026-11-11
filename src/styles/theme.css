@@ -91,6 +91,12 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
+  /* Shared data-table palette: derived from the active theme's foreground /
+     background so it works for every color theme and dark mode.
+     header = "gray level 2" (darker), stripe = "gray level 3" (zebra). */
+  --color-table-header: color-mix(in oklab, var(--foreground) 8%, var(--background));
+  --color-table-stripe: color-mix(in oklab, var(--foreground) 4%, var(--background));
+  --color-table-hover: color-mix(in oklab, var(--foreground) 8%, var(--background));
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);

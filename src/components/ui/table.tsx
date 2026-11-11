@@ -20,7 +20,7 @@ function TableHeader({ className, ...props }: React.ComponentProps<'thead'>) {
   return (
     <thead
       data-slot='table-header'
-      className={cn('[&_tr]:border-b', className)}
+      className={cn('bg-table-header [&_tr]:border-b', className)}
       {...props}
     />
   )
@@ -54,7 +54,8 @@ function TableRow({ className, ...props }: React.ComponentProps<'tr'>) {
     <tr
       data-slot='table-row'
       className={cn(
-        'border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted',
+        // zebra + hover only for body rows; header rows keep the header color
+        'border-b transition-colors in-data-[slot=table-body]:even:bg-table-stripe in-data-[slot=table-body]:hover:bg-table-hover data-[state=selected]:bg-primary/15!',
         className
       )}
       {...props}
@@ -67,7 +68,7 @@ function TableHead({ className, ...props }: React.ComponentProps<'th'>) {
     <th
       data-slot='table-head'
       className={cn(
-        'h-10 px-2 text-start align-middle font-medium whitespace-nowrap text-foreground *:[[role=checkbox]]:translate-y-0.5',
+        'h-10 px-2 text-start align-middle font-semibold whitespace-nowrap text-foreground *:[[role=checkbox]]:translate-y-0.5',
         className
       )}
       {...props}

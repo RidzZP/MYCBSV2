@@ -38,6 +38,15 @@ export type BookingRates = {
   estimatedRevenue: number
 }
 
+/** One flown sector of a booking. */
+export type FlightLeg = {
+  fltNbr: string
+  /** dd-MMM-yy */
+  fltDate: string
+  from: string
+  to: string
+}
+
 /** BRDetails */
 export type Booking = {
   id: number
@@ -67,6 +76,12 @@ export type Booking = {
   fltDate1: string
   fltNbr2: string
   fltDate2: string
+  /**
+   * All sectors when the booking flies more than the legacy 2 legs.
+   * fltNbr1/2, startStn/viaStn/endStn are kept in sync with legs[0..1]
+   * for the other pages; use bookingLegs() to read.
+   */
+  legs?: FlightLeg[]
   inwardFltNbr: string
   inwardFltDate: string
   outwardFltNbr: string
@@ -195,3 +210,46 @@ export type AwbStatusEntry = {
 
 export const allotmentKey = (fltNbr: string, fltDate: string, stn: string) =>
   `${fltNbr}|${fltDate}|${stn}`
+
+/** Legs of a booking (explicit legs, else derived from fltNbr1/fltNbr2). */
+export function bookingLegs(b: Booking): FlightLeg[] {
+  if (b.legs?.length) return b.legs
+  const legs: FlightLeg[] = [
+    {
+      fltNbr: b.fltNbr1,
+      fltDate: b.fltDate1,
+      from: b.startStn,
+      to: b.fltNbr2 ? b.viaStn || b.endStn : b.endStn,
+    },
+  ]
+  if (b.fltNbr2)
+    legs.push({
+      fltNbr: b.fltNbr2,
+      fltDate: b.fltDate2,
+      from: b.viaStn || b.startStn,
+      to: b.endStn,
+    })
+  return legs
+}
+
+/** Writes legs back into the legacy BRDetails columns. */
+export function applyLegs<T extends Partial<Booking>>(b: T, legs: FlightLeg[]) {
+  const [l1, l2] = legs
+  return {
+    ...b,
+    legs,
+    fltNbr1: l1?.fltNbr ?? '',
+    fltDate1: l1?.fltDate ?? '',
+    fltNbr2: l2?.fltNbr ?? '',
+    fltDate2: l2?.fltDate ?? '',
+    startStn: l1?.from ?? '',
+    viaStn:
+      legs.length > 1
+        ? legs
+            .slice(1)
+            .map((l) => l.from)
+            .join('/')
+        : '',
+    endStn: legs[legs.length - 1]?.to ?? '',
+  }
+}

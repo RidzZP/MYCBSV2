@@ -186,11 +186,7 @@ export function Allotments() {
                   ` · ${dirtyKeys.length} unsaved row(s)`}
               </CardDescription>
             </div>
-            <Button
-              onClick={save}
-              disabled={loading}
-              className='bg-[#FF9900] text-black hover:bg-[#FF9900]/85'
-            >
+            <Button variant='warning' onClick={save} disabled={loading}>
               Update
             </Button>
           </div>
@@ -202,7 +198,7 @@ export function Allotments() {
             <div className='overflow-x-auto rounded-md border'>
               <Table className='text-xs'>
                 <TableHeader>
-                  <TableRow className='bg-[#000084] hover:bg-[#000084] [&>th]:text-white'>
+                  <TableRow>
                     <TableHead>Date</TableHead>
                     <TableHead>Day</TableHead>
                     <TableHead>Time</TableHead>
@@ -213,7 +209,13 @@ export function Allotments() {
                     <TableHead className='text-right'>Max PAG</TableHead>
                     {allotmentColumns.map((c) => (
                       <TableHead key={c.code} className='text-center'>
-                        {c.name}
+                        <span className='inline-flex items-center gap-1.5'>
+                          <span
+                            className='inline-block size-2.5 rounded-full border border-black/20'
+                            style={{ backgroundColor: c.color }}
+                          />
+                          {c.name}
+                        </span>
                       </TableHead>
                     ))}
                     <TableHead>PAG Allotments</TableHead>
@@ -255,9 +257,7 @@ export function Allotments() {
                         key={seg.id}
                         data-testid='allot-row'
                         className={cn(
-                          'odd:bg-[#EEEEEE] even:bg-[#DCDCDC] dark:odd:bg-muted/40 dark:even:bg-muted/70',
-                          dirty &&
-                            'outline-1 -outline-offset-1 outline-blue-500'
+                          dirty && 'outline-1 -outline-offset-1 outline-primary'
                         )}
                       >
                         <TableCell className='whitespace-nowrap'>
@@ -294,10 +294,10 @@ export function Allotments() {
                                 )
                               }
                               className={cn(
-                                'mx-auto h-8 w-12 text-center text-black',
+                                'mx-auto h-8 w-12 border-l-4 bg-background text-center',
                                 error && 'border-red-600 ring-1 ring-red-600'
                               )}
-                              style={{ backgroundColor: c.color }}
+                              style={{ borderLeftColor: c.color }}
                             />
                           </TableCell>
                         ))}

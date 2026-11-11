@@ -1,9 +1,8 @@
 import { useMemo, useState } from 'react'
 import { format, isValid } from 'date-fns'
 import { getRouteApi } from '@tanstack/react-router'
-import { Printer } from 'lucide-react'
+import { Plus, Printer, SquarePen } from 'lucide-react'
 import { toast } from 'sonner'
-import { cn } from '@/lib/utils'
 import { useScrollAfterLoad } from '@/hooks/use-scroll-after-load'
 import { useSimulatedLoading } from '@/hooks/use-simulated-loading'
 import { Button } from '@/components/ui/button'
@@ -15,12 +14,12 @@ import {
   parseSkedDate,
 } from '@/features/flight-sked/data/flight-segments'
 import { type FlightSegment } from '@/features/flight-sked/data/schema'
+import { CommercialPage, TableSkeleton } from '../components/commercial-page'
 import { formatAwb } from '../data/awb'
 import { fmt } from '../data/calc'
 import { getFlightsByDate } from '../data/mock'
 import { type Booking } from '../data/schema'
 import { useCommercialStore } from '../data/store'
-import { CommercialPage, TableSkeleton } from '../components/commercial-page'
 import { confirmBooking, deleteBooking } from './actions'
 import { AwbSearch } from './awb-search'
 import { BookingForm } from './booking-form'
@@ -156,101 +155,51 @@ export function Bookings() {
       return
     }
     if (!flight || !activeBookingsOn([saved], flight).length) {
-      toast.info(`Booking ${saved.id} moved to ${saved.fltNbr1} ${saved.fltDate1}`)
+      toast.info(
+        `Booking ${saved.id} moved to ${saved.fltNbr1} ${saved.fltDate1}`
+      )
       resetBookingSelection()
     }
   }
 
   return (
     <CommercialPage title='Commercial - Bookings'>
-      <AwbSearch
-        locked={locked}
-        onPick={pickFromAwb}
-        onClear={() => setLocked(false)}
-      />
-
       {/* Select Flight */}
       <div className='grid items-start gap-4 lg:grid-cols-[auto_minmax(0,1fr)]'>
-        <Card className='gap-2 py-4'>
-          <CardHeader className='px-4'>
-            <CardTitle className='text-sm'>Select Flight Date</CardTitle>
-          </CardHeader>
-          <CardContent className='px-2'>
-            <Calendar
-              mode='single'
-              weekStartsOn={1}
-              selected={date}
-              month={month}
-              onMonthChange={(m) => !locked && setMonth(m)}
-              disabled={locked}
-              onSelect={(d) => d && pickDate(d)}
-              className='mx-auto [--cell-size:--spacing(10)]'
-            />
-          </CardContent>
-        </Card>
-
-        <Card ref={flightsRef} className='scroll-mt-20 gap-3 py-4'>
-          <CardHeader className='flex flex-wrap items-center justify-between gap-2 px-4'>
-            <CardTitle>
-              Select Flight — {format(date, 'EEEE, dd MMM yyyy')}
-            </CardTitle>
-            {flight && (
-              <Button
-                size='sm'
-                variant='outline'
-                onClick={() => setPrinting(true)}
-              >
-                <Printer /> Print Booking Slip
-              </Button>
-            )}
-          </CardHeader>
-          <CardContent className='flex flex-col gap-3 px-4'>
-            <AirlineLegend />
-            {flightsLoading ? (
-              <TableSkeleton rows={6} withToolbar={false} />
-            ) : (
-              <FlightsGrid
-                flights={flights}
-                selectedKey={selectedKey}
-                locked={locked}
-                onSelect={pickFlight}
+        <div className='flex flex-col gap-4 lg:sticky lg:top-20 lg:self-start'>
+          <Card className='gap-2 py-4'>
+            <CardHeader className='px-4'>
+              <CardTitle className='text-sm'>Select Flight Date</CardTitle>
+            </CardHeader>
+            <CardContent className='px-2'>
+              <Calendar
+                mode='single'
+                weekStartsOn={1}
+                selected={date}
+                month={month}
+                onMonthChange={(m) => !locked && setMonth(m)}
+                disabled={locked}
+                onSelect={(d) => d && pickDate(d)}
+                className='mx-auto [--cell-size:--spacing(10)]'
               />
-            )}
-          </CardContent>
-        </Card>
-      </div>
+            </CardContent>
+          </Card>
 
-      {flight && (
-        <>
-          <div ref={bookingsRef} className='grid scroll-mt-20 items-start gap-4 xl:grid-cols-[minmax(0,1fr)_18rem]'>
-            <Card className='gap-3 py-4'>
-              <CardHeader className='px-4'>
-                <CardTitle>
-                  Current Bookings — {flight.fltNbr} {flight.startDate}
-                </CardTitle>
-              </CardHeader>
-              <CardContent className='px-4'>
-                {bookingsLoading ? (
-                  <TableSkeleton rows={4} withToolbar={false} />
-                ) : (
-                  <BookingsGrid
-                    bookings={bookings}
-                    selectedId={selectedBookingId}
-                    onSelect={(b) => selectBooking(b, false)}
-                    onEdit={(b) => selectBooking(b, true)}
-                    onDelete={setDeleting}
-                    onConfirm={(b) => {
-                      update(confirmBooking(b.id))
-                      toast.success(`Booking ${b.id} confirmed`)
-                    }}
-                  />
-                )}
-              </CardContent>
-            </Card>
+          <Card className='gap-2 py-4'>
+            <CardHeader className='px-4'>
+              <CardTitle className='text-sm'>Legend</CardTitle>
+            </CardHeader>
+            <CardContent className='px-4'>
+              <AirlineLegend vertical />
+            </CardContent>
+          </Card>
 
+          {flight && (
             <Card className='gap-2 py-4'>
               <CardHeader className='px-4'>
-                <CardTitle className='text-sm'>Current Selected Flight</CardTitle>
+                <CardTitle className='text-sm'>
+                  Current Selected Flight
+                </CardTitle>
               </CardHeader>
               <CardContent className='grid gap-1 px-4 text-sm'>
                 <div className='text-lg font-bold'>
@@ -265,7 +214,10 @@ export function Bookings() {
                 </div>
                 <dl className='mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1'>
                   <dt>Total Weight</dt>
-                  <dd className='text-end font-semibold' data-testid='total-weight'>
+                  <dd
+                    className='text-end font-semibold'
+                    data-testid='total-weight'
+                  >
                     {fmt(totals.weight)} kg
                   </dd>
                   <dt>Total Volume</dt>
@@ -277,32 +229,91 @@ export function Bookings() {
                 </dl>
               </CardContent>
             </Card>
-          </div>
+          )}
+        </div>
+
+        <div className='flex min-w-0 flex-col gap-4'>
+          <AwbSearch
+            locked={locked}
+            onPick={pickFromAwb}
+            onClear={() => setLocked(false)}
+          />
+          <Card ref={flightsRef} className='scroll-mt-20 gap-3 py-4'>
+            <CardHeader className='flex flex-wrap items-center justify-between gap-2 px-4'>
+              <CardTitle>
+                Select Flight — {format(date, 'EEEE, dd MMM yyyy')}
+              </CardTitle>
+              {flight && (
+                <Button
+                  size='sm'
+                  variant='outline'
+                  onClick={() => setPrinting(true)}
+                >
+                  <Printer /> Print Booking Slip
+                </Button>
+              )}
+            </CardHeader>
+            <CardContent className='flex flex-col gap-3 px-4'>
+              {flightsLoading ? (
+                <TableSkeleton rows={6} withToolbar={false} />
+              ) : (
+                <FlightsGrid
+                  flights={flights}
+                  selectedKey={selectedKey}
+                  locked={locked}
+                  onSelect={pickFlight}
+                />
+              )}
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+
+      {flight && (
+        <>
+          <Card ref={bookingsRef} className='scroll-mt-20 gap-3 py-4'>
+            <CardHeader className='px-4'>
+              <CardTitle>
+                Current Bookings — {flight.fltNbr} {flight.startDate}
+              </CardTitle>
+            </CardHeader>
+            <CardContent className='px-4'>
+              {bookingsLoading ? (
+                <TableSkeleton rows={4} withToolbar={false} />
+              ) : (
+                <BookingsGrid
+                  bookings={bookings}
+                  selectedId={selectedBookingId}
+                  onSelect={(b) => selectBooking(b, false)}
+                  onEdit={(b) => selectBooking(b, true)}
+                  onDelete={setDeleting}
+                  onConfirm={(b) => {
+                    update(confirmBooking(b.id))
+                    toast.success(`Booking ${b.id} confirmed`)
+                  }}
+                />
+              )}
+            </CardContent>
+          </Card>
 
           {!isViewOnly && (
             <div ref={formRef} className='flex scroll-mt-20 flex-col gap-3'>
               <div className='flex flex-wrap gap-2'>
                 <Button
-                  className={cn(
-                    'bg-lime-400 text-black hover:bg-lime-300',
-                    panel !== 'new' && 'opacity-60'
-                  )}
+                  variant={panel === 'new' ? 'success' : 'outline'}
                   onClick={() => {
                     setPanel('new')
                     setFormNonce((n) => n + 1)
                   }}
                 >
-                  New Booking
+                  <Plus /> New Booking
                 </Button>
                 <Button
-                  className={cn(
-                    'bg-[#FF9900] text-black hover:bg-[#E68A00]',
-                    panel !== 'update' && 'opacity-60'
-                  )}
+                  variant={panel === 'update' ? 'warning' : 'outline'}
                   disabled={!selectedBooking}
                   onClick={() => setPanel('update')}
                 >
-                  Selected Booking
+                  <SquarePen /> Selected Booking
                   {selectedBooking && ` #${selectedBooking.id}`}
                 </Button>
               </div>

@@ -86,7 +86,8 @@ function CompanyForm({
     if (generate) {
       if (amount < 1 || amount > MAX_AWB_GENERATE)
         return setError(`Amount of AWB must be 1 – ${MAX_AWB_GENERATE}.`)
-      if (!list.length) return setError('Email is required to send the AWB list.')
+      if (!list.length)
+        return setError('Email is required to send the AWB list.')
       const bad = list.find((e) => !EMAIL_RE.test(e))
       if (bad) return setError(`Invalid email address: ${bad}`)
     }
@@ -205,7 +206,9 @@ function CompanyForm({
       )}
       {error && <p className='text-sm text-red-600'>{error}</p>}
       <DialogFooter>
-        <Button type='submit'>Submit</Button>
+        <Button variant='success' type='submit'>
+          Submit
+        </Button>
       </DialogFooter>
     </form>
   )

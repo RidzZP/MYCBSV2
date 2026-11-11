@@ -16,7 +16,10 @@ export const dimsVolume = (dims: Dimension[]) =>
 /** Σ ceil2(L·W·H / 6000 · Qty) (kg) */
 export const dimsVolumeWeight = (dims: Dimension[]) =>
   round2(
-    dims.reduce((s, d) => s + ceil2(((d.l * d.w * d.h) / VOLUME_DIVISOR) * d.qty), 0)
+    dims.reduce(
+      (s, d) => s + ceil2(((d.l * d.w * d.h) / VOLUME_DIVISOR) * d.qty),
+      0
+    )
   )
 
 /**

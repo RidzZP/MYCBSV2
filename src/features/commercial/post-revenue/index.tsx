@@ -178,11 +178,7 @@ export function PostRevenue() {
                   ` · ${hidden} hidden (revenue owned by another group)`}
               </CardDescription>
             </div>
-            <Button
-              onClick={save}
-              disabled={loading}
-              className='bg-[#FF9900] text-black hover:bg-[#FF9900]/85'
-            >
+            <Button variant='warning' onClick={save} disabled={loading}>
               Update
             </Button>
           </div>
@@ -194,7 +190,7 @@ export function PostRevenue() {
             <div className='overflow-x-auto rounded-md border'>
               <Table className='text-xs'>
                 <TableHeader>
-                  <TableRow className='bg-[#000084] hover:bg-[#000084] [&>th]:text-white'>
+                  <TableRow>
                     <TableHead>Date</TableHead>
                     <TableHead>Day</TableHead>
                     <TableHead>Time</TableHead>
@@ -229,9 +225,7 @@ export function PostRevenue() {
                         key={seg.id}
                         data-testid='postrev-row'
                         className={cn(
-                          'odd:bg-[#EEEEEE] even:bg-[#DCDCDC] dark:odd:bg-muted/40 dark:even:bg-muted/70',
-                          dirty &&
-                            'outline-1 -outline-offset-1 outline-blue-500'
+                          dirty && 'outline-1 -outline-offset-1 outline-primary'
                         )}
                       >
                         <TableCell className='whitespace-nowrap'>
@@ -260,11 +254,11 @@ export function PostRevenue() {
                         </TableCell>
                         <TableCell>
                           {group ? (
-                            <Badge
-                              variant='outline'
-                              className='border-black/20 text-black'
-                              style={{ backgroundColor: group.color }}
-                            >
+                            <Badge variant='outline' className='gap-1.5'>
+                              <span
+                                className='inline-block size-2.5 rounded-full border border-black/20'
+                                style={{ backgroundColor: group.color }}
+                              />
                               {group.name}
                             </Badge>
                           ) : (
