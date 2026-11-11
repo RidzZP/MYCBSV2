@@ -2,9 +2,6 @@ import { useMemo, useState } from 'react'
 import {
   Bed,
   Check,
-  CheckCircle2,
-  Clock,
-  Eye,
   Hourglass,
   Plus,
   Printer,
@@ -53,7 +50,6 @@ export function EOdr() {
   const toggleOdrChecked = useFlightOpsStore((s) => s.toggleOdrChecked)
   const addOdr = useFlightOpsStore((s) => s.addOdr)
 
-  const [selectedOdr, setSelectedOdr] = useState<OdrRecord | null>(null)
   const [createOpen, setCreateOpen] = useState(false)
   const [filterQuery, setFilterQuery] = useState('')
 

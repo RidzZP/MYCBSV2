@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Coins, Download, Filter, Users } from 'lucide-react'
+import { Coins, Download, Filter } from 'lucide-react'
 import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'

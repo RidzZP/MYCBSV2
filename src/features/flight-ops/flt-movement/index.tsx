@@ -1,8 +1,6 @@
 import { useMemo, useState } from 'react'
 import { format } from 'date-fns'
 import {
-  CalendarDays,
-  CheckCircle2,
   Clock,
   Fuel,
   Pencil,
