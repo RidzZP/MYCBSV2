@@ -8,11 +8,6 @@ import '../login.css'
 
 const expiresIn24h = () => Date.now() + 24 * 60 * 60 * 1000
 
-const errorText: Record<string, string> = {
-  'Invalid username or password.': 'Username atau kata sandi salah.',
-  'This account is inactive.': 'Akun ini tidak aktif.',
-}
-
 type UserAuthFormProps = React.HTMLAttributes<HTMLFormElement>
 
 export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
@@ -34,12 +29,12 @@ export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
     setMsg('')
     const name = username.trim()
     if (!name) {
-      setMsg('Masukkan username.')
+      setMsg('Enter your username.')
       userRef.current?.focus()
       return
     }
     if (!password) {
-      setMsg('Masukkan kata sandi.')
+      setMsg('Enter your password.')
       pwRef.current?.focus()
       return
     }
@@ -49,7 +44,7 @@ export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
     const result = login(name, password, remember)
     setBusy(false)
     if (!result.ok) {
-      setMsg(errorText[result.error] ?? result.error)
+      setMsg(result.error)
       return
     }
 
@@ -63,7 +58,7 @@ export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
       exp: expiresIn24h(),
     })
     auth.setAccessToken('mock-access-token')
-    toast.success(`Selamat datang kembali, ${user?.name ?? name}!`)
+    toast.success(`Welcome back, ${user?.name ?? name}!`)
     navigate({ to: '/workspaces', replace: true })
   }
 
@@ -74,8 +69,8 @@ export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
       className={cn('mi-login-form', className)}
       {...props}
     >
-      <h1>Selamat datang kembali</h1>
-      <p className='mi-lead'>Masuk dengan username dan kata sandi.</p>
+      <h1>Welcome back</h1>
+      <p className='mi-lead'>Sign in with your username and password.</p>
 
       <label htmlFor='username'>Username</label>
       <div className='mi-field'>
@@ -88,7 +83,7 @@ export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
           autoComplete='username'
           autoCapitalize='none'
           spellCheck={false}
-          placeholder='Masukkan username'
+          placeholder='Enter your username'
           value={username}
           onChange={(e) => setUsername(e.target.value)}
           autoFocus
@@ -96,8 +91,8 @@ export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
       </div>
 
       <div className='mi-row'>
-        <label htmlFor='password'>Kata sandi</label>
-        <Link to='/forgot-password'>Lupa kata sandi?</Link>
+        <label htmlFor='password'>Password</label>
+        <Link to='/forgot-password'>Forgot password?</Link>
       </div>
       <div className='mi-field'>
         <input
@@ -114,7 +109,7 @@ export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
           type='button'
           className='mi-toggle-pw'
           aria-label={
-            showPw ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'
+            showPw ? 'Hide password' : 'Show password'
           }
           aria-pressed={showPw}
           onClick={() => setShowPw((v) => !v)}
@@ -142,17 +137,17 @@ export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
           checked={remember}
           onChange={(e) => setRemember(e.target.checked)}
         />
-        Tetap masuk di perangkat ini
+        Keep me signed in on this device
       </label>
 
       <button className='mi-btn' type='submit' disabled={busy}>
-        {busy ? 'Memproses…' : 'Masuk'}
+        {busy ? 'Signing in…' : 'Sign in'}
       </button>
       <p className='mi-msg' role='alert'>
         {msg}
       </p>
       <p className='mi-demo'>
-        Akun demo: <b>{DEMO_ACCOUNT.username}</b> /{' '}
+        Demo account: <b>{DEMO_ACCOUNT.username}</b> /{' '}
         <b>{DEMO_ACCOUNT.password}</b>
       </p>
     </form>

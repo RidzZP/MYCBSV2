@@ -308,7 +308,7 @@ for (const [day, flights] of byDay) {
               ? 'Siti Rahma'
               : null,
           reviewNotes:
-            reportStatus === 'REJECTED' ? 'KM Akhir rute 2 tidak sesuai' : '',
+            reportStatus === 'REJECTED' ? 'Route 2 end KM does not match' : '',
           trips,
         })
         if (reportStatus !== 'DRAFT') p.status = 'COMPLETED'

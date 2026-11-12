@@ -5,9 +5,9 @@ import { useAccessStore } from '@/features/access/data/store'
 import { UserAuthForm } from './user-auth-form'
 
 const FORM_MESSAGES = {
-  usernameEmpty: 'Masukkan username.',
-  passwordEmpty: 'Masukkan kata sandi.',
-  invalid: 'Username atau kata sandi salah.',
+  usernameEmpty: 'Enter your username.',
+  passwordEmpty: 'Enter your password.',
+  invalid: 'Invalid username or password.',
 } as const
 
 const navigate = vi.fn()

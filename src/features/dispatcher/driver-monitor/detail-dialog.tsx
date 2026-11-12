@@ -346,7 +346,7 @@ function ReviewDialog({
           rows={4}
           maxLength={1000}
           value={reason}
-          placeholder='Example: KM Akhir rute 2 tidak sesuai, BBM belum diisi'
+          placeholder='Example: Route 2 end KM does not match, fuel not filled in'
           aria-label='Reason'
           onChange={(e) => setReason(e.target.value)}
         />

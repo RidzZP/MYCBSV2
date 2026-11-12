@@ -125,8 +125,8 @@ export function DriverReport() {
       if (!list.length) {
         toast.error(
           driverIds
-            ? 'Tidak ada laporan harian driver terpilih pada rentang tanggal ini.'
-            : 'Tidak ada laporan harian driver pada rentang tanggal ini.'
+            ? 'No daily driver reports for the selected drivers in this date range.'
+            : 'No daily driver reports in this date range.'
         )
         return false
       }
